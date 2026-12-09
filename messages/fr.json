@@ -1,0 +1,269 @@
+{
+  "Metadata": {
+    "homeTitle": "Scale",
+    "homeDescription": "Outils de nutrition.",
+    "tdeeTitle": "Calculateur de TDEE",
+    "tdeeDescription": "Estimez combien de calories vous dépensez par jour (dépense énergétique journalière totale) et obtenez vos objectifs quotidiens pour maintenir, perdre ou prendre du poids."
+  },
+  "Common": {
+    "skipToContent": "Aller au contenu",
+    "languageNav": "Langue",
+    "languages": {
+      "en": "English",
+      "fr": "Français"
+    }
+  },
+  "Home": {
+    "title": "Scale",
+    "intro": "Des outils de nutrition simples et transparents.",
+    "tdeeLink": "Ouvrir le calculateur de TDEE"
+  },
+  "Tdee": {
+    "title": "Calculateur de TDEE",
+    "intro": "Estimez combien de calories vous dépensez par jour et combien en manger pour atteindre votre objectif. Toutes les formules sont affichées : sélectionnez les boutons d’information pour voir l’effet de chaque champ sur le résultat.",
+    "disclaimer": "Il s’agit d’une estimation, généralement à ±10–15 % des besoins réels, et non d’un avis médical. Suivez votre poids pendant 2 à 3 semaines et ajustez vos apports s’il évolue autrement que prévu.",
+    "info": {
+      "open": "En savoir plus : {field}"
+    },
+    "units": {
+      "legend": "Unités",
+      "metric": "Métrique",
+      "imperial": "Impérial",
+      "kg": "kg",
+      "lb": "lb",
+      "cm": "cm",
+      "ft": "ft",
+      "in": "in",
+      "years": "ans",
+      "percent": "%",
+      "kcal": "kcal",
+      "kcalPerDay": "kcal/jour",
+      "steps": "pas/jour",
+      "minutes": "min",
+      "perWeek": "par semaine",
+      "daysPerWeek": "jours/semaine",
+      "percentPerWeek": "%/semaine"
+    },
+    "body": {
+      "legend": "Vous",
+      "sex": {
+        "label": "Sexe",
+        "male": "Homme",
+        "female": "Femme",
+        "info": "Utilisé uniquement par Mifflin-St Jeor : +5 kcal pour les hommes et −161 kcal pour les femmes, ce qui reflète les différences moyennes de masse maigre. Katch-McArdle l’ignore, car elle utilise directement votre masse maigre. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "age": {
+        "label": "Âge",
+        "info": "Mifflin-St Jeor retire 5 kcal par année d’âge, car le métabolisme de repos baisse lentement avec l’âge. Ces équations sont conçues pour les adultes (18 ans et plus). Katch-McArdle ignore l’âge. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "weight": {
+        "label": "Poids",
+        "info": "Chaque kg ajoute 10 kcal à votre métabolisme de base avec Mifflin-St Jeor, ou 21,6 kcal par kg de masse maigre avec Katch-McArdle. Le poids influe aussi sur les calories des pas, des séances et de votre objectif de poids. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "height": {
+        "label": "Taille",
+        "feet": "Taille, pieds",
+        "inches": "Taille, pouces",
+        "info": "Chaque cm ajoute 6,25 kcal à votre métabolisme de base avec Mifflin-St Jeor. La taille sert aussi à estimer la longueur de pas (0,415 × taille), utilisée pour les calories des pas. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "bodyFatToggle": {
+        "label": "Je connais mon taux de masse grasse",
+        "info": "Si cette case est cochée, le calcul passe à une équation basée sur la masse maigre (Katch-McArdle, ou Tinsley 2019 si vous faites de la musculation). Elles ne sont plus précises que si votre taux de masse grasse est fiable (DEXA, Bod Pod, pince à plis cutanés utilisée par un professionnel). Les balances domestiques et les estimations visuelles se trompent souvent de ±5 % : dans ce cas, laissez la case décochée."
+      },
+      "bodyFat": {
+        "label": "Masse grasse",
+        "info": "Masse maigre = poids × (1 − masse grasse %). Katch-McArdle : BMR = 370 + 21,6 × masse maigre. Tinsley (2019) : BMR = 25,9 × masse maigre + 284. Au repos, le muscle dépense environ 13 kcal/kg par jour et la graisse environ 4,5, d’où la meilleure prédiction par la masse maigre. Source : Cunningham JJ. Am J Clin Nutr. 1991;54(6):963–969. Katch FI, McArdle WD. Nutrition, Weight Control and Exercise, 1977. Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+      },
+      "notUsed": "Non utilisé par les équations basées sur la masse maigre.",
+      "athlete": {
+        "label": "Je fais de la musculation régulièrement",
+        "info": "Passe à l’équation de Tinsley (2019), établie chez des pratiquants de musculation, pour qui les anciennes équations ont tendance à sous-estimer le métabolisme de repos. À masse maigre égale, elle donne un BMR plus élevé que Katch-McArdle (environ +170 kcal/jour pour 60 kg de masse maigre, avant le multiplicateur d’activité). Source : Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+      }
+    },
+    "equation": {
+      "legend": "Équation",
+      "locked": "Choisie automatiquement, elle ne peut pas être modifiée.",
+      "info": "Le métabolisme de base (BMR) est l’énergie que votre corps utilise au repos complet. Chaque option d’activité le multiplie ou s’y ajoute. Mifflin-St Jeor est utilisée par défaut ; Katch-McArdle la remplace si vous indiquez un taux de masse grasse, et Tinsley (2019) si vous faites aussi de la musculation régulièrement.",
+      "mifflin": {
+        "name": "Mifflin-St Jeor",
+        "formula": "BMR = 10 × poids (kg) + 6,25 × taille (cm) − 5 × âge + s, avec s = +5 pour les hommes et −161 pour les femmes",
+        "reason": "Utilisée car aucun taux de masse grasse n’est indiqué.",
+        "withValues": "10 × {weight} + 6,25 × {height} − 5 × {age} {sign} {constant} = {bmr} kcal/jour",
+        "source": "Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "katch": {
+        "name": "Katch-McArdle (Cunningham 1991)",
+        "formula": "BMR = 370 + 21,6 × masse maigre (kg), avec masse maigre = poids × (1 − masse grasse %)",
+        "reason": "Utilisée car vous avez indiqué un taux de masse grasse.",
+        "withValues": "370 + 21,6 × {lean} = {bmr} kcal/jour (masse maigre {lean} kg)",
+        "source": "Source : Cunningham JJ. Am J Clin Nutr. 1991;54(6):963–969. Katch FI, McArdle WD. Nutrition, Weight Control and Exercise, 1977."
+      },
+      "incomplete": "Renseignez vos informations pour voir le calcul.",
+      "tinsley": {
+        "name": "Tinsley et al. (2019)",
+        "formula": "BMR = 25,9 × masse maigre (kg) + 284, avec masse maigre = poids × (1 − masse grasse %)",
+        "reason": "Utilisée car vous avez indiqué un taux de masse grasse et faites de la musculation régulièrement.",
+        "withValues": "25,9 × {lean} + 284 = {bmr} kcal/jour (masse maigre {lean} kg)",
+        "source": "Source : Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+      }
+    },
+    "activity": {
+      "legend": "Activité",
+      "tabsLabel": "Comment décrire votre activité",
+      "modes": {
+        "quick": {
+          "tab": "Rapide",
+          "summary": "Choisissez un niveau d’activité général. Donne un objectif quotidien moyen.",
+          "info": "TDEE = BMR × multiplicateur. Chaque multiplicateur couvre tout : mouvements quotidiens, séances et digestion. Simple mais approximatif."
+        },
+        "refined": {
+          "tab": "Affiné",
+          "summary": "Indiquez vos pas et vos séances hebdomadaires. Donne un objectif quotidien moyen.",
+          "info": "TDEE = BMR × 1,2 + calories des pas + (calories des séances de la semaine ÷ 7). Le 1,2 correspond au niveau « Sédentaire » : digestion (environ 10 % de ce que vous mangez) et vie quotidienne de base, dont environ 2 500 pas. Ce mode donne souvent 10 à 15 % de moins que le mode Rapide chez les personnes actives, car il ne compte que ce que vous mesurez."
+        },
+        "deeper": {
+          "tab": "Détaillé",
+          "summary": "Obtenez un objectif distinct pour les jours de repos, de musculation, de cardio et les jours avec les deux.",
+          "info": "Jour de repos = BMR × 1,2 + calories des pas. Chaque jour d’entraînement ajoute les calories de la séance à l’objectif du jour de repos. La moyenne hebdomadaire pondère chaque type de jour par son nombre dans la semaine."
+        }
+      },
+      "quick": {
+        "legend": "Niveau d’activité",
+        "multiplier": "× {value}",
+        "info": "Votre métabolisme de base est multiplié par le facteur affiché à côté de chaque niveau. Plus le niveau est élevé, plus l’objectif quotidien est haut.",
+        "levels": {
+          "sedentary": {
+            "label": "Sédentaire",
+            "description": "Travail de bureau, peu ou pas d’exercice"
+          },
+          "light": {
+            "label": "Légèrement actif",
+            "description": "Exercice léger 1 à 3 jours par semaine"
+          },
+          "moderate": {
+            "label": "Modérément actif",
+            "description": "Exercice modéré 3 à 5 jours par semaine"
+          },
+          "very": {
+            "label": "Très actif",
+            "description": "Exercice intense 6 à 7 jours par semaine"
+          },
+          "extra": {
+            "label": "Extrêmement actif",
+            "description": "Exercice très intense ou travail physique"
+          }
+        }
+      },
+      "steps": {
+        "label": "Pas moyens par jour",
+        "minLabel": "Pas minimum par jour",
+        "info": "Seuls les pas au-delà de 2 500 par jour comptent, car ceux-là sont déjà inclus dans la base (BMR × 1,2). Kcal nettes pour 1 000 pas = 0,5 × poids (kg) × longueur de pas (km), avec longueur de pas = 0,415 × taille. Pour vous : {perThousand} kcal pour 1 000 pas. Si votre montre compte les pas de vos courses et que vous ajoutez aussi des séances de cardio, ces calories sont comptées deux fois. Source : ACSM walking equation (ACSM's Guidelines for Exercise Testing and Prescription).",
+        "minInfo": "Les pas que vous faites chaque jour, jours de repos compris ; ils s’ajoutent à tous les types de jours. Seuls les pas au-delà de 2 500 comptent. Kcal nettes pour 1 000 pas = 0,5 × poids (kg) × longueur de pas (km), avec longueur de pas = 0,415 × taille. Pour vous : {perThousand} kcal pour 1 000 pas. Source : ACSM walking equation (ACSM's Guidelines for Exercise Testing and Prescription).",
+        "result": "{kcal} kcal/jour grâce aux pas"
+      },
+      "session": {
+        "gym": "Séances de musculation",
+        "cardio": "Séances de cardio",
+        "perWeek": "Séances par semaine",
+        "perWeekInfo": "Les calories de toutes les séances de la semaine sont réparties de façon égale sur 7 jours.",
+        "intensity": "Intensité",
+        "intensityInfo": "L’intensité fixe le MET, le coût énergétique de l’activité par rapport au repos. Kcal nettes = (MET − 1) × poids (kg) × heures. Musculation : légère 3,5, modérée 5, intense 6. Cardio : léger 5, modéré 7, intense 10. Source : Ainsworth BE et al. 2011 Compendium of Physical Activities. Med Sci Sports Exerc. 2011;43(8):1575–1581.",
+        "intensities": {
+          "light": "Légère",
+          "moderate": "Modérée",
+          "hard": "Intense"
+        },
+        "duration": "Durée",
+        "durationInfo": "Les calories augmentent proportionnellement à la durée de la séance.",
+        "useOverride": "Je connais les calories d’une séance",
+        "overrideLabel": "Calories par séance",
+        "overrideInfo": "Si une montre cardio ou une machine vous donne un chiffre fiable, saisissez-le ici : il remplace l’estimation. Les montres surestiment souvent, surtout en musculation ; une valeur plus basse est plus prudente.",
+        "estimate": "Estimation : {kcal} kcal par séance",
+        "weekly": "{kcal} kcal/jour en moyenne"
+      },
+      "deeper": {
+        "gymKcal": "Calories par séance de musculation",
+        "gymKcalInfo": "Calories nettes moyennes dépensées pendant une séance de musculation, en plus de vos besoins d’un jour de repos. Kcal nettes = (MET − 1) × poids (kg) × heures. Pour vous, 60 min à intensité modérée (MET 5) représentent environ {estimate} kcal.",
+        "cardioKcal": "Calories par séance de cardio",
+        "cardioKcalInfo": "Calories nettes moyennes dépensées pendant une séance de cardio, en plus de vos besoins d’un jour de repos. Kcal nettes = (MET − 1) × poids (kg) × heures. Pour vous, 45 min à intensité modérée (MET 7) représentent environ {estimate} kcal.",
+        "daysLegend": "Votre semaine type",
+        "daysInfo": "Sert uniquement à la moyenne hebdomadaire. Les jours non comptés ici sont des jours de repos.",
+        "gymDays": "Jours musculation seule",
+        "cardioDays": "Jours cardio seul",
+        "bothDays": "Jours musculation et cardio",
+        "restDays": "{count, plural, =0 {Aucun jour de repos} one {# jour de repos} other {# jours de repos}} par semaine",
+        "overbooked": "Vos jours dépassent 7 au total. La moyenne hebdomadaire est calculée sur {count} jours."
+      }
+    },
+    "goal": {
+      "legend": "Objectif",
+      "info": "Variation quotidienne = rythme (% du poids par semaine) × poids (kg) × 7 700 kcal par kg ÷ 7, limitée à 25 % du maintien pour rester tenable. Rythmes courants : 0,5 à 1 % par semaine pour perdre du poids, 0,25 à 0,5 % par semaine pour en prendre. Source : Wishnofsky M. Am J Clin Nutr. 1958;6(5):542–546 (rule of thumb).",
+      "options": {
+        "cut": "Perdre du poids",
+        "bulk": "Prendre du poids"
+      },
+      "rate": "Rythme",
+      "rateInfo": "Votre propre rythme hebdomadaire, en % du poids. Plus le rythme est élevé, plus le déficit ou le surplus quotidien est important. Perdre plus de 1 % par semaine rend plus difficile la conservation du muscle.",
+      "rateResult": "{change} par semaine, {delta} kcal/jour",
+      "override": {
+        "legend": "Ajustement personnalisé",
+        "info": "Ajouté à ou retiré de chaque objectif après application de votre objectif de poids. Utile pour affiner après quelques semaines de suivi de votre poids.",
+        "add": "Ajouter",
+        "subtract": "Retirer",
+        "amount": "Calories par jour",
+        "toggle": "Ajouter un ajustement personnalisé"
+      },
+      "presetsLegend": "Rythme",
+      "presets": {
+        "aggressiveCut": "Sèche agressive",
+        "cut": "Sèche",
+        "leanCut": "Sèche douce",
+        "maintain": "Maintien",
+        "leanBulk": "Prise de masse douce",
+        "bulk": "Prise de masse",
+        "custom": "Personnalisé"
+      },
+      "presetRate": "{rate} %/semaine",
+      "presetMaintain": "Poids stable",
+      "presetCustom": "Votre propre rythme",
+      "direction": "Sens"
+    },
+    "results": {
+      "heading": "Vos résultats",
+      "incomplete": "Renseignez vos informations ci-dessus pour voir vos résultats.",
+      "bmr": "Métabolisme de base (au repos)",
+      "maintenance": "Maintien",
+      "target": "Objectif quotidien",
+      "breakdown": "Détail",
+      "base": "Base (BMR × 1,2)",
+      "steps": "Pas",
+      "exercise": "Séances (moyenne hebdomadaire)",
+      "override": "Ajustement personnalisé",
+      "days": {
+        "rest": "Jour de repos",
+        "gym": "Jour de musculation",
+        "cardio": "Jour de cardio",
+        "both": "Jour musculation + cardio",
+        "average": "Moyenne hebdomadaire"
+      },
+      "maintenanceShort": "maintien {kcal}",
+      "belowBmr": "Votre objectif est inférieur à votre métabolisme de base ({bmr} kcal/jour). Manger aussi peu est difficile à tenir et peut coûter du muscle ; envisagez un rythme plus lent.",
+      "summary": "Objectif quotidien : {kcal} kcal",
+      "scenarios": "Tous les scénarios",
+      "scenariosInfo": "Objectifs pour chaque but à partir de votre maintien, ajustement personnalisé inclus. Variation quotidienne = rythme × poids × 7 700 kcal ÷ 7.",
+      "selected": "sélectionné",
+      "perWeek": "{rate} %/sem.",
+      "belowBmrShort": "sous le BMR",
+      "kcalPerDay": "kcal/jour",
+      "dayTargets": "Objectifs par type de jour",
+      "bmrShort": "BMR",
+      "capped": "limité à 25 % du maintien",
+      "cappedNote": "Votre rythme demanderait {requested} kcal/jour ; il est limité à {applied} kcal/jour (25 % du maintien), soit environ {rate} par semaine."
+    },
+    "errors": {
+      "required": "Saisissez une valeur.",
+      "range": "Saisissez une valeur comprise entre {min} et {max}."
+    },
+    "eyebrow": "Outil nutrition"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "Metadata": {
+    "homeTitle": "Scale",
+    "homeDescription": "Nutrition tools.",
+    "tdeeTitle": "TDEE calculator",
+    "tdeeDescription": "Estimate how many calories you burn per day (Total Daily Energy Expenditure) and get daily targets to maintain, lose or gain weight."
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "languageNav": "Language",
+    "languages": {
+      "en": "English",
+      "fr": "Français"
+    }
+  },
+  "Home": {
+    "title": "Scale",
+    "intro": "Simple, transparent nutrition tools.",
+    "tdeeLink": "Open the TDEE calculator"
+  },
+  "Tdee": {
+    "title": "TDEE calculator",
+    "intro": "Estimate how many calories you burn per day and the calories to eat to reach your goal. Every formula is shown, select the info buttons to see how each field affects the result.",
+    "disclaimer": "This is an estimate, usually within ±10–15% of real needs, not medical advice. Track your weight for 2–3 weeks and adjust your intake if it moves differently than expected.",
+    "info": {
+      "open": "More about: {field}"
+    },
+    "units": {
+      "legend": "Units",
+      "metric": "Metric",
+      "imperial": "Imperial",
+      "kg": "kg",
+      "lb": "lb",
+      "cm": "cm",
+      "ft": "ft",
+      "in": "in",
+      "years": "years",
+      "percent": "%",
+      "kcal": "kcal",
+      "kcalPerDay": "kcal/day",
+      "steps": "steps/day",
+      "minutes": "min",
+      "perWeek": "per week",
+      "daysPerWeek": "days/week",
+      "percentPerWeek": "%/week"
+    },
+    "body": {
+      "legend": "About you",
+      "sex": {
+        "label": "Sex",
+        "male": "Male",
+        "female": "Female",
+        "info": "Used only by Mifflin-St Jeor: it adds +5 kcal for males and −161 kcal for females, which reflects average differences in lean mass. Katch-McArdle ignores it because it uses your lean mass directly. Source: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "age": {
+        "label": "Age",
+        "info": "Mifflin-St Jeor subtracts 5 kcal per year of age, because resting metabolism slowly declines with age. These equations are made for adults (18 and over). Katch-McArdle ignores age. Source: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "weight": {
+        "label": "Weight",
+        "info": "Each kg adds 10 kcal to your BMR with Mifflin-St Jeor, or 21.6 kcal per kg of lean mass with Katch-McArdle. Weight also scales the calories from steps, workouts and your weight-change goal. Source: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "height": {
+        "label": "Height",
+        "feet": "Height, feet",
+        "inches": "Height, inches",
+        "info": "Each cm adds 6.25 kcal to your BMR with Mifflin-St Jeor. Height also sets your stride length (0.415 × height), which is used to estimate calories from steps. Source: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "bodyFatToggle": {
+        "label": "I know my body fat percentage",
+        "info": "When checked, the calculator switches to a lean-mass equation (Katch-McArdle, or Tinsley 2019 if you train with weights). These are more accurate only if your body fat figure is reliable (DEXA scan, bod pod, calipers by a professional). Home scales and visual estimates are often off by ±5%; in that case keep this unchecked."
+      },
+      "bodyFat": {
+        "label": "Body fat",
+        "info": "Lean mass = weight × (1 − body fat %). Katch-McArdle: BMR = 370 + 21.6 × lean mass. Tinsley (2019): BMR = 25.9 × lean mass + 284. Muscle burns about 13 kcal/kg per day at rest, fat about 4.5, which is why lean mass predicts BMR better. Source: Cunningham JJ. Am J Clin Nutr. 1991;54(6):963–969. Katch FI, McArdle WD. Nutrition, Weight Control and Exercise, 1977. Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+      },
+      "notUsed": "Not used by lean-mass equations.",
+      "athlete": {
+        "label": "I do strength training regularly",
+        "info": "Switches to the Tinsley (2019) equation, built from resistance-trained people, in whom older equations tend to underestimate resting metabolism. For the same lean mass it gives a higher BMR than Katch-McArdle (about +170 kcal/day at 60 kg of lean mass, before the activity multiplier). Source: Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+      }
+    },
+    "equation": {
+      "legend": "Equation",
+      "locked": "Chosen automatically, it can't be changed.",
+      "info": "BMR (basal metabolic rate) is the energy your body uses at complete rest. Every activity option multiplies or adds to it. Mifflin-St Jeor is used by default; Katch-McArdle replaces it when you give a body fat percentage, and Tinsley (2019) when you also train with weights regularly.",
+      "mifflin": {
+        "name": "Mifflin-St Jeor",
+        "formula": "BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age + s, where s = +5 for males and −161 for females",
+        "reason": "Used because no body fat percentage is given.",
+        "withValues": "10 × {weight} + 6.25 × {height} − 5 × {age} {sign} {constant} = {bmr} kcal/day",
+        "source": "Source: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "katch": {
+        "name": "Katch-McArdle (Cunningham 1991)",
+        "formula": "BMR = 370 + 21.6 × lean mass (kg), where lean mass = weight × (1 − body fat %)",
+        "reason": "Used because you gave a body fat percentage.",
+        "withValues": "370 + 21.6 × {lean} = {bmr} kcal/day (lean mass {lean} kg)",
+        "source": "Source: Cunningham JJ. Am J Clin Nutr. 1991;54(6):963–969. Katch FI, McArdle WD. Nutrition, Weight Control and Exercise, 1977."
+      },
+      "incomplete": "Fill in your details to see the calculation.",
+      "tinsley": {
+        "name": "Tinsley et al. (2019)",
+        "formula": "BMR = 25.9 × lean mass (kg) + 284, where lean mass = weight × (1 − body fat %)",
+        "reason": "Used because you gave a body fat percentage and train with weights regularly.",
+        "withValues": "25.9 × {lean} + 284 = {bmr} kcal/day (lean mass {lean} kg)",
+        "source": "Source: Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+      }
+    },
+    "activity": {
+      "legend": "Activity",
+      "tabsLabel": "How to describe your activity",
+      "modes": {
+        "quick": {
+          "tab": "Quick",
+          "summary": "Pick a general activity level. Gives one average daily target.",
+          "info": "TDEE = BMR × multiplier. Each multiplier covers everything: daily movement, workouts and digestion. Simple but rough."
+        },
+        "refined": {
+          "tab": "Refined",
+          "summary": "Enter your steps and weekly workouts. Gives one average daily target.",
+          "info": "TDEE = BMR × 1.2 + step calories + (weekly workout calories ÷ 7). The 1.2 is the \"Sedentary\" level: digestion (about 10% of what you eat) and basic daily living, including about 2,500 steps. This mode is usually 10–15% below Quick mode for active people, because it only counts what you measure."
+        },
+        "deeper": {
+          "tab": "Deeper",
+          "summary": "Get a separate target for rest days, gym days, cardio days and days with both.",
+          "info": "Rest day = BMR × 1.2 + step calories. Each workout day adds that session's calories to the rest-day target. The weekly average weights each type of day by how many of them you have per week."
+        }
+      },
+      "quick": {
+        "legend": "Activity level",
+        "multiplier": "× {value}",
+        "info": "Your BMR is multiplied by the factor shown next to each level. A higher level means a higher daily target.",
+        "levels": {
+          "sedentary": {
+            "label": "Sedentary",
+            "description": "Desk job, little or no exercise"
+          },
+          "light": {
+            "label": "Lightly active",
+            "description": "Light exercise 1–3 days a week"
+          },
+          "moderate": {
+            "label": "Moderately active",
+            "description": "Moderate exercise 3–5 days a week"
+          },
+          "very": {
+            "label": "Very active",
+            "description": "Hard exercise 6–7 days a week"
+          },
+          "extra": {
+            "label": "Extra active",
+            "description": "Very hard exercise or a physical job"
+          }
+        }
+      },
+      "steps": {
+        "label": "Average steps per day",
+        "minLabel": "Minimum steps per day",
+        "info": "Only steps above 2,500 per day count, because those are already in the base (BMR × 1.2). Net kcal per 1,000 steps = 0.5 × weight (kg) × stride (km), with stride = 0.415 × height. For you: {perThousand} kcal per 1,000 steps. If your tracker counts steps from runs and you also add cardio sessions, those calories are counted twice. Source: ACSM walking equation (ACSM's Guidelines for Exercise Testing and Prescription).",
+        "minInfo": "Steps you take every day, including rest days; they are added to every type of day. Only steps above 2,500 count. Net kcal per 1,000 steps = 0.5 × weight (kg) × stride (km), with stride = 0.415 × height. For you: {perThousand} kcal per 1,000 steps. Source: ACSM walking equation (ACSM's Guidelines for Exercise Testing and Prescription).",
+        "result": "{kcal} kcal/day from steps"
+      },
+      "session": {
+        "gym": "Gym sessions",
+        "cardio": "Cardio sessions",
+        "perWeek": "Sessions per week",
+        "perWeekInfo": "The calories from all sessions in a week are spread evenly over 7 days.",
+        "intensity": "Intensity",
+        "intensityInfo": "Intensity sets the MET, the energy cost of the activity compared with resting. Net kcal = (MET − 1) × weight (kg) × hours. Gym: light 3.5, moderate 5, hard 6. Cardio: light 5, moderate 7, hard 10. Source: Ainsworth BE et al. 2011 Compendium of Physical Activities. Med Sci Sports Exerc. 2011;43(8):1575–1581.",
+        "intensities": {
+          "light": "Light",
+          "moderate": "Moderate",
+          "hard": "Hard"
+        },
+        "duration": "Duration",
+        "durationInfo": "Calories grow in proportion to session length.",
+        "useOverride": "I know the calories of one session",
+        "overrideLabel": "Calories per session",
+        "overrideInfo": "If a heart-rate watch or machine gives a figure you trust, enter it here: it replaces the estimate. Trackers often overestimate, especially for strength training, so a lower value is safer.",
+        "estimate": "Estimate: {kcal} kcal per session",
+        "weekly": "{kcal} kcal/day on average"
+      },
+      "deeper": {
+        "gymKcal": "Calories per gym session",
+        "gymKcalInfo": "Average net calories you burn in one gym session, on top of your rest-day needs. Net kcal = (MET − 1) × weight (kg) × hours. For you, 60 min at moderate intensity (MET 5) is about {estimate} kcal.",
+        "cardioKcal": "Calories per cardio session",
+        "cardioKcalInfo": "Average net calories you burn in one cardio session, on top of your rest-day needs. Net kcal = (MET − 1) × weight (kg) × hours. For you, 45 min at moderate intensity (MET 7) is about {estimate} kcal.",
+        "daysLegend": "Your typical week",
+        "daysInfo": "Only used for the weekly average. Days not counted here are rest days.",
+        "gymDays": "Gym-only days",
+        "cardioDays": "Cardio-only days",
+        "bothDays": "Days with gym and cardio",
+        "restDays": "{count, plural, =0 {No rest days} one {# rest day} other {# rest days}} per week",
+        "overbooked": "Your days add up to more than 7. The weekly average uses {count} days."
+      }
+    },
+    "goal": {
+      "legend": "Goal",
+      "info": "Daily change = rate (% of body weight per week) × weight (kg) × 7,700 kcal per kg ÷ 7, limited to 25% of maintenance so targets stay sustainable. Common rates: 0.5–1% per week to lose weight, 0.25–0.5% per week to gain. Source: Wishnofsky M. Am J Clin Nutr. 1958;6(5):542–546 (rule of thumb).",
+      "options": {
+        "cut": "Lose weight",
+        "bulk": "Gain weight"
+      },
+      "rate": "Rate",
+      "rateInfo": "Your own weekly rate, as a % of body weight. The higher the rate, the bigger the daily deficit or surplus. Losing more than 1% per week makes it harder to keep muscle.",
+      "rateResult": "{change} per week, {delta} kcal/day",
+      "override": {
+        "legend": "Custom adjustment",
+        "info": "Added to or removed from every target after your goal is applied. Use it to fine-tune after a few weeks of tracking your weight.",
+        "add": "Add",
+        "subtract": "Remove",
+        "amount": "Calories per day",
+        "toggle": "Add a custom adjustment"
+      },
+      "presetsLegend": "Pace",
+      "presets": {
+        "aggressiveCut": "Aggressive cut",
+        "cut": "Cut",
+        "leanCut": "Lean cut",
+        "maintain": "Maintain",
+        "leanBulk": "Lean bulk",
+        "bulk": "Bulk",
+        "custom": "Custom"
+      },
+      "presetRate": "{rate} %/week",
+      "presetMaintain": "Same weight",
+      "presetCustom": "Your own rate",
+      "direction": "Direction"
+    },
+    "results": {
+      "heading": "Your results",
+      "incomplete": "Fill in your details above to see your results.",
+      "bmr": "BMR (at rest)",
+      "maintenance": "Maintenance",
+      "target": "Daily target",
+      "breakdown": "Breakdown",
+      "base": "Base (BMR × 1.2)",
+      "steps": "Steps",
+      "exercise": "Workouts (weekly average)",
+      "override": "Custom adjustment",
+      "days": {
+        "rest": "Rest day",
+        "gym": "Gym day",
+        "cardio": "Cardio day",
+        "both": "Gym + cardio day",
+        "average": "Weekly average"
+      },
+      "maintenanceShort": "maintenance {kcal}",
+      "belowBmr": "Your target is below your BMR ({bmr} kcal/day). Eating this little is hard to sustain and may cost muscle; consider a slower rate.",
+      "summary": "Daily target: {kcal} kcal",
+      "scenarios": "Every scenario",
+      "scenariosInfo": "Targets for each goal from your maintenance, with your custom adjustment applied. Daily change = rate × weight × 7,700 kcal ÷ 7.",
+      "selected": "selected",
+      "perWeek": "{rate} %/wk",
+      "belowBmrShort": "below BMR",
+      "kcalPerDay": "kcal/day",
+      "dayTargets": "Targets by type of day",
+      "bmrShort": "BMR",
+      "capped": "limited to 25% of maintenance",
+      "cappedNote": "Your pace would need {requested} kcal/day; it is limited to {applied} kcal/day (25% of maintenance), about {rate} per week."
+    },
+    "errors": {
+      "required": "Enter a value.",
+      "range": "Enter a value between {min} and {max}."
+    },
+    "eyebrow": "Nutrition tool"
+  }
+}
