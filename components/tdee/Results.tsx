@@ -1,13 +1,14 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import type { Computation } from "@/lib/tdee/compute";
 import { InfoTip } from "./InfoTip";
 import type { SectionProps } from "./types";
 import { useNumberFormat } from "./useNumberFormat";
 
-export function Results({ state, comp }: Omit<SectionProps, "update">) {
+/** `comparison` is the compare toggle/list; `editing` is the active slot while comparison is on. */
+export function Results({ state, comp, comparison, editing }: Omit<SectionProps, "update"> & { comparison?: ReactNode; editing?: string | null }) {
   const t = useTranslations("Tdee.results");
   const tg = useTranslations("Tdee.goal");
   const n = useNumberFormat();
@@ -25,7 +26,10 @@ export function Results({ state, comp }: Omit<SectionProps, "update">) {
         <h2 id={headingId} className="caps text-panel-ink-2">
           {t("heading")}
         </h2>
-        <span className="rounded-full border border-panel-line px-3 py-1 text-xs font-medium">{tg(`presets.${state.goalPreset}`)}</span>
+        <span className="rounded-full border border-panel-line px-3 py-1 text-xs font-medium">
+          {editing && <span className="text-warm">{t("stateChip", { id: editing })} · </span>}
+          {tg(`presets.${state.goalPreset}`)}
+        </span>
       </div>
 
       <p role="status" className="sr-only">
@@ -60,6 +64,8 @@ export function Results({ state, comp }: Omit<SectionProps, "update">) {
       )}
 
       <EquationNote comp={comp} />
+
+      {comparison}
 
       {ready && (
         <>
@@ -287,7 +293,7 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
 }
 
 /** Small floating summary on narrow screens, where the results panel sits below the form. */
-export function MobileTargetBar({ comp }: { comp: Computation }) {
+export function MobileTargetBar({ comp, editing }: { comp: Computation; editing?: string | null }) {
   const t = useTranslations("Tdee.results");
   const n = useNumberFormat();
   if (comp.bmr === null || comp.maintenance === null) return null;
@@ -296,7 +302,15 @@ export function MobileTargetBar({ comp }: { comp: Computation }) {
       href="#results"
       className="focus-ring fixed inset-x-4 bottom-4 z-30 flex items-center justify-between rounded-full bg-panel px-5 py-3 text-panel-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)] lg:hidden"
     >
-      <span className="caps text-panel-ink-2">{t("target")}</span>
+      <span className="caps flex items-center gap-2 text-panel-ink-2">
+        {editing && (
+          <span className="grid size-6 place-items-center rounded-full bg-warm font-display text-xs font-semibold text-panel normal-case">
+            <span aria-hidden="true">{editing}</span>
+            <span className="sr-only">{t("stateChip", { id: editing })}</span>
+          </span>
+        )}
+        {t("target")}
+      </span>
       <span className="font-display text-xl font-semibold tracking-[-0.02em] tabular-nums">
         {n.kcal(comp.maintenance + comp.adjustment)} <span className="text-sm font-normal text-panel-ink-2">{t("kcalPerDay")}</span>
         <span aria-hidden="true" className="ml-2 text-panel-ink-2">↓</span>

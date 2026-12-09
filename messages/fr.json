@@ -258,12 +258,27 @@
       "dayTargets": "Objectifs par type de jour",
       "bmrShort": "BMR",
       "capped": "limité à 25 % du maintien",
-      "cappedNote": "Votre rythme demanderait {requested} kcal/jour ; il est limité à {applied} kcal/jour (25 % du maintien), soit environ {rate} par semaine."
+      "cappedNote": "Votre rythme demanderait {requested} kcal/jour ; il est limité à {applied} kcal/jour (25 % du maintien), soit environ {rate} par semaine.",
+      "stateChip": "Profil {id}"
     },
     "errors": {
       "required": "Saisissez une valeur.",
       "range": "Saisissez une valeur comprise entre {min} et {max}."
     },
-    "eyebrow": "Outil nutrition"
+    "eyebrow": "Outil nutrition",
+    "compare": {
+      "toggle": "Comparer des profils",
+      "info": "Enregistre vos réglages actuels comme profil A. « Ajouter un profil » fige le profil en cours et continue sur une copie : changez quelques réglages et comparez. Sélectionnez un profil pour le modifier à nouveau ; jusqu'à {max} profils, enregistrés dans ce navigateur. Désactiver la comparaison conserve vos profils.",
+      "legend": "Profils enregistrés",
+      "state": "Profil {id}",
+      "editing": "Modification du profil {id}",
+      "editingShort": "en cours",
+      "editingBanner": "Mode comparaison · profil {id} en cours",
+      "vs": "{delta} vs {id}",
+      "delete": "Supprimer le profil {id}",
+      "add": "Ajouter un profil (copie de {id})",
+      "count": "{count} / {max}",
+      "same": "identique à {id}"
+    }
   }
 }

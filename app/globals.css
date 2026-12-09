@@ -248,6 +248,20 @@ body::after {
     outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
+  .checkbox-panel {
+    border-color: var(--panel-ink-2);
+    background: transparent;
+  }
+  .checkbox-panel:checked {
+    background: var(--panel-ink);
+    border-color: var(--panel-ink);
+  }
+  .checkbox-panel:checked::after {
+    border-color: var(--panel);
+  }
+  .checkbox-panel:focus-visible {
+    outline-color: var(--panel-ink);
+  }
   @media (forced-colors: active) {
     .checkbox {
       appearance: auto;

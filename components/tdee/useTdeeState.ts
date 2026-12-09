@@ -1,65 +1,95 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import { DEFAULT_COMPARE, hydrateCompare, type CompareChange, type CompareState } from "@/lib/tdee/compare";
 import { DEFAULT_STATE, hydrateState, type TdeeState } from "@/lib/tdee/state";
 
-const KEY = "scale.tdee.v1";
-const listeners = new Set<() => void>();
-let memory: string | null = null;
-let cache: { raw: string | null; value: TdeeState } | null = null;
+/** A JSON value persisted in localStorage (in memory when storage is blocked), shared across tabs. */
+function createStore<T>(key: string, fallback: T, hydrate: (raw: unknown) => T) {
+  const listeners = new Set<() => void>();
+  let memory: string | null = null;
+  let cache: { raw: string | null; value: T } | null = null;
 
-function read(): string | null {
-  try {
-    return window.localStorage.getItem(KEY);
-  } catch {
-    return memory; // Storage blocked (private mode, policies): keep state in memory.
-  }
-}
-
-function write(raw: string) {
-  memory = raw;
-  try {
-    window.localStorage.setItem(KEY, raw);
-  } catch {
-    /* ignore */
-  }
-}
-
-function getSnapshot(): TdeeState {
-  const raw = read() ?? memory;
-  if (cache && cache.raw === raw) return cache.value;
-  let value = DEFAULT_STATE;
-  if (raw) {
+  function read(): string | null {
     try {
-      value = hydrateState(JSON.parse(raw));
+      return window.localStorage.getItem(key) ?? memory;
     } catch {
-      value = DEFAULT_STATE;
+      return memory; // Storage blocked (private mode, policies).
     }
   }
-  cache = { raw, value };
-  return value;
-}
 
-const getServerSnapshot = () => DEFAULT_STATE;
+  function get(): T {
+    const raw = read();
+    if (cache && cache.raw === raw) return cache.value;
+    let value = fallback;
+    if (raw) {
+      try {
+        value = hydrate(JSON.parse(raw));
+      } catch {
+        value = fallback;
+      }
+    }
+    cache = { raw, value };
+    return value;
+  }
 
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) listener();
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
-  };
-}
+  /** Writes without notifying, so several stores can change before one re-render. */
+  function set(value: T) {
+    const raw = JSON.stringify(value);
+    memory = raw;
+    try {
+      window.localStorage.setItem(key, raw);
+    } catch {
+      /* ignore */
+    }
+  }
 
-/** Form state persisted in localStorage; server render and first paint use defaults. */
-export function useTdeeState() {
-  const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const update = useCallback((updater: (prev: TdeeState) => TdeeState) => {
-    write(JSON.stringify(updater(getSnapshot())));
+  function notify() {
     listeners.forEach((l) => l());
+  }
+
+  function subscribe(listener: () => void) {
+    listeners.add(listener);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === key) listener();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      listeners.delete(listener);
+      window.removeEventListener("storage", onStorage);
+    };
+  }
+
+  return { get, set, notify, subscribe, getServer: () => fallback };
+}
+
+const stateStore = createStore("scale.tdee.v1", DEFAULT_STATE, hydrateState);
+const compareStore = createStore("scale.tdee.compare.v1", DEFAULT_COMPARE, hydrateCompare);
+
+/** Form state; server render and first paint use defaults. */
+export function useTdeeState() {
+  const state = useSyncExternalStore(stateStore.subscribe, stateStore.get, stateStore.getServer);
+  const update = useCallback((updater: (prev: TdeeState) => TdeeState) => {
+    stateStore.set(updater(stateStore.get()));
+    stateStore.notify();
   }, []);
   return [state, update] as const;
+}
+
+/**
+ * Saved states for comparison. `change` receives the live form state and returns the new
+ * comparison, optionally with a new form state (when switching or deleting slots).
+ */
+export function useCompareState() {
+  const compare = useSyncExternalStore(compareStore.subscribe, compareStore.get, compareStore.getServer);
+  const change = useCallback((fn: (c: CompareState, current: TdeeState) => CompareState | CompareChange) => {
+    const current = stateStore.get();
+    const result = fn(compareStore.get(), current);
+    const next = "compare" in result ? result : { compare: result, state: current };
+    compareStore.set(next.compare);
+    if (next.state !== current) stateStore.set(next.state);
+    compareStore.notify();
+    stateStore.notify();
+  }, []);
+  return [compare, change] as const;
 }

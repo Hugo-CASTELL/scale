@@ -258,12 +258,27 @@
       "dayTargets": "Targets by type of day",
       "bmrShort": "BMR",
       "capped": "limited to 25% of maintenance",
-      "cappedNote": "Your pace would need {requested} kcal/day; it is limited to {applied} kcal/day (25% of maintenance), about {rate} per week."
+      "cappedNote": "Your pace would need {requested} kcal/day; it is limited to {applied} kcal/day (25% of maintenance), about {rate} per week.",
+      "stateChip": "State {id}"
     },
     "errors": {
       "required": "Enter a value.",
       "range": "Enter a value between {min} and {max}."
     },
-    "eyebrow": "Nutrition tool"
+    "eyebrow": "Nutrition tool",
+    "compare": {
+      "toggle": "Compare states",
+      "info": "Saves your current settings as state A. “Add a state” freezes the state you're editing and continues on a copy, so you can change a few settings and compare. Select a state to edit it again; up to {max} states, saved in this browser. Turning this off keeps your states for later.",
+      "legend": "Saved states",
+      "state": "State {id}",
+      "editing": "Now editing state {id}",
+      "editingShort": "editing",
+      "editingBanner": "Comparison mode · editing state {id}",
+      "vs": "{delta} vs {id}",
+      "delete": "Delete state {id}",
+      "add": "Add a state (copy of {id})",
+      "count": "{count} / {max}",
+      "same": "same as {id}"
+    }
   }
 }

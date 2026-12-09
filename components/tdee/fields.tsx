@@ -167,15 +167,31 @@ export function RadioGroup<T extends string>({
   );
 }
 
-export function Checkbox({ label, checked, onChange, info }: { label: string; checked: boolean; onChange: (v: boolean) => void; info?: ReactNode }) {
+export function Checkbox({
+  label,
+  checked,
+  onChange,
+  info,
+  tone = "paper",
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  info?: ReactNode;
+  tone?: "paper" | "panel";
+}) {
   const id = useId();
   return (
     <div className="flex items-center gap-3">
-      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="checkbox" />
+      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className={tone === "panel" ? "checkbox checkbox-panel" : "checkbox"} />
       <label htmlFor={id} className="cursor-pointer font-medium">
         {label}
       </label>
-      {info && <InfoTip field={label}>{info}</InfoTip>}
+      {info && (
+        <InfoTip field={label} tone={tone}>
+          {info}
+        </InfoTip>
+      )}
     </div>
   );
 }
