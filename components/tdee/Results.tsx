@@ -7,8 +7,17 @@ import { InfoTip } from "./InfoTip";
 import type { SectionProps } from "./types";
 import { useNumberFormat } from "./useNumberFormat";
 
-/** `comparison` is the compare toggle/list; `editing` is the active slot while comparison is on. */
-export function Results({ state, comp, comparison, editing }: Omit<SectionProps, "update"> & { comparison?: ReactNode; editing?: string | null }) {
+/**
+ * `comparison` is the compare toggle/list; `editing` is the active slot while comparison is on;
+ * `pin` renders the pin control for a given target, shown under the main figure once complete.
+ */
+export function Results({
+  state,
+  comp,
+  comparison,
+  editing,
+  pin,
+}: Omit<SectionProps, "update"> & { comparison?: ReactNode; editing?: string | null; pin?: (target: number) => ReactNode }) {
   const t = useTranslations("Tdee.results");
   const tg = useTranslations("Tdee.goal");
   const n = useNumberFormat();
@@ -47,6 +56,8 @@ export function Results({ state, comp, comparison, editing }: Omit<SectionProps,
         {/* Warm-to-teal rule under the main figure. */}
         <div aria-hidden="true" className="mt-4 h-0.5 w-full rounded-full bg-linear-to-r from-warm via-warm to-accent" />
       </div>
+
+      {target !== null && pin?.(target)}
 
       {!ready ? (
         <p className="mt-5 text-panel-ink-2">{t("incomplete")}</p>

@@ -3,7 +3,9 @@
     "homeTitle": "Scale",
     "homeDescription": "Outils de nutrition.",
     "tdeeTitle": "Calculateur de TDEE",
-    "tdeeDescription": "Estimez combien de calories vous dépensez par jour (dépense énergétique journalière totale) et obtenez vos objectifs quotidiens pour maintenir, perdre ou prendre du poids."
+    "tdeeDescription": "Estimez combien de calories vous dépensez par jour (dépense énergétique journalière totale) et obtenez vos objectifs quotidiens pour maintenir, perdre ou prendre du poids.",
+    "dashboardTitle": "Tableau de bord",
+    "dashboardDescription": "Votre objectif calorique épinglé et son historique."
   },
   "Common": {
     "skipToContent": "Aller au contenu",
@@ -279,6 +281,21 @@
       "add": "Ajouter un profil (copie de {id})",
       "count": "{count} / {max}",
       "same": "identique à {id}"
+    },
+    "pin": {
+      "pin": "Épingler comme objectif",
+      "pinning": "Épinglage…",
+      "pinned": "Votre objectif épinglé",
+      "viewDashboard": "Voir le tableau de bord",
+      "current": "Objectif actuel : {kcal} kcal/jour",
+      "signInToPin": "Connectez-vous pour épingler cet objectif",
+      "pinnedStatus": "{kcal} kcal/jour épinglées comme objectif.",
+      "errors": {
+        "unauthenticated": "Votre session a expiré. Reconnectez-vous pour épingler cet objectif.",
+        "incomplete": "Renseignez vos informations pour épingler un objectif.",
+        "limit": "Vous avez atteint le nombre maximal d’objectifs enregistrés. Supprimez-en depuis votre tableau de bord.",
+        "invalid": "Cet objectif n’a pas pu être épinglé. Rechargez la page et réessayez."
+      }
     }
   },
   "Auth": {
@@ -324,6 +341,73 @@
       "intro": "Utilisez ce code pour vous connecter à scale :",
       "expiry": "Il expire dans 10 minutes et ne peut servir qu’une fois.",
       "ignore": "Si vous ne l’avez pas demandé, ignorez cet e-mail."
+    },
+    "dashboard": "Tableau de bord"
+  },
+  "Dashboard": {
+    "eyebrow": "Votre espace",
+    "title": "Tableau de bord",
+    "intro": "Votre objectif calorique épinglé et son évolution dans le temps.",
+    "loading": "Chargement de votre tableau de bord…",
+    "signInRequired": {
+      "title": "Connectez-vous pour voir votre tableau de bord",
+      "body": "Votre tableau de bord conserve les objectifs caloriques que vous épinglez depuis le calculateur de TDEE. Il est privé : vous seul pouvez le voir, une fois connecté.",
+      "cta": "Se connecter",
+      "calculator": "Ouvrir le calculateur de TDEE"
+    },
+    "goals": {
+      "heading": "Objectif calorique",
+      "recalculate": "Recalculer",
+      "empty": {
+        "title": "Aucun objectif épinglé",
+        "body": "Calculez votre objectif quotidien avec le calculateur de TDEE, puis épinglez-le depuis le panneau des résultats. Il apparaîtra ici.",
+        "cta": "Ouvrir le calculateur de TDEE"
+      },
+      "current": "Objectif actuel",
+      "kcalPerDay": "kcal/jour",
+      "pinnedOn": "Épinglé le <time>{date}</time>",
+      "days": "{count, plural, =0 {moins d’un jour} one {# jour} other {# jours}}",
+      "activeFor": "Actif depuis {days}",
+      "target": "Objectif quotidien (kcal)",
+      "goal": "Objectif",
+      "maintenance": "Maintien",
+      "bmr": "Métabolisme de base",
+      "weight": "Poids",
+      "activity": "Activité",
+      "history": "Objectifs précédents",
+      "historyCount": "{count, plural, one {# objectif} other {# objectifs}}",
+      "historyEmpty": "Quand vous épinglez un nouvel objectif, celui qu’il remplace est conservé ici pour que vous puissiez comparer.",
+      "period": "{from} → {to}",
+      "periodLabel": "Du {from} au {to}",
+      "vsCurrent": "{delta} kcal vs actuel",
+      "sameAsCurrent": "Identique à l’actuel",
+      "higher": "supérieur à l’objectif actuel",
+      "lower": "inférieur à l’objectif actuel",
+      "compare": "Comparer",
+      "compareLabel": "Comparer l’objectif épinglé le {date} avec l’objectif actuel",
+      "comparison": {
+        "caption": "Objectif épinglé le {date} comparé à l’objectif actuel",
+        "metric": "Valeur",
+        "thisGoal": "Cet objectif",
+        "current": "Actuel",
+        "difference": "Écart"
+      },
+      "delete": "Supprimer",
+      "deleteLabel": "Supprimer l’objectif épinglé le {date}",
+      "confirm": {
+        "title": "Supprimer cet objectif ?",
+        "body": "L’objectif de {kcal} kcal/jour épinglé le {date} sera supprimé définitivement.",
+        "currentNote": "C’est votre objectif actuel : votre objectif précédent le plus récent redeviendra l’objectif actuel.",
+        "currentNoteLast": "C’est votre seul objectif : votre tableau de bord sera vide jusqu’à ce que vous en épingliez un nouveau.",
+        "cancel": "Annuler",
+        "confirm": "Supprimer l’objectif",
+        "deleting": "Suppression…"
+      },
+      "deleted": "Objectif épinglé le {date} supprimé.",
+      "errors": {
+        "unauthenticated": "Votre session a expiré. Reconnectez-vous pour gérer vos objectifs.",
+        "not_found": "Cet objectif n’existe plus. La page a été mise à jour."
+      }
     }
   }
 }

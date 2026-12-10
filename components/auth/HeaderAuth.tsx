@@ -7,7 +7,7 @@ import { UserMenu } from "./UserMenu";
 export async function HeaderAuth() {
   const user = await getCurrentUser();
   if (user) return <UserMenu name={user.name} email={user.email} />;
-  return <SignInDialog providers={enabledProviders()} />;
+  return <SignInDialog providers={enabledProviders()} handleOAuthErrors />;
 }
 
 export function HeaderAuthFallback() {

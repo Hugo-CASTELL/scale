@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { TdeeCalculator } from "@/components/tdee/TdeeCalculator";
+import { getPinStatus } from "@/lib/goals/data";
 import { routing } from "@/i18n/routing";
 
 type Locale = (typeof routing.locales)[number];
@@ -21,8 +22,12 @@ export default async function TdeePage({ params }: PageProps<"/[locale]/tdee">) 
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("Tdee");
+  // Not awaited: the session read streams to the pin control behind its own <Suspense>,
+  // so the calculator itself stays in the static shell.
+  const pinStatus = getPinStatus();
   return (
     <TdeeCalculator
+      pinStatus={pinStatus}
       header={
         <header className="pt-10 pb-12 sm:pt-16 sm:pb-16">
           <p className="caps text-ink-2">{t("eyebrow")}</p>

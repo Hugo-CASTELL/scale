@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
+import { Link, usePathname } from "@/i18n/navigation";
 import { signOut } from "@/lib/auth/actions";
 
 export function UserMenu({ name, email }: { name: string | null; email: string }) {
@@ -10,6 +11,7 @@ export function UserMenu({ name, email }: { name: string | null; email: string }
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const label = name ?? email;
+  const onDashboard = usePathname() === "/dashboard";
 
   useEffect(() => {
     if (!open) return;
@@ -49,6 +51,15 @@ export function UserMenu({ name, email }: { name: string | null; email: string }
             <span className="caps block text-ink-2">{t("signedInAs")}</span>
             <span className="block truncate">{email}</span>
           </p>
+          <Link
+            href="/dashboard"
+            aria-current={onDashboard ? "page" : undefined}
+            onClick={() => setOpen(false)}
+            className="focus-ring inline-flex min-h-10 w-full items-center justify-between rounded-full bg-ink px-4 font-medium text-paper"
+          >
+            {t("dashboard")}
+            <span aria-hidden="true">→</span>
+          </Link>
           <form action={signOut}>
             <button
               type="submit"

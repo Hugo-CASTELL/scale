@@ -1,20 +1,23 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useMemo, type ReactNode } from "react";
+import { Suspense, useMemo, type ReactNode } from "react";
+import type { PinStatus } from "@/lib/goals/data";
 import { compute } from "@/lib/tdee/compute";
 import { ActivityModeTabs } from "./ActivityModeTabs";
 import { BodyFields } from "./BodyFields";
 import { GoalAdjustment } from "./GoalAdjustment";
 import { Comparison, type SlotView } from "./Comparison";
+import { PinGoal } from "./PinGoal";
 import { MobileTargetBar, Results } from "./Results";
 import { useCompareState, useTdeeState } from "./useTdeeState";
 
 /**
  * Two columns on desktop: page header + form on the left, results on the right starting level
- * with the title and sticking while the form scrolls. `header` and `footer` are server-rendered.
+ * with the title and sticking while the form scrolls. `header` and `footer` are server-rendered;
+ * `pinStatus` is an unresolved session read, so the pin control streams in on its own.
  */
-export function TdeeCalculator({ header, footer }: { header: ReactNode; footer: ReactNode }) {
+export function TdeeCalculator({ header, footer, pinStatus }: { header: ReactNode; footer: ReactNode; pinStatus: Promise<PinStatus> }) {
   const t = useTranslations("Tdee.compare");
   const [state, update] = useTdeeState();
   const [compare, change] = useCompareState();
@@ -47,7 +50,17 @@ export function TdeeCalculator({ header, footer }: { header: ReactNode; footer: 
         <div className="hidden lg:block">{footer}</div>
       </div>
       <div className="lg:sticky lg:top-6 lg:mt-16 lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:rounded-[24px] lg:[scrollbar-width:thin]">
-        <Results state={state} comp={comp} editing={editing} comparison={<Comparison compare={compare} change={change} slots={slots} />} />
+        <Results
+          state={state}
+          comp={comp}
+          editing={editing}
+          comparison={<Comparison compare={compare} change={change} slots={slots} />}
+          pin={(target) => (
+            <Suspense fallback={<div aria-hidden="true" className="mt-3 h-10" />}>
+              <PinGoal status={pinStatus} state={state} target={target} />
+            </Suspense>
+          )}
+        />
       </div>
       <div className="lg:hidden">{footer}</div>
       <MobileTargetBar comp={comp} editing={editing} />

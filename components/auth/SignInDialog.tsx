@@ -17,7 +17,24 @@ const primaryButton =
   "focus-ring inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-6 font-medium text-paper transition-opacity disabled:opacity-60";
 const linkButton = "focus-ring rounded text-sm text-ink-2 underline underline-offset-4 hover:text-ink disabled:opacity-60";
 
-export function SignInDialog({ providers }: { providers: { google: boolean; apple: boolean } }) {
+const headerTrigger = "focus-ring inline-flex h-9 items-center rounded-full bg-ink px-4 text-sm font-medium text-paper";
+
+/**
+ * Sign-in button and its modal. Several can live on a page (header, inline prompts): only the
+ * one with `handleOAuthErrors` (the header's) reopens to explain a failed OAuth callback.
+ */
+export function SignInDialog({
+  providers,
+  label,
+  triggerClassName = headerTrigger,
+  handleOAuthErrors = false,
+}: {
+  providers: { google: boolean; apple: boolean };
+  /** Trigger text; defaults to "Sign in". */
+  label?: string;
+  triggerClassName?: string;
+  handleOAuthErrors?: boolean;
+}) {
   const t = useTranslations("Auth");
   const locale = useLocale();
   // From next/navigation (not next-intl), so it keeps the locale prefix: OAuth returns here.
@@ -34,6 +51,7 @@ export function SignInDialog({ providers }: { providers: { google: boolean; appl
 
   // An OAuth callback that failed comes back with ?auth_error=…: reopen the modal to explain.
   useEffect(() => {
+    if (!handleOAuthErrors) return;
     const url = new URL(window.location.href);
     const code = url.searchParams.get("auth_error");
     if (!code) return;
@@ -42,7 +60,7 @@ export function SignInDialog({ providers }: { providers: { google: boolean; appl
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after hydration
     setOauthError(OAUTH_ERRORS.has(code) ? code : "unknown");
     dialogRef.current?.showModal();
-  }, []);
+  }, [handleOAuthErrors]);
 
   const step = state.step === "code" && !editingEmail ? "code" : "email";
 
@@ -62,10 +80,11 @@ export function SignInDialog({ providers }: { providers: { google: boolean; appl
     <>
       <button
         type="button"
+        aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
-        className="focus-ring inline-flex h-9 items-center rounded-full bg-ink px-4 text-sm font-medium text-paper"
+        className={triggerClassName}
       >
-        {t("signIn")}
+        {label ?? t("signIn")}
       </button>
 
       <dialog

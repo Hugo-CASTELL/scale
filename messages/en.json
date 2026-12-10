@@ -3,7 +3,9 @@
     "homeTitle": "Scale",
     "homeDescription": "Nutrition tools.",
     "tdeeTitle": "TDEE calculator",
-    "tdeeDescription": "Estimate how many calories you burn per day (Total Daily Energy Expenditure) and get daily targets to maintain, lose or gain weight."
+    "tdeeDescription": "Estimate how many calories you burn per day (Total Daily Energy Expenditure) and get daily targets to maintain, lose or gain weight.",
+    "dashboardTitle": "Dashboard",
+    "dashboardDescription": "Your pinned calorie goal and its history."
   },
   "Common": {
     "skipToContent": "Skip to content",
@@ -279,6 +281,21 @@
       "add": "Add a state (copy of {id})",
       "count": "{count} / {max}",
       "same": "same as {id}"
+    },
+    "pin": {
+      "pin": "Pin as my goal",
+      "pinning": "Pinning…",
+      "pinned": "Your pinned goal",
+      "viewDashboard": "View dashboard",
+      "current": "Current goal: {kcal} kcal/day",
+      "signInToPin": "Sign in to pin this goal",
+      "pinnedStatus": "{kcal} kcal/day pinned as your goal.",
+      "errors": {
+        "unauthenticated": "Your session has ended. Sign in again to pin this goal.",
+        "incomplete": "Fill in your details to pin a goal.",
+        "limit": "You have reached the maximum number of saved goals. Delete old ones from your dashboard.",
+        "invalid": "This goal could not be pinned. Reload the page and try again."
+      }
     }
   },
   "Auth": {
@@ -324,6 +341,73 @@
       "intro": "Use this code to sign in to scale:",
       "expiry": "It expires in 10 minutes and can be used only once.",
       "ignore": "If you did not ask for it, you can ignore this email."
+    },
+    "dashboard": "Dashboard"
+  },
+  "Dashboard": {
+    "eyebrow": "Your space",
+    "title": "Dashboard",
+    "intro": "Your pinned calorie goal and how it changed over time.",
+    "loading": "Loading your dashboard…",
+    "signInRequired": {
+      "title": "Sign in to see your dashboard",
+      "body": "Your dashboard keeps the calorie goals you pin from the TDEE calculator. It is private: only you can see it, once signed in.",
+      "cta": "Sign in",
+      "calculator": "Open the TDEE calculator"
+    },
+    "goals": {
+      "heading": "Calorie goal",
+      "recalculate": "Recalculate",
+      "empty": {
+        "title": "No goal pinned yet",
+        "body": "Work out your daily target in the TDEE calculator, then pin it from the results panel. It will show up here.",
+        "cta": "Open the TDEE calculator"
+      },
+      "current": "Current goal",
+      "kcalPerDay": "kcal/day",
+      "pinnedOn": "Pinned on <time>{date}</time>",
+      "days": "{count, plural, =0 {less than a day} one {# day} other {# days}}",
+      "activeFor": "Active for {days}",
+      "target": "Daily target (kcal)",
+      "goal": "Goal",
+      "maintenance": "Maintenance",
+      "bmr": "BMR",
+      "weight": "Weight",
+      "activity": "Activity",
+      "history": "Previous goals",
+      "historyCount": "{count, plural, one {# goal} other {# goals}}",
+      "historyEmpty": "When you pin a new goal, the one it replaces is kept here so you can compare.",
+      "period": "{from} → {to}",
+      "periodLabel": "From {from} to {to}",
+      "vsCurrent": "{delta} kcal vs current",
+      "sameAsCurrent": "Same as current",
+      "higher": "higher than the current goal",
+      "lower": "lower than the current goal",
+      "compare": "Compare",
+      "compareLabel": "Compare the goal pinned on {date} with the current goal",
+      "comparison": {
+        "caption": "Goal pinned on {date} compared with the current goal",
+        "metric": "Figure",
+        "thisGoal": "This goal",
+        "current": "Current",
+        "difference": "Difference"
+      },
+      "delete": "Delete",
+      "deleteLabel": "Delete the goal pinned on {date}",
+      "confirm": {
+        "title": "Delete this goal?",
+        "body": "The goal of {kcal} kcal/day pinned on {date} will be deleted for good.",
+        "currentNote": "It is your current goal: your most recent previous goal will become current again.",
+        "currentNoteLast": "It is your only goal: your dashboard will be empty until you pin a new one.",
+        "cancel": "Cancel",
+        "confirm": "Delete goal",
+        "deleting": "Deleting…"
+      },
+      "deleted": "Goal pinned on {date} deleted.",
+      "errors": {
+        "unauthenticated": "Your session has ended. Sign in again to manage your goals.",
+        "not_found": "This goal no longer exists. The page has been updated."
+      }
     }
   }
 }

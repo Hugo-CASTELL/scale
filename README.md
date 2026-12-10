@@ -17,6 +17,14 @@ pnpm db:deploy              # apply migrations (pnpm db:migrate after editing pr
 Google and Apple buttons only appear once their credentials are set. Without `RESEND_API_KEY`,
 email codes are printed in the dev server console.
 
+### Dashboard
+
+Signed-in users can pin the TDEE calculator's daily target as their calorie goal. `/dashboard`
+(private, per user) shows the current goal and the goals it replaced, with dates, a comparison
+with the current goal and deletion. Goal figures are recomputed on the server from the
+calculator inputs (`lib/goals/`). Each dashboard widget is a `DashboardSection` streamed behind
+its own `<Suspense>` in `components/dashboard/DashboardContent.tsx`.
+
 ### Development server
 
 First, run the development server:

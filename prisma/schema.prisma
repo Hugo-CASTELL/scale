@@ -18,6 +18,7 @@ model User {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
   accounts     Account[]
+  calorieGoals CalorieGoal[]
 }
 
 enum Provider {
@@ -53,4 +54,31 @@ model EmailCode {
   createdAt DateTime @default(now())
 
   @@index([email, createdAt])
+}
+
+/// A daily calorie target the user pinned from the TDEE calculator. The newest goal is current
+/// (`replacedAt` null); pinning another one stamps `replacedAt` on it. Figures are recomputed
+/// on the server from the `inputs` snapshot, never taken from the client.
+model CalorieGoal {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  userId      String    @db.Uuid
+  /// Daily target in kcal.
+  kcal        Int
+  maintenance Int
+  bmr         Int
+  /// Goal preset id (see lib/tdee/goal.ts).
+  goalPreset  String
+  /// Signed weekly rate, % of body weight.
+  ratePct     Float
+  /// Activity mode: quick | refined | deeper.
+  mode        String
+  weightKg    Float
+  /// Calculator form state (TdeeState v1) the goal was computed from.
+  inputs      Json
+  pinnedAt    DateTime  @default(now())
+  /// When a newer goal replaced this one; null for the current goal.
+  replacedAt  DateTime?
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, pinnedAt])
 }
