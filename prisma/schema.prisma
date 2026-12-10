@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Every user has an email that was verified, either by a provider (Google, Apple) or by an
+/// emailed code. Accounts from different sign-in methods are linked through that email.
+model User {
+  id           String    @id @default(uuid(7)) @db.Uuid
+  email        String    @unique
+  name         String?
+  image        String?
+  lastSignInAt DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  accounts     Account[]
+}
+
+enum Provider {
+  google
+  apple
+}
+
+/// An OAuth/OIDC identity linked to a user. No provider tokens are stored: we only need the
+/// identity at sign-in time.
+model Account {
+  id                String   @id @default(uuid(7)) @db.Uuid
+  userId            String   @db.Uuid
+  provider          Provider
+  /// The provider's stable subject identifier (`sub` claim).
+  providerAccountId String
+  /// Email reported by the provider when the account was linked.
+  email             String?
+  createdAt         DateTime @default(now())
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+/// One-time sign-in code sent by email. Only an HMAC of the code is stored; rows are deleted
+/// once used and pruned after a day.
+model EmailCode {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  email     String
+  codeHash  String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+}

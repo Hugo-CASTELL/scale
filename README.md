@@ -2,6 +2,23 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+### Database and authentication
+
+Sign-in works with Google, Apple, or a one-time code sent by email (no passwords). Sessions are
+stateless: a signed JWT (jose) in an HttpOnly cookie, valid for a week after the last visit.
+Users, linked provider accounts and pending email codes live in PostgreSQL through Prisma.
+
+```bash
+cp .env.example .env        # then set AUTH_SECRET: openssl rand -base64 32
+pnpm db:up                  # PostgreSQL in Docker (compose.yaml)
+pnpm db:deploy              # apply migrations (pnpm db:migrate after editing prisma/schema.prisma)
+```
+
+Google and Apple buttons only appear once their credentials are set. Without `RESEND_API_KEY`,
+email codes are printed in the dev server console.
+
+### Development server
+
 First, run the development server:
 
 ```bash

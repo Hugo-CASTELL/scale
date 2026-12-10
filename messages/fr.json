@@ -280,5 +280,50 @@
       "count": "{count} / {max}",
       "same": "identique à {id}"
     }
+  },
+  "Auth": {
+    "signIn": "Se connecter",
+    "dialogTitle": "Se connecter à scale",
+    "dialogIntro": "Aucun mot de passe. Continuez avec un compte que vous avez déjà, ou recevez un code à usage unique par e-mail.",
+    "close": "Fermer",
+    "continueWithGoogle": "Continuer avec Google",
+    "continueWithApple": "Continuer avec Apple",
+    "or": "ou",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "vous@exemple.fr",
+    "sendCode": "Recevoir un code",
+    "sending": "Envoi…",
+    "codeLabel": "Code à 6 chiffres",
+    "codeSentTo": "Nous avons envoyé un code à {email}. Il expire dans 10 minutes.",
+    "verify": "Se connecter",
+    "verifying": "Vérification…",
+    "resend": "Envoyer un nouveau code",
+    "resent": "Un nouveau code est en route.",
+    "changeEmail": "Utiliser un autre e-mail",
+    "staySignedIn": "Vous restez connecté sur ce navigateur tant que vous revenez dans la semaine.",
+    "errors": {
+      "invalid_email": "Saisissez une adresse e-mail valide.",
+      "invalid_code": "Ce code est incorrect. Vérifiez le dernier e-mail et réessayez.",
+      "expired": "Ce code a expiré. Demandez-en un nouveau.",
+      "too_many_attempts": "Trop de codes incorrects. Demandez-en un nouveau.",
+      "cooldown": "Attendez {seconds} s avant de demander un nouveau code.",
+      "rate_limited": "Trop de codes demandés. Réessayez dans {minutes} min.",
+      "send_failed": "L’e-mail n’a pas pu être envoyé. Réessayez dans un instant.",
+      "cancelled": "La connexion a été annulée.",
+      "invalid_state": "La connexion a expiré ou a été interrompue. Veuillez réessayer.",
+      "email_unverified": "Ce compte n’a pas d’adresse e-mail vérifiée, il ne peut pas servir à se connecter.",
+      "provider_error": "La connexion a échoué chez le fournisseur. Veuillez réessayer.",
+      "provider_disabled": "Ce mode de connexion n’est pas disponible.",
+      "unknown": "Une erreur est survenue. Veuillez réessayer."
+    },
+    "account": "Compte",
+    "signedInAs": "Connecté en tant que",
+    "signOut": "Se déconnecter",
+    "email": {
+      "subject": "{code} est votre code de connexion scale",
+      "intro": "Utilisez ce code pour vous connecter à scale :",
+      "expiry": "Il expire dans 10 minutes et ne peut servir qu’une fois.",
+      "ignore": "Si vous ne l’avez pas demandé, ignorez cet e-mail."
+    }
   }
 }

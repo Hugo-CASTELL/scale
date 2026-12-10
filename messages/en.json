@@ -280,5 +280,50 @@
       "count": "{count} / {max}",
       "same": "same as {id}"
     }
+  },
+  "Auth": {
+    "signIn": "Sign in",
+    "dialogTitle": "Sign in to scale",
+    "dialogIntro": "No password needed. Continue with an account you already have, or get a one-time code by email.",
+    "close": "Close",
+    "continueWithGoogle": "Continue with Google",
+    "continueWithApple": "Continue with Apple",
+    "or": "or",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Email me a code",
+    "sending": "Sending…",
+    "codeLabel": "6-digit code",
+    "codeSentTo": "We sent a code to {email}. It expires in 10 minutes.",
+    "verify": "Sign in",
+    "verifying": "Checking…",
+    "resend": "Send a new code",
+    "resent": "A new code is on its way.",
+    "changeEmail": "Use another email",
+    "staySignedIn": "You stay signed in on this browser as long as you come back within a week.",
+    "errors": {
+      "invalid_email": "Enter a valid email address.",
+      "invalid_code": "This code is not right. Check the latest email and try again.",
+      "expired": "This code has expired. Ask for a new one.",
+      "too_many_attempts": "Too many wrong codes. Ask for a new one.",
+      "cooldown": "Wait {seconds} s before asking for a new code.",
+      "rate_limited": "Too many codes requested. Try again in {minutes} min.",
+      "send_failed": "We could not send the email. Try again in a moment.",
+      "cancelled": "Sign-in was cancelled.",
+      "invalid_state": "Sign-in expired or was interrupted. Please try again.",
+      "email_unverified": "This account has no verified email address, so it cannot be used to sign in.",
+      "provider_error": "Sign-in failed on the provider side. Please try again.",
+      "provider_disabled": "This sign-in method is not available.",
+      "unknown": "Something went wrong. Please try again."
+    },
+    "account": "Account",
+    "signedInAs": "Signed in as",
+    "signOut": "Sign out",
+    "email": {
+      "subject": "{code} is your scale sign-in code",
+      "intro": "Use this code to sign in to scale:",
+      "expiry": "It expires in 10 minutes and can be used only once.",
+      "ignore": "If you did not ask for it, you can ignore this email."
+    }
   }
 }

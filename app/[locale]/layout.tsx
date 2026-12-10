@@ -2,6 +2,8 @@ import { Bricolage_Grotesque, Geist_Mono, Host_Grotesk } from "next/font/google"
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
+import { HeaderAuth, HeaderAuthFallback } from "@/components/auth/HeaderAuth";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -46,7 +48,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <Link href="/" className="focus-ring rounded font-display text-xl font-bold tracking-[-0.04em]">
               scale<span className="text-accent">.</span>
             </Link>
-            <LanguageSwitcher />
+            <div className="flex items-center gap-3">
+              <LanguageSwitcher />
+              <Suspense fallback={<HeaderAuthFallback />}>
+                <HeaderAuth />
+              </Suspense>
+            </div>
           </header>
           <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-5 pb-16 sm:px-8">
             {children}
