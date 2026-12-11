@@ -21,7 +21,7 @@ export function useGoalFormat() {
     kcal: (v: number) => `${n.kcal(v)} ${t("units.kcal")}`,
     signedKcal: (v: number) => `${n.signed(v)} ${t("units.kcal")}`,
     /** e.g. "Cut · −0.5 %/wk" */
-    goal: (g: GoalDTO) => {
+    goal: (g: Pick<GoalDTO, "goalPreset" | "ratePct">) => {
       const preset = t(`goal.presets.${g.goalPreset}`);
       return g.ratePct === 0 ? preset : `${preset} · ${t("results.perWeek", { rate: n.signedDec(g.ratePct, 2) })}`;
     },

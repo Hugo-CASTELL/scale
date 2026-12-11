@@ -347,11 +347,11 @@
   "Dashboard": {
     "eyebrow": "Votre espace",
     "title": "Tableau de bord",
-    "intro": "Votre objectif calorique épinglé et son évolution dans le temps.",
+    "intro": "Votre poids au jour le jour, sa tendance et vos objectifs caloriques dans le temps.",
     "loading": "Chargement de votre tableau de bord…",
     "signInRequired": {
       "title": "Connectez-vous pour voir votre tableau de bord",
-      "body": "Votre tableau de bord conserve les objectifs caloriques que vous épinglez depuis le calculateur de TDEE. Il est privé : vous seul pouvez le voir, une fois connecté.",
+      "body": "Votre tableau de bord garde vos pesées et les objectifs caloriques que vous épinglez depuis le calculateur TDEE. Il est privé : vous seul pouvez le voir, une fois connecté.",
       "cta": "Se connecter",
       "calculator": "Ouvrir le calculateur de TDEE"
     },
@@ -407,6 +407,87 @@
       "errors": {
         "unauthenticated": "Votre session a expiré. Reconnectez-vous pour gérer vos objectifs.",
         "not_found": "Cet objectif n’existe plus. La page a été mise à jour."
+      }
+    },
+    "weight": {
+      "heading": "Poids",
+      "form": {
+        "titleToday": "Poids du jour",
+        "titleOther": "Poids du {date}",
+        "weight": "Poids",
+        "date": "Date",
+        "submit": "Enregistrer",
+        "update": "Mettre à jour",
+        "saving": "Enregistrement…",
+        "existing": "Déjà saisi pour ce jour : {weight}. L’enregistrement le remplace.",
+        "saved": "{weight} enregistré pour le {date}.",
+        "updated": "Poids du {date} mis à jour : {weight}."
+      },
+      "errors": {
+        "unauthenticated": "Votre session a expiré. Reconnectez-vous pour enregistrer votre poids.",
+        "limit": "Vous avez atteint le nombre maximal de pesées. Supprimez-en d’anciennes pour en ajouter.",
+        "date": "Choisissez un jour entre le 1er janvier 2000 et aujourd’hui.",
+        "weight": "Saisissez un poids entre {min} et {max} {unit}, par exemple 72,4."
+      },
+      "empty": {
+        "title": "Aucune pesée pour l’instant",
+        "body": "Pesez-vous le matin, idéalement tous les jours. Après quelques jours, la courbe de tendance lisse les variations quotidiennes (eau, repas) et montre où va vraiment votre poids, objectif par objectif."
+      },
+      "stats": {
+        "latest": "Dernière pesée",
+        "trend": "Tendance",
+        "trendNote": "Lissée : sans les variations du jour",
+        "rate": "4 dernières semaines",
+        "perWeek": "{change}/sem.",
+        "pace": "Objectif actuel : {change}/sem.",
+        "noGoal": "Aucun objectif épinglé pour comparer",
+        "notEnough": "Il faut {count} pesées sur au moins une semaine"
+      },
+      "rangeLegend": "Période affichée",
+      "ranges": {
+        "30": "30 jours",
+        "90": "90 jours",
+        "365": "1 an",
+        "all": "Tout"
+      },
+      "directions": {
+        "cut": "Perte",
+        "maintain": "Maintien",
+        "bulk": "Prise"
+      },
+      "chart": {
+        "label": "Graphique du poids, {range} : {count, plural, =0 {aucune pesée} one {# pesée} other {# pesées}}, avec la tendance et l’objectif de chaque jour",
+        "keyboard": "Utilisez les flèches gauche et droite pour parcourir les pesées, Début et Fin pour la première et la dernière. Le tableau ci-dessous les liste toutes.",
+        "point": "{date} : {weight}, tendance {trend}. {goal}",
+        "goal": "Objectif : {goal}, {kcal} kcal/jour.",
+        "noGoal": "Aucun objectif à cette date",
+        "weight": "Pesée",
+        "trend": "tendance",
+        "perDay": "/jour",
+        "emptyRange": "Aucune pesée sur cette période."
+      },
+      "table": {
+        "show": "Afficher {count, plural, one {la pesée} other {les # pesées}} de la période",
+        "hide": "Masquer les pesées",
+        "caption": "Pesées de la période affichée, de la plus récente à la plus ancienne",
+        "date": "Date",
+        "weight": "Poids",
+        "trend": "Tendance",
+        "goal": "Objectif",
+        "actions": "Actions",
+        "edit": "Modifier",
+        "editLabel": "Modifier la pesée du {date}",
+        "delete": "Supprimer",
+        "deleteLabel": "Supprimer la pesée du {date}",
+        "confirm": "Supprimer",
+        "confirmLabel": "Confirmer : supprimer définitivement la pesée du {date}",
+        "deleting": "Suppression…",
+        "cancel": "Annuler",
+        "deleted": "Pesée du {date} supprimée.",
+        "errors": {
+          "unauthenticated": "Votre session a expiré. Reconnectez-vous pour gérer vos pesées.",
+          "not_found": "Cette pesée n’existe plus. La page a été mise à jour."
+        }
       }
     }
   }

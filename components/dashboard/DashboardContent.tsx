@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth/dal";
 import { enabledProviders } from "@/lib/auth/env";
 import { DashboardSectionSkeleton } from "./DashboardSection";
 import { GoalsSection } from "./goals/GoalsSection";
+import { WeightSection } from "./weight/WeightSection";
 
 /**
  * Everything behind the session. Signed-out visitors get a sign-in prompt and no data; each
@@ -18,6 +19,9 @@ export async function DashboardContent() {
 
   return (
     <div className="grid gap-12">
+      <Suspense fallback={<DashboardSectionSkeleton label={t("loading")} />}>
+        <WeightSection />
+      </Suspense>
       <Suspense fallback={<DashboardSectionSkeleton label={t("loading")} />}>
         <GoalsSection />
       </Suspense>

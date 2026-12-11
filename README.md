@@ -22,7 +22,13 @@ email codes are printed in the dev server console.
 Signed-in users can pin the TDEE calculator's daily target as their calorie goal. `/dashboard`
 (private, per user) shows the current goal and the goals it replaced, with dates, a comparison
 with the current goal and deletion. Goal figures are recomputed on the server from the
-calculator inputs (`lib/goals/`). Each dashboard widget is a `DashboardSection` streamed behind
+calculator inputs (`lib/goals/`).
+
+The dashboard also logs one weigh-in per calendar day (the user's own day, sent by the browser;
+logging a day again replaces it). The chart shows the weigh-ins, a smoothed trend (exponential
+moving average, 10% per day) and colored bands for the goal in force each day (losing,
+maintaining, gaining); hovering or using the arrow keys gives the details of a day, and a table
+view lists every value. Trend and pace logic lives in `lib/weights/`. Each dashboard widget is a `DashboardSection` streamed behind
 its own `<Suspense>` in `components/dashboard/DashboardContent.tsx`.
 
 ### Development server

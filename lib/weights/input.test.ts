@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { kgToLb } from "../tdee/units";
+import { parseWeightInput } from "./input";
+
+const now = new Date("2026-12-10T12:00:00Z");
+const parse = (date: unknown, weight: unknown, unit: unknown = "metric") => parseWeightInput({ date, weight, unit }, now);
+
+describe("parseWeightInput", () => {
+  it("accepts a metric weight", () => expect(parse("2026-12-10", "72.4")).toEqual({ ok: true, date: "2026-12-10", weightKg: 72.4, unit: "metric" }));
+  it("accepts a decimal comma", () => expect(parse("2026-12-10", "72,4")).toMatchObject({ ok: true, weightKg: 72.4 }));
+  it("converts pounds and keeps them exact", () => {
+    const r = parse("2026-12-10", "160.2", "imperial");
+    expect(r.ok && Math.round(kgToLb(r.weightKg) * 10) / 10).toBe(160.2);
+  });
+  it("allows tomorrow (time zones ahead of UTC) but not later", () => {
+    expect(parse("2026-12-11", "70").ok).toBe(true);
+    expect(parse("2026-12-12", "70")).toEqual({ ok: false, error: "date" });
+  });
+  it("rejects bad dates", () => {
+    expect(parse("2026-02-30", "70")).toEqual({ ok: false, error: "date" });
+    expect(parse("1999-12-31", "70")).toEqual({ ok: false, error: "date" });
+    expect(parse(undefined, "70")).toEqual({ ok: false, error: "date" });
+  });
+  it("rejects weights out of range or malformed", () => {
+    for (const w of ["", "abc", "29", "301", "1e2", "-70", "70.123", "Infinity"]) expect(parse("2026-12-10", w)).toEqual({ ok: false, error: "weight" });
+  });
+});

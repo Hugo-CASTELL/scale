@@ -19,6 +19,7 @@ model User {
   updatedAt    DateTime  @updatedAt
   accounts     Account[]
   calorieGoals CalorieGoal[]
+  weights      WeightEntry[]
 }
 
 enum Provider {
@@ -81,4 +82,20 @@ model CalorieGoal {
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, pinnedAt])
+}
+
+/// One weigh-in per calendar day (the user's own day, sent by the browser). Logging the same day
+/// again replaces the entry.
+model WeightEntry {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  userId    String   @db.Uuid
+  date      DateTime @db.Date
+  weightKg  Float
+  /// Unit system the weight was entered in (metric | imperial), to show it back the same way.
+  unit      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
 }
