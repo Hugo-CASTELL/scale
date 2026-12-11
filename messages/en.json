@@ -347,7 +347,7 @@
   "Dashboard": {
     "eyebrow": "Your space",
     "title": "Dashboard",
-    "intro": "Log your weight, follow its trend, and see your calorie goals over time.",
+    "intro": "Log your weight and body fat, follow their trend, and see your calorie goals over time.",
     "loading": "Loading your dashboard…",
     "signInRequired": {
       "title": "Sign in to see your dashboard",
@@ -421,13 +421,58 @@
         "saving": "Saving…",
         "existing": "Already logged for this day: {weight}. Saving replaces it.",
         "saved": "{weight} logged for {date}.",
-        "updated": "Weight of {date} updated to {weight}."
+        "updated": "Weight of {date} updated to {weight}.",
+        "existingBodyFat": "Already logged for this day: {weight}, body fat {bodyFat}. Saving replaces both.",
+        "savedBodyFat": "{weight} and {bodyFat} body fat logged for {date}.",
+        "updatedBodyFat": "Weigh-in of {date} updated to {weight}, {bodyFat} body fat.",
+        "bodyFat": {
+          "legend": "Body fat (optional)",
+          "method": "How it was measured",
+          "methods": {
+            "none": "Not logged",
+            "visual": "By eye",
+            "scale": "Smart scale"
+          },
+          "value": "Reading",
+          "scaleHint": "As shown by your scale, e.g. 18.4. Readings vary with hydration: weigh in at the same time each day.",
+          "sex": "Bands for",
+          "male": "Men",
+          "female": "Women",
+          "visualHint": "Pick the band that looks most like you in the mirror, relaxed, in good light. It's a rough estimate (stored as the band's middle value).",
+          "band": "{min}–{max}%",
+          "bandOpen": "{min}% and more",
+          "custom": "Other value",
+          "customDescription": "None of these fits, e.g. a very lean athlete below the bands. Enter your own estimate.",
+          "customValue": "Your estimate",
+          "customHint": "A whole number or one decimal, e.g. 5 or 4.5. Shown as an estimate (≈).",
+          "bands": {
+            "male": {
+              "1": "Very lean: abs and veins clearly visible, muscles sharply separated.",
+              "2": "Lean: abs visible, some separation between muscles.",
+              "3": "Fit: abs outline faint, muscles defined but smoother.",
+              "4": "Average: no visible abs, a little fat around the waist.",
+              "5": "Above average: a soft belly, love handles starting.",
+              "6": "High: belly rounded, fat on the chest, back and sides.",
+              "7": "Very high: fat clearly carried all over, waist wider than hips."
+            },
+            "female": {
+              "1": "Very lean: abs visible, little fat on hips and thighs.",
+              "2": "Lean: flat stomach, some abs outline, muscle tone visible.",
+              "3": "Fit: toned, a little fat on hips and thighs, no visible abs.",
+              "4": "Average: soft curves, some fat on the belly, hips and thighs.",
+              "5": "Above average: rounder belly, fuller hips and thighs.",
+              "6": "High: fat clearly on the belly, arms, hips and thighs.",
+              "7": "Very high: fat carried all over, waist close to or wider than hips."
+            }
+          }
+        }
       },
       "errors": {
         "unauthenticated": "Your session has ended. Sign in again to log your weight.",
         "limit": "You have reached the maximum number of weigh-ins. Delete old ones to log new ones.",
         "date": "Pick a day between 1 January 2000 and today.",
-        "weight": "Enter a weight between {min} and {max} {unit}, e.g. 72.4."
+        "weight": "Enter a weight between {min} and {max} {unit}, e.g. 72.4.",
+        "bodyFat": "Enter a body fat between {min} and {max}%, e.g. 18.4, or pick a band."
       },
       "empty": {
         "title": "No weigh-ins yet",
@@ -441,7 +486,11 @@
         "perWeek": "{change}/wk",
         "pace": "Current goal: {change}/wk",
         "noGoal": "No goal pinned to compare with",
-        "notEnough": "Needs {count} weigh-ins over at least a week"
+        "notEnough": "Needs {count} weigh-ins over at least a week",
+        "bodyFat": "Body fat",
+        "leanMass": "Lean mass {weight}",
+        "visual": "estimated by eye",
+        "scale": "smart scale"
       },
       "rangeLegend": "Period shown",
       "ranges": {
@@ -466,6 +515,17 @@
         "perDay": "/day",
         "emptyRange": "No weigh-ins in this period."
       },
+      "bodyFatChart": {
+        "title": "Body fat",
+        "label": "Body fat chart, {range}: {count, plural, =0 {no readings} one {# reading} other {# readings}}",
+        "keyboard": "Use the left and right arrow keys to go through the readings, Home and End for the first and last. The table below lists them all.",
+        "point": "{date}: {bodyFat}, {method}.",
+        "pointTrend": "{date}: {bodyFat}, {method}, trend {trend}.",
+        "scale": "Smart scale",
+        "visual": "By eye",
+        "trend": "trend (smart scale only)",
+        "trendShort": "trend"
+      },
       "table": {
         "show": "Show the {count, plural, one {weigh-in} other {# weigh-ins}} of this period",
         "hide": "Hide the weigh-ins",
@@ -487,7 +547,8 @@
         "errors": {
           "unauthenticated": "Your session has ended. Sign in again to manage your weigh-ins.",
           "not_found": "This weigh-in no longer exists. The page has been updated."
-        }
+        },
+        "bodyFat": "Body fat"
       }
     }
   }

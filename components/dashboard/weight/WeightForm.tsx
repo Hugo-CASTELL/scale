@@ -2,22 +2,27 @@
 
 import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
+import type { Sex } from "@/lib/tdee/bmr";
 import { weightRange } from "@/lib/tdee/compute";
 import { kgToLb, lbToKg, type UnitSystem } from "@/lib/tdee/units";
 import { logWeightAction, type LogWeightState } from "@/lib/weights/actions";
+import { BODY_FAT_RANGE, visualBandOf, type BodyFatMethod } from "@/lib/weights/bodyFat";
 import { MIN_DATE } from "@/lib/weights/input";
 import { dayNumber, type WeightDTO } from "@/lib/weights/trend";
-import { useWeightFormat } from "./useWeightFormat";
+import { BodyFatFields, type BodyFatValue } from "./BodyFatFields";
+import { useWeightFormat, type WeightFormat } from "./useWeightFormat";
 
 /** Ask the form to load a weigh-in for editing; `at` makes each request distinct. */
 export interface EditRequest {
   date: string;
   weightKg: number;
+  bodyFatPct: number | null;
+  bodyFatMethod: BodyFatMethod | null;
   at: number;
 }
 
 /**
- * Logs the weight of a day: today by default, any earlier day on request. A day has one
+ * Logs the weight (and optionally the body fat) of a day: today by default, any earlier day on request. A day has one
  * weigh-in, so saving a day that has one replaces it (the form says so beforehand).
  */
 export function WeightForm({
@@ -25,6 +30,7 @@ export function WeightForm({
   today,
   unit,
   onUnitChange,
+  defaultSex,
   edit,
   onEdited,
 }: {
@@ -33,6 +39,8 @@ export function WeightForm({
   today: string;
   unit: UnitSystem;
   onUnitChange: (unit: UnitSystem) => void;
+  /** Whose visual bands to show first. */
+  defaultSex: Sex;
   edit: EditRequest | null;
   onEdited: () => void;
 }) {
@@ -46,12 +54,24 @@ export function WeightForm({
   /** null follows "today" (which changes from UTC to the local day after hydration). */
   const [date, setDate] = useState<string | null>(null);
   const [weight, setWeight] = useState("");
+  const [bodyFat, setBodyFat] = useState<BodyFatValue>({ method: "none", scale: "", band: null, custom: "", sex: defaultSex });
   const [prevEdit, setPrevEdit] = useState(edit);
   if (edit !== prevEdit) {
     setPrevEdit(edit);
     if (edit) {
       setDate(edit.date === today ? null : edit.date);
       setWeight(f.weightValue(edit.weightKg));
+      setBodyFat((b) => {
+        const cleared = { ...b, scale: "", band: null, custom: "" };
+        const pct = edit.bodyFatPct;
+        if (pct === null || edit.bodyFatMethod === null) return { ...cleared, method: "none" };
+        if (edit.bodyFatMethod === "scale") return { ...cleared, method: "scale", scale: String(pct) };
+        // A visual value is a band's midpoint, or else a custom estimate.
+        const found = visualBandOf(b.sex, pct);
+        return found
+          ? { ...cleared, method: "visual", band: found.band.id, sex: found.sex }
+          : { ...cleared, method: "visual", band: "custom", custom: String(pct) };
+      });
     }
   }
   useEffect(() => {
@@ -63,6 +83,8 @@ export function WeightForm({
     if (r.status === "saved") {
       setWeight("");
       setDate(null);
+      // Keep the method: whoever logs body fat usually does it the same way every day.
+      setBodyFat((b) => ({ ...b, scale: "", band: null, custom: "" }));
       onEdited();
     }
     return r;
@@ -74,7 +96,7 @@ export function WeightForm({
   const selectedDay = dayNumber(selected);
   const range = weightRange(unit);
   const error = result.status === "error" && !pending ? result.error : null;
-  const fieldError = error === "date" || error === "weight" ? error : null;
+  const fieldError = error === "date" || error === "weight" || error === "bodyFat" ? error : null;
 
   /** Switching units converts what was typed, so the weight doesn't silently change. */
   const switchUnit = (next: UnitSystem) => {
@@ -149,16 +171,24 @@ export function WeightForm({
         />
       </div>
 
+      <BodyFatFields value={bodyFat} onChange={setBodyFat} invalid={fieldError === "bodyFat"} errorId={ids.error} />
+
       {existing && (
         <p id={ids.hint} className="mt-4 text-sm text-ink-2">
-          {t("existing", { weight: f.weight(existing.weightKg) })}
+          {existing.bodyFatPct !== null && existing.bodyFatMethod !== null
+            ? t("existingBodyFat", { weight: f.weight(existing.weightKg), bodyFat: f.bodyFat(existing.bodyFatPct, existing.bodyFatMethod) })
+            : t("existing", { weight: f.weight(existing.weightKg) })}
         </p>
       )}
 
       <div role="alert">
         {error && (
           <p id={ids.error} className="mt-4 rounded-2xl bg-alert-soft px-4 py-3 text-sm text-alert">
-            {error === "weight" ? te("weight", { min: range.min, max: range.max, unit: f.unitLabel }) : te(error)}
+            {error === "weight"
+              ? te("weight", { min: range.min, max: range.max, unit: f.unitLabel })
+              : error === "bodyFat"
+                ? te("bodyFat", BODY_FAT_RANGE)
+                : te(error)}
           </p>
         )}
       </div>
@@ -172,11 +202,17 @@ export function WeightForm({
           {pending ? t("saving") : existing ? t("update") : t("submit")}
         </button>
         <p role="status" className="text-sm text-ink-2">
-          {result.status === "saved" && !pending
-            ? t(result.replaced ? "updated" : "saved", { weight: f.weight(result.weightKg), date: f.day(dayNumber(result.date)!) })
-            : ""}
+          {result.status === "saved" && !pending ? <SavedMessage result={result} format={f} /> : ""}
         </p>
       </div>
     </form>
   );
+}
+
+function SavedMessage({ result, format: f }: { result: Extract<LogWeightState, { status: "saved" }>; format: WeightFormat }) {
+  const t = useTranslations("Dashboard.weight.form");
+  const values = { weight: f.weight(result.weightKg), date: f.day(dayNumber(result.date)!) };
+  if (result.bodyFatPct === null || result.bodyFatMethod === null) return t(result.replaced ? "updated" : "saved", values);
+  const bodyFat = f.bodyFat(result.bodyFatPct, result.bodyFatMethod);
+  return t(result.replaced ? "updatedBodyFat" : "savedBodyFat", { ...values, bodyFat });
 }

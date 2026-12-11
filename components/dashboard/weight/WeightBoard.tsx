@@ -3,7 +3,9 @@
 import { useTranslations } from "next-intl";
 import { useId, useMemo, useState } from "react";
 import { useTimeZone } from "@/components/layout/useLocalDate";
+import { leanMass, type Sex } from "@/lib/tdee/bmr";
 import type { UnitSystem } from "@/lib/tdee/units";
+import { computeBodyFatTrend } from "@/lib/weights/bodyFat";
 import {
   computeTrend,
   dayNumber,
@@ -16,6 +18,7 @@ import {
   type GoalPeriodInput,
   type WeightDTO,
 } from "@/lib/weights/trend";
+import { BodyFatChart } from "./BodyFatChart";
 import { DIRECTION_BG, DIRECTION_ORDER } from "./directions";
 import { useWeightFormat } from "./useWeightFormat";
 import { WeightChart } from "./WeightChart";
@@ -37,6 +40,7 @@ export function WeightBoard({
   goals,
   currentRatePct,
   defaultUnit,
+  defaultSex,
   now,
   focusId,
 }: {
@@ -45,6 +49,8 @@ export function WeightBoard({
   /** Weekly rate of the current goal (% of body weight), null without one. */
   currentRatePct: number | null;
   defaultUnit: UnitSystem;
+  /** Whose visual body-fat bands the form shows first. */
+  defaultSex: Sex;
   now: string;
   focusId: string;
 }) {
@@ -58,11 +64,17 @@ export function WeightBoard({
   const today = localDate(now, timeZone);
   const points = useMemo(() => computeTrend(weights), [weights]);
   const periods = useMemo(() => goalPeriods(goals, timeZone), [goals, timeZone]);
+  const fatPoints = useMemo(() => computeBodyFatTrend(weights), [weights]);
+  const fatByDay = useMemo(() => new Map(fatPoints.map((p) => [p.day, p])), [fatPoints]);
 
   const latest = points.at(-1) ?? null;
   const lastDay = Math.max(dayNumber(today)!, latest?.day ?? -Infinity);
   const fromDay = range === "all" ? Math.min(points[0]?.day ?? lastDay, lastDay - 29) : lastDay - Number(range) + 1;
   const visible = points.filter((p) => p.day >= fromDay && p.day <= lastDay);
+  const visibleFat = fatPoints.filter((p) => p.day >= fromDay && p.day <= lastDay);
+  const latestFat = fatPoints.at(-1) ?? null;
+  // Lean mass of the day the body fat was measured.
+  const latestFatKg = latestFat ? points.find((p) => p.day === latestFat.day)?.weightKg : undefined;
 
   const rate = weeklyRate(points, lastDay - RATE_WINDOW_DAYS + 1, lastDay);
   const pace = currentRatePct !== null && latest ? targetWeeklyKg(currentRatePct, latest.trendKg) : null;
@@ -75,11 +87,12 @@ export function WeightBoard({
           today={today}
           unit={unit}
           onUnitChange={setUnit}
+          defaultSex={defaultSex}
           edit={edit}
           onEdited={() => setEdit(null)}
         />
         {latest ? (
-          <dl className="grid content-start gap-x-6 gap-y-5 sm:grid-cols-3 lg:self-start">
+          <dl className={`grid content-start gap-x-6 gap-y-5 lg:self-start ${latestFat ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-3"}`}>
             <Stat label={t("stats.latest")} value={f.weight(latest.weightKg)} note={f.day(latest.day)} />
             <Stat label={t("stats.trend")} value={f.weight(latest.trendKg)} note={t("stats.trendNote")} />
             <Stat
@@ -93,6 +106,19 @@ export function WeightBoard({
                     : t("stats.noGoal")
               }
             />
+            {latestFat && (
+              <Stat
+                label={t("stats.bodyFat")}
+                value={f.bodyFat(latestFat.pct, latestFat.method)}
+                note={[
+                  latestFatKg !== undefined ? t("stats.leanMass", { weight: f.weight(leanMass(latestFatKg, latestFat.pct)) }) : "",
+                  t(`stats.${latestFat.method}`),
+                  f.day(latestFat.day),
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              />
+            )}
           </dl>
         ) : (
           <div className="rounded-[24px] border border-dashed border-line p-6 sm:p-8 lg:self-start">
@@ -109,12 +135,20 @@ export function WeightBoard({
             <Legend directions={[...new Set(periods.map((p) => p.direction))]} />
           </div>
           <WeightChart points={visible} periods={periods} fromDay={fromDay} toDay={lastDay} format={f} rangeLabel={t(`ranges.${range}`)} />
+          {fatPoints.length > 0 && (
+            <BodyFatChart points={visibleFat} fromDay={fromDay} toDay={lastDay} format={f} rangeLabel={t(`ranges.${range}`)} />
+          )}
           <WeightTable
             points={visible}
+            bodyFat={fatByDay}
+            showBodyFat={fatPoints.length > 0}
             periods={periods}
             format={f}
             focusId={focusId}
-            onEdit={(p) => setEdit({ date: p.date, weightKg: p.weightKg, at: Date.now() })}
+            onEdit={(p) => {
+              const fat = fatByDay.get(dayNumber(p.date)!);
+              setEdit({ ...p, bodyFatPct: fat?.pct ?? null, bodyFatMethod: fat?.method ?? null, at: Date.now() });
+            }}
           />
         </div>
       )}

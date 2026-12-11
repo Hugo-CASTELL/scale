@@ -1,5 +1,7 @@
 # List of ideas to improve the product 
 
+## Overall
+
 ## TDEE Calculator
 - [x] Being able to select a calorie goal as their own (pin it from the results, see it on the dashboard)
 - [ ] Being able to compare to our current profile (and ask for a review?)
@@ -8,4 +10,9 @@
 
 ## Dashboard
 - [x] Log the weight of the day and see its trend against the calorie goal in force at the time
+- [x] Log body fat with the weigh-in, estimated by eye (bands) or read from a smart scale, and follow its trend and lean mass
 - [ ] Suggest a new goal when the trend pace drifts away from the current goal's pace for a few weeks
+- [ ] Have a dedicated page to only log so you can use it as fast as possible on the phone mode
+- [ ] Find a way to have all the filters and settings seperate than the actual content for better visibility 
+- [ ] Fat logging should be less bulky and the log button should be easier to reach but this is maybe due to the box being on the left side with a big empty space on the right one
+- [ ] kg / lb on the logging part should be used as a setting for the user, it should be moved elsewhere because it will almost never change

@@ -347,7 +347,7 @@
   "Dashboard": {
     "eyebrow": "Votre espace",
     "title": "Tableau de bord",
-    "intro": "Votre poids au jour le jour, sa tendance et vos objectifs caloriques dans le temps.",
+    "intro": "Votre poids et votre masse grasse au jour le jour, leur tendance et vos objectifs caloriques dans le temps.",
     "loading": "Chargement de votre tableau de bord…",
     "signInRequired": {
       "title": "Connectez-vous pour voir votre tableau de bord",
@@ -421,13 +421,58 @@
         "saving": "Enregistrement…",
         "existing": "Déjà saisi pour ce jour : {weight}. L’enregistrement le remplace.",
         "saved": "{weight} enregistré pour le {date}.",
-        "updated": "Poids du {date} mis à jour : {weight}."
+        "updated": "Poids du {date} mis à jour : {weight}.",
+        "existingBodyFat": "Déjà saisi pour ce jour : {weight}, masse grasse {bodyFat}. L’enregistrement remplace les deux.",
+        "savedBodyFat": "{weight} et {bodyFat} de masse grasse enregistrés pour le {date}.",
+        "updatedBodyFat": "Pesée du {date} mise à jour : {weight}, {bodyFat} de masse grasse.",
+        "bodyFat": {
+          "legend": "Masse grasse (facultatif)",
+          "method": "Mesure",
+          "methods": {
+            "none": "Non saisie",
+            "visual": "À l’œil",
+            "scale": "Balance connectée"
+          },
+          "value": "Valeur",
+          "scaleHint": "Telle qu’affichée par votre balance, par exemple 18,4. La mesure varie avec l’hydratation : pesez-vous à la même heure chaque jour.",
+          "sex": "Repères pour",
+          "male": "Hommes",
+          "female": "Femmes",
+          "visualHint": "Choisissez la tranche qui vous ressemble le plus dans le miroir, détendu, sous une bonne lumière. C’est une estimation (enregistrée au milieu de la tranche).",
+          "band": "{min}–{max} %",
+          "bandOpen": "{min} % et plus",
+          "custom": "Autre valeur",
+          "customDescription": "Aucune tranche ne convient, par exemple un athlète très sec sous les tranches. Saisissez votre propre estimation.",
+          "customValue": "Votre estimation",
+          "customHint": "Un nombre entier ou à une décimale, par exemple 5 ou 4,5. Affiché comme une estimation (≈).",
+          "bands": {
+            "male": {
+              "1": "Très sec : abdominaux et veines bien visibles, muscles nettement séparés.",
+              "2": "Sec : abdominaux visibles, muscles un peu séparés.",
+              "3": "Athlétique : abdominaux à peine dessinés, muscles définis mais plus lisses.",
+              "4": "Moyen : abdominaux invisibles, un peu de gras à la taille.",
+              "5": "Au-dessus de la moyenne : ventre mou, poignées d’amour naissantes.",
+              "6": "Élevé : ventre arrondi, gras sur la poitrine, le dos et les flancs.",
+              "7": "Très élevé : gras réparti partout, taille plus large que les hanches."
+            },
+            "female": {
+              "1": "Très sèche : abdominaux visibles, peu de gras sur les hanches et les cuisses.",
+              "2": "Sèche : ventre plat, abdominaux esquissés, tonus musculaire visible.",
+              "3": "Athlétique : tonique, un peu de gras sur les hanches et les cuisses, abdominaux invisibles.",
+              "4": "Moyenne : formes douces, un peu de gras sur le ventre, les hanches et les cuisses.",
+              "5": "Au-dessus de la moyenne : ventre plus rond, hanches et cuisses plus pleines.",
+              "6": "Élevée : gras marqué sur le ventre, les bras, les hanches et les cuisses.",
+              "7": "Très élevée : gras réparti partout, taille proche des hanches ou plus large."
+            }
+          }
+        }
       },
       "errors": {
         "unauthenticated": "Votre session a expiré. Reconnectez-vous pour enregistrer votre poids.",
         "limit": "Vous avez atteint le nombre maximal de pesées. Supprimez-en d’anciennes pour en ajouter.",
         "date": "Choisissez un jour entre le 1er janvier 2000 et aujourd’hui.",
-        "weight": "Saisissez un poids entre {min} et {max} {unit}, par exemple 72,4."
+        "weight": "Saisissez un poids entre {min} et {max} {unit}, par exemple 72,4.",
+        "bodyFat": "Saisissez une masse grasse entre {min} et {max} %, par exemple 18,4, ou choisissez une tranche."
       },
       "empty": {
         "title": "Aucune pesée pour l’instant",
@@ -441,7 +486,11 @@
         "perWeek": "{change}/sem.",
         "pace": "Objectif actuel : {change}/sem.",
         "noGoal": "Aucun objectif épinglé pour comparer",
-        "notEnough": "Il faut {count} pesées sur au moins une semaine"
+        "notEnough": "Il faut {count} pesées sur au moins une semaine",
+        "bodyFat": "Masse grasse",
+        "leanMass": "Masse maigre {weight}",
+        "visual": "estimée à l’œil",
+        "scale": "balance connectée"
       },
       "rangeLegend": "Période affichée",
       "ranges": {
@@ -466,6 +515,17 @@
         "perDay": "/jour",
         "emptyRange": "Aucune pesée sur cette période."
       },
+      "bodyFatChart": {
+        "title": "Masse grasse",
+        "label": "Graphique de la masse grasse, {range} : {count, plural, =0 {aucune mesure} one {# mesure} other {# mesures}}",
+        "keyboard": "Utilisez les flèches gauche et droite pour parcourir les mesures, Début et Fin pour la première et la dernière. Le tableau ci-dessous les liste toutes.",
+        "point": "{date} : {bodyFat}, {method}.",
+        "pointTrend": "{date} : {bodyFat}, {method}, tendance {trend}.",
+        "scale": "Balance connectée",
+        "visual": "À l’œil",
+        "trend": "tendance (balance connectée uniquement)",
+        "trendShort": "tendance"
+      },
       "table": {
         "show": "Afficher {count, plural, one {la pesée} other {les # pesées}} de la période",
         "hide": "Masquer les pesées",
@@ -487,7 +547,8 @@
         "errors": {
           "unauthenticated": "Votre session a expiré. Reconnectez-vous pour gérer vos pesées.",
           "not_found": "Cette pesée n’existe plus. La page a été mise à jour."
-        }
+        },
+        "bodyFat": "Masse grasse"
       }
     }
   }

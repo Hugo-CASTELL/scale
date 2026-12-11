@@ -33,10 +33,12 @@ const goalSelect = {
 type GoalRow = Prisma.CalorieGoalGetPayload<{ select: typeof goalSelect }>;
 
 function toDTO(row: GoalRow): GoalDTO {
-  // Only the unit system leaves the server; the rest of the inputs stays here.
-  const unit = (row.inputs as { unit?: unknown } | null)?.unit === "imperial" ? "imperial" : "metric";
+  // Only the unit system and sex leave the server; the rest of the inputs stays here.
+  const inputs = row.inputs as { unit?: unknown; sex?: unknown } | null;
+  const unit = inputs?.unit === "imperial" ? "imperial" : "metric";
   return {
     unit,
+    sex: inputs?.sex === "female" ? "female" : "male",
     id: row.id,
     kcal: row.kcal,
     maintenance: row.maintenance,

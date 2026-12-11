@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useId, useState, useTransition } from "react";
 import { useGoalFormat } from "@/components/dashboard/goals/useGoalFormat";
 import { deleteWeightAction } from "@/lib/weights/actions";
+import type { BodyFatPoint } from "@/lib/weights/bodyFat";
 import { dayToDate, goalOnDay, type GoalPeriod, type TrendPoint } from "@/lib/weights/trend";
 import { DIRECTION_BG } from "./directions";
 import type { WeightFormat } from "./useWeightFormat";
@@ -15,12 +16,18 @@ import type { WeightFormat } from "./useWeightFormat";
 export function WeightTable({
   points,
   periods,
+  bodyFat,
+  showBodyFat,
   format: f,
   focusId,
   onEdit,
 }: {
   points: TrendPoint[];
   periods: GoalPeriod[];
+  /** Body fat by day number. */
+  bodyFat: Map<number, BodyFatPoint>;
+  /** Whether to have a body-fat column (once any has been logged). */
+  showBodyFat: boolean;
   format: WeightFormat;
   /** Where focus goes once a deleted row (and its buttons) is gone. */
   focusId: string;
@@ -90,6 +97,11 @@ export function WeightTable({
                 <th scope="col" className="caps px-3 py-2 text-right font-medium">
                   {t("trend")}
                 </th>
+                {showBodyFat && (
+                  <th scope="col" className="caps px-3 py-2 text-right font-medium">
+                    {t("bodyFat")}
+                  </th>
+                )}
                 <th scope="col" className="caps px-3 py-2 text-left font-medium">
                   {t("goal")}
                 </th>
@@ -101,6 +113,7 @@ export function WeightTable({
             <tbody>
               {rows.map((p) => {
                 const goal = goalOnDay(periods, p.day);
+                const fat = bodyFat.get(p.day);
                 const date = f.day(p.day);
                 return (
                   <tr key={p.day} className="border-t border-line">
@@ -109,6 +122,11 @@ export function WeightTable({
                     </th>
                     <td className="px-3 py-2 text-right font-medium whitespace-nowrap">{f.weight(p.weightKg)}</td>
                     <td className="px-3 py-2 text-right whitespace-nowrap text-ink-2">{f.weight(p.trendKg)}</td>
+                    {showBodyFat && (
+                      <td className="px-3 py-2 text-right whitespace-nowrap">
+                        {fat ? f.bodyFat(fat.pct, fat.method) : <span className="text-ink-2">—</span>}
+                      </td>
+                    )}
                     <td className="px-3 py-2 whitespace-nowrap">
                       {goal ? (
                         <span className="inline-flex items-center gap-2">

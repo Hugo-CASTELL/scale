@@ -6,7 +6,7 @@ const now = new Date("2026-12-10T12:00:00Z");
 const parse = (date: unknown, weight: unknown, unit: unknown = "metric") => parseWeightInput({ date, weight, unit }, now);
 
 describe("parseWeightInput", () => {
-  it("accepts a metric weight", () => expect(parse("2026-12-10", "72.4")).toEqual({ ok: true, date: "2026-12-10", weightKg: 72.4, unit: "metric" }));
+  it("accepts a metric weight", () => expect(parse("2026-12-10", "72.4")).toEqual({ ok: true, date: "2026-12-10", weightKg: 72.4, unit: "metric", bodyFatPct: null, bodyFatMethod: null }));
   it("accepts a decimal comma", () => expect(parse("2026-12-10", "72,4")).toMatchObject({ ok: true, weightKg: 72.4 }));
   it("converts pounds and keeps them exact", () => {
     const r = parse("2026-12-10", "160.2", "imperial");
@@ -23,5 +23,25 @@ describe("parseWeightInput", () => {
   });
   it("rejects weights out of range or malformed", () => {
     for (const w of ["", "abc", "29", "301", "1e2", "-70", "70.123", "Infinity"]) expect(parse("2026-12-10", w)).toEqual({ ok: false, error: "weight" });
+  });
+
+});
+
+describe("parseWeightInput body fat", () => {
+  const withFat = (bodyFatMethod: unknown, bodyFat: unknown) =>
+    parseWeightInput({ date: "2026-12-10", weight: "72.4", unit: "metric", bodyFatMethod, bodyFat }, now);
+
+  it("ignores the value without a method", () => {
+    expect(withFat(undefined, "18")).toMatchObject({ ok: true, bodyFatPct: null, bodyFatMethod: null });
+    expect(withFat("none", "18")).toMatchObject({ ok: true, bodyFatPct: null, bodyFatMethod: null });
+  });
+  it("accepts a scale reading with a decimal comma", () => expect(withFat("scale", "18,4")).toMatchObject({ ok: true, bodyFatPct: 18.4, bodyFatMethod: "scale" }));
+  it("rejects scale readings out of range or malformed", () => {
+    for (const v of ["", "2", "61", "70", "18.45", "abc", "-5"]) expect(withFat("scale", v)).toEqual({ ok: false, error: "bodyFat" });
+  });
+  it("accepts band midpoints and custom visual estimates", () => {
+    expect(withFat("visual", "16")).toMatchObject({ ok: true, bodyFatPct: 16, bodyFatMethod: "visual" });
+    expect(withFat("visual", "4,5")).toMatchObject({ ok: true, bodyFatPct: 4.5, bodyFatMethod: "visual" });
+    for (const v of ["", "2", "61", "4.55"]) expect(withFat("visual", v)).toEqual({ ok: false, error: "bodyFat" });
   });
 });

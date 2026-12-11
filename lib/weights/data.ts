@@ -3,6 +3,7 @@ import { cache } from "react";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { prisma } from "@/lib/db";
 import type { UnitSystem } from "@/lib/tdee/units";
+import { BODY_FAT_METHODS, type BodyFatMethod } from "./bodyFat";
 import type { WeightDTO } from "./trend";
 
 /**
@@ -22,29 +23,41 @@ export const getMyWeights = cache(async (): Promise<WeightDTO[] | null> => {
   const rows = await prisma.weightEntry.findMany({
     where: { userId: user.id },
     orderBy: { date: "asc" },
-    select: { date: true, weightKg: true, unit: true },
+    select: { date: true, weightKg: true, unit: true, bodyFatPct: true, bodyFatMethod: true },
   });
-  return rows.map((r) => ({
-    date: r.date.toISOString().slice(0, 10),
-    weightKg: r.weightKg,
-    unit: r.unit === "imperial" ? "imperial" : "metric",
-  }));
+  return rows.map((r) => {
+    const method = (BODY_FAT_METHODS as string[]).includes(r.bodyFatMethod ?? "") ? (r.bodyFatMethod as BodyFatMethod) : null;
+    return {
+      date: r.date.toISOString().slice(0, 10),
+      weightKg: r.weightKg,
+      unit: r.unit === "imperial" ? "imperial" : "metric",
+      bodyFatPct: method && r.bodyFatPct !== null ? r.bodyFatPct : null,
+      bodyFatMethod: r.bodyFatPct !== null ? method : null,
+    };
+  });
 });
 
 export type LogWeightResult = { ok: true; replaced: boolean } | { ok: false; error: "limit" };
 
-/** Logs the weight of a day, replacing that day's entry if there is one. */
-export async function logWeight(userId: string, entry: { date: string; weightKg: number; unit: UnitSystem }): Promise<LogWeightResult> {
+/**
+ * Logs the weight (and body fat, if any) of a day, replacing that day's entry if there is one:
+ * body fat left out clears the day's previous one.
+ */
+export async function logWeight(
+  userId: string,
+  entry: { date: string; weightKg: number; unit: UnitSystem; bodyFatPct: number | null; bodyFatMethod: BodyFatMethod | null },
+): Promise<LogWeightResult> {
   const date = toDbDate(entry.date);
   return prisma.$transaction(async (tx) => {
     const existing = await tx.weightEntry.findUnique({ where: { userId_date: { userId, date } }, select: { id: true } });
     if (!existing && (await tx.weightEntry.count({ where: { userId } })) >= MAX_WEIGHTS_PER_USER) {
       return { ok: false, error: "limit" } as const;
     }
+    const values = { weightKg: entry.weightKg, unit: entry.unit, bodyFatPct: entry.bodyFatPct, bodyFatMethod: entry.bodyFatMethod };
     await tx.weightEntry.upsert({
       where: { userId_date: { userId, date } },
-      create: { userId, date, weightKg: entry.weightKg, unit: entry.unit },
-      update: { weightKg: entry.weightKg, unit: entry.unit },
+      create: { userId, date, ...values },
+      update: values,
     });
     return { ok: true, replaced: existing !== null } as const;
   });

@@ -37,6 +37,7 @@ export async function WeightSection() {
         goals={periods}
         currentRatePct={goals.current?.ratePct ?? null}
         defaultUnit={unit}
+        defaultSex={goals.current?.sex ?? goals.previous[0]?.sex ?? "male"}
         now={now}
         focusId={`${SECTION_ID}-heading`}
       />

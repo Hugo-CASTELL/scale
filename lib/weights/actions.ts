@@ -2,13 +2,14 @@
 
 import { refresh } from "next/cache";
 import { getCurrentUser } from "@/lib/auth/dal";
+import type { BodyFatMethod } from "./bodyFat";
 import { deleteWeight, logWeight } from "./data";
 import { parseWeightInput, type WeightInputError } from "./input";
 import { dayNumber } from "./trend";
 
 export type LogWeightState =
   | { status: "idle" }
-  | { status: "saved"; date: string; weightKg: number; replaced: boolean }
+  | { status: "saved"; date: string; weightKg: number; bodyFatPct: number | null; bodyFatMethod: BodyFatMethod | null; replaced: boolean }
   | { status: "error"; error: "unauthenticated" | "limit" | WeightInputError };
 
 export type DeleteWeightResult = { ok: true } | { ok: false; error: "unauthenticated" | "not_found" };
@@ -18,13 +19,23 @@ export async function logWeightAction(_prev: LogWeightState, formData: FormData)
   const user = await getCurrentUser();
   if (!user) return { status: "error", error: "unauthenticated" };
 
-  const parsed = parseWeightInput({ date: formData.get("date"), weight: formData.get("weight"), unit: formData.get("unit") }, new Date());
+  const parsed = parseWeightInput(
+    {
+      date: formData.get("date"),
+      weight: formData.get("weight"),
+      unit: formData.get("unit"),
+      bodyFat: formData.get("bodyFat"),
+      bodyFatMethod: formData.get("bodyFatMethod"),
+    },
+    new Date(),
+  );
   if (!parsed.ok) return { status: "error", error: parsed.error };
 
   const result = await logWeight(user.id, parsed);
   if (!result.ok) return { status: "error", error: result.error };
   refresh();
-  return { status: "saved", date: parsed.date, weightKg: parsed.weightKg, replaced: result.replaced };
+  const { date, weightKg, bodyFatPct, bodyFatMethod } = parsed;
+  return { status: "saved", date, weightKg, bodyFatPct, bodyFatMethod, replaced: result.replaced };
 }
 
 /** Deletes one of the signed-in user's weigh-ins (ownership is checked in the query). */

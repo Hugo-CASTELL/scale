@@ -1,3 +1,4 @@
+import type { Sex } from "../tdee/bmr";
 import { compute } from "../tdee/compute";
 import type { GoalPreset } from "../tdee/goal";
 import type { Mode, TdeeState } from "../tdee/state";
@@ -19,6 +20,8 @@ export interface GoalDTO extends GoalSummary {
   id: string;
   /** Unit system the goal was entered in, to show the weight the same way. */
   unit: UnitSystem;
+  /** Sex entered in the calculator, to preselect sex-specific choices elsewhere. */
+  sex: Sex;
   pinnedAt: string;
   /** null for the current goal. */
   replacedAt: string | null;

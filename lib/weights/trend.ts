@@ -1,4 +1,5 @@
 import type { GoalPreset } from "../tdee/goal";
+import type { BodyFatMethod } from "./bodyFat";
 import type { UnitSystem } from "../tdee/units";
 
 /**
@@ -13,6 +14,9 @@ export interface WeightDTO {
   date: string;
   weightKg: number;
   unit: UnitSystem;
+  /** Body fat % of the day, null when not logged. */
+  bodyFatPct: number | null;
+  bodyFatMethod: BodyFatMethod | null;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -43,6 +47,14 @@ export function localDate(instant: string | Date, timeZone: string): string {
 /** Smoothing of the trend line: each day moves it 10% of the way to the scale reading. */
 export const TREND_ALPHA = 0.1;
 
+/**
+ * Next value of a smoothed trend: `value` read on `day`, after a trend of `prevTrend` on
+ * `prevDay`. A gap of n days counts as n steps.
+ */
+export function smooth(prevTrend: number, prevDay: number, value: number, day: number): number {
+  return value + (prevTrend - value) * (1 - TREND_ALPHA) ** (day - prevDay);
+}
+
 export interface TrendPoint {
   day: number;
   weightKg: number;
@@ -60,7 +72,7 @@ export function computeTrend(entries: Pick<WeightDTO, "date" | "weightKg">[]): T
     const day = dayNumber(e.date);
     if (day === null) continue;
     const prev = points.at(-1);
-    const trendKg = prev ? e.weightKg + (prev.trendKg - e.weightKg) * (1 - TREND_ALPHA) ** (day - prev.day) : e.weightKg;
+    const trendKg = prev ? smooth(prev.trendKg, prev.day, e.weightKg, day) : e.weightKg;
     points.push({ day, weightKg: e.weightKg, trendKg });
   }
   return points;

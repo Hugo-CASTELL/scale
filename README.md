@@ -28,7 +28,11 @@ The dashboard also logs one weigh-in per calendar day (the user's own day, sent 
 logging a day again replaces it). The chart shows the weigh-ins, a smoothed trend (exponential
 moving average, 10% per day) and colored bands for the goal in force each day (losing,
 maintaining, gaining); hovering or using the arrow keys gives the details of a day, and a table
-view lists every value. Trend and pace logic lives in `lib/weights/`. Each dashboard widget is a `DashboardSection` streamed behind
+view lists every value. A weigh-in can also carry the day's body fat, either estimated by eye
+(a sex-specific band, stored as its midpoint, or a custom estimate for those the bands don't
+fit, such as very lean athletes) or read from a smart scale. The dashboard shows the
+latest one with lean mass, and a body-fat chart whose trend follows scale readings only. Trend
+and pace logic lives in `lib/weights/`. Each dashboard widget is a `DashboardSection` streamed behind
 its own `<Suspense>` in `components/dashboard/DashboardContent.tsx`.
 
 ### Development server

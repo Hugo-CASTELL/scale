@@ -3,6 +3,7 @@
 import { useFormatter, useTranslations, type DateTimeFormatOptions } from "next-intl";
 import { useNumberFormat } from "@/components/tdee/useNumberFormat";
 import { kgToLb, type UnitSystem } from "@/lib/tdee/units";
+import type { BodyFatMethod } from "@/lib/weights/bodyFat";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -24,6 +25,9 @@ export function useWeightFormat(unit: UnitSystem) {
     weightValue: (kg: number) => String(Math.round(toUnit(kg) * 10) / 10),
     /** Signed change, e.g. "−0.42 kg" (kg get two decimals: a weekly rate is small). */
     change: (kg: number) => `${n.signedDec(toUnit(kg), unit === "imperial" ? 1 : 2)} ${label}`,
+    /** Body fat, e.g. "18.4%"; a visual estimate reads "≈16%". */
+    bodyFat: (pct: number, method: BodyFatMethod) =>
+      `${method === "visual" ? "≈" : ""}${format.number(pct / 100, { style: "percent", maximumFractionDigits: 1 })}`,
     /**
      * A calendar day (day number). Days are UTC midnights, so they are formatted in UTC: the
      * date the user picked, whatever their time zone.
