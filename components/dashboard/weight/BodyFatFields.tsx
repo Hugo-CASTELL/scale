@@ -49,24 +49,19 @@ export function BodyFatFields({
     : "";
 
   return (
-    <div className="mt-5 min-w-0 border-t border-line pt-4">
+    <div className="min-w-0 border-t border-line pt-4 lg:border-t-0 lg:pt-0">
       <input type="hidden" name="bodyFatMethod" value={value.method} />
       <input type="hidden" name="bodyFat" value={sent} />
 
-      <RadioGroup<BodyFatChoice>
-        legend={t("legend")}
-        name="bodyFatMethodChoice"
-        value={value.method}
-        onChange={(method) => set({ method })}
-        options={(["none", "visual", "scale"] as const).map((m) => ({ value: m, label: t(`methods.${m}`) }))}
-      />
-
-      {value.method === "scale" && (
-        <PercentInput label={t("value")} hint={t("scaleHint")} value={value.scale} onChange={(scale) => set({ scale })} invalid={invalid} errorId={errorId} />
-      )}
-
-      {value.method === "visual" && (
-        <div className="mt-4 grid gap-3">
+      <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
+        <RadioGroup<BodyFatChoice>
+          legend={t("legend")}
+          name="bodyFatMethodChoice"
+          value={value.method}
+          onChange={(method) => set({ method })}
+          options={(["none", "visual", "scale"] as const).map((m) => ({ value: m, label: t(`methods.${m}`) }))}
+        />
+        {value.method === "visual" && (
           <RadioGroup<Sex>
             legend={t("sex")}
             name="bodyFatSex"
@@ -75,6 +70,15 @@ export function BodyFatFields({
             onChange={(sex) => set({ sex, band: value.band === "custom" ? "custom" : null })}
             options={(["male", "female"] as const).map((s) => ({ value: s, label: t(s) }))}
           />
+        )}
+      </div>
+
+      {value.method === "scale" && (
+        <PercentInput label={t("value")} hint={t("scaleHint")} value={value.scale} onChange={(scale) => set({ scale })} invalid={invalid} errorId={errorId} />
+      )}
+
+      {value.method === "visual" && (
+        <div className="mt-4 grid gap-3">
           <RadioGroup<VisualChoice | "">
             legend={t("methods.visual")}
             hideLegend
@@ -83,6 +87,7 @@ export function BodyFatFields({
             onChange={(band) => set({ band: band || null })}
             hint={t("visualHint")}
             variant="cards"
+            columns="sm:grid-cols-2 xl:grid-cols-3"
             compact
             options={[
               ...bands.map((b) => ({
@@ -130,7 +135,7 @@ function PercentInput({
       <label htmlFor={ids.input} className="caps text-ink-2">
         {label}
       </label>
-      <div className="relative mt-2 max-w-48">
+      <div className="relative mt-1.5 max-w-48">
         <input
           id={ids.input}
           type="text"
@@ -140,7 +145,7 @@ function PercentInput({
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={invalid}
           aria-describedby={[ids.hint, invalid ? errorId : ""].join(" ").trim()}
-          className="input bg-paper pr-10 text-lg"
+          className="input bg-paper pr-10"
         />
         <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-ink-2">
           %

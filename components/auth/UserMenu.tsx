@@ -1,11 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useOptimistic, useRef, useState, useTransition } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { signOut } from "@/lib/auth/actions";
+import { UNIT_SYSTEMS, type UnitSystem } from "@/lib/tdee/units";
+import { setUnitAction } from "@/lib/users/actions";
 
-export function UserMenu({ name, email }: { name: string | null; email: string }) {
+export function UserMenu({ name, email, unit }: { name: string | null; email: string; unit: UnitSystem | null }) {
   const t = useTranslations("Auth");
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -51,6 +53,7 @@ export function UserMenu({ name, email }: { name: string | null; email: string }
             <span className="caps block text-ink-2">{t("signedInAs")}</span>
             <span className="block truncate">{email}</span>
           </p>
+          <UnitSetting unit={unit} />
           <Link
             href="/dashboard"
             aria-current={onDashboard ? "page" : undefined}
@@ -70,6 +73,34 @@ export function UserMenu({ name, email }: { name: string | null; email: string }
           </form>
         </div>
       )}
+    </div>
+  );
+}
+
+/** The kg/lb preference: a setting of the account, rarely changed, so it lives here rather than in the forms. */
+function UnitSetting({ unit }: { unit: UnitSystem | null }) {
+  const t = useTranslations("Auth.units");
+  const name = useId();
+  const [optimistic, setOptimistic] = useOptimistic(unit);
+  const [, startTransition] = useTransition();
+  const choose = (next: UnitSystem) =>
+    startTransition(async () => {
+      setOptimistic(next);
+      await setUnitAction(next);
+    });
+  return (
+    <div role="radiogroup" aria-labelledby={`${name}-label`} className="flex items-center justify-between gap-3 border-t border-line pt-3">
+      <span id={`${name}-label`} className="caps text-ink-2">
+        {t("legend")}
+      </span>
+      <span className="flex gap-1.5">
+        {UNIT_SYSTEMS.map((u) => (
+          <label key={u} className="chip min-h-9 px-3.5 py-1 text-sm">
+            <input type="radio" name={name} value={u} checked={optimistic === u} onChange={() => choose(u)} className="sr-only" />
+            {t(u)}
+          </label>
+        ))}
+      </span>
     </div>
   );
 }

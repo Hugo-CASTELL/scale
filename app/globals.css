@@ -3,7 +3,7 @@
 /*
  * Visual language: warm paper ground, near-black ink, hairline rules,
  * small spaced capitals for labels, pill chips, big tight display numerals,
- * one dark contrast panel for results.
+ * one contrast panel for results (a deeper sand in light mode, near-black in dark mode).
  */
 :root {
   --paper: #f8f5ee;
@@ -16,10 +16,12 @@
   --warm: #e9b44c;
   --alert: #a8432d;
   --alert-soft: #f6e2da;
-  --panel: #161514;
-  --panel-ink: #f3eee5;
-  --panel-ink-2: #b3ada4;
-  --panel-line: #3a3835;
+  --panel: #ebe3d3;
+  --panel-ink: #161514;
+  --panel-ink-2: #57534c; /* 6.0:1 on panel */
+  --panel-line: #d3c7b0;
+  --panel-warm: #7a4f06; /* warm as text on the panel, 5.6:1 */
+  --panel-shadow: rgb(60 45 20 / 0.25);
   /* Goal direction in charts: a diverging pair around a neutral (validated for CVD). */
   --goal-cut: #3f72bd;
   --goal-maintain: #8a857d;
@@ -43,6 +45,8 @@
     --panel-ink: #f3eee5;
     --panel-ink-2: #b3ada4;
     --panel-line: #3d3b38;
+    --panel-warm: #efbf5b;
+    --panel-shadow: rgb(0 0 0 / 0.5);
     --goal-cut: #5f8ad0;
     --goal-maintain: #8a857d;
     --goal-bulk: #c08a2c;
@@ -65,6 +69,7 @@
   --color-panel-ink: var(--panel-ink);
   --color-panel-ink-2: var(--panel-ink-2);
   --color-panel-line: var(--panel-line);
+  --color-panel-warm: var(--panel-warm);
   --color-goal-cut: var(--goal-cut);
   --color-goal-maintain: var(--goal-maintain);
   --color-goal-bulk: var(--goal-bulk);
@@ -131,12 +136,12 @@ body::after {
   .input {
     width: 100%;
     min-width: 0;
-    height: 3rem;
-    border-radius: 14px;
+    height: 2.5rem;
+    border-radius: 12px;
     border: 1px solid var(--line);
     background: var(--field);
     color: var(--ink);
-    padding-inline: 1rem;
+    padding-inline: 0.875rem;
     font-size: 1rem;
     font-variant-numeric: tabular-nums;
     transition: border-color 150ms;
@@ -157,8 +162,8 @@ body::after {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 2.5rem;
-    padding: 0.5rem 1rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
     border-radius: 999px;
     border: 1px solid var(--line);
     cursor: pointer;
@@ -184,9 +189,9 @@ body::after {
   .option {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 0.875rem 1rem;
-    border-radius: 14px;
+    gap: 0.875rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 12px;
     border: 1px solid var(--line);
     cursor: pointer;
     transition:
@@ -206,7 +211,7 @@ body::after {
     outline-offset: 2px;
   }
   .option-compact {
-    padding-block: 0.625rem;
+    padding-block: 0.5rem;
   }
   /* Custom radio dot inside .option */
   .option .dot {

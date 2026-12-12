@@ -30,13 +30,13 @@ export function Results({
   const belowBmr = ready && lowest !== null && lowest < bmr;
 
   return (
-    <section id="results" aria-labelledby={headingId} className="scroll-mt-6 rounded-[24px] bg-panel p-6 text-panel-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.5)] sm:p-7">
+    <section id="results" aria-labelledby={headingId} className="scroll-mt-6 rounded-[24px] bg-panel p-5 text-panel-ink shadow-[0_24px_60px_-30px_var(--panel-shadow)] sm:p-6">
       <div className="flex items-center justify-between gap-4">
         <h2 id={headingId} className="caps text-panel-ink-2">
           {t("heading")}
         </h2>
         <span className="rounded-full border border-panel-line px-3 py-1 text-xs font-medium">
-          {editing && <span className="text-warm">{t("stateChip", { id: editing })} · </span>}
+          {editing && <span className="text-panel-warm">{t("stateChip", { id: editing })} · </span>}
           {tg(`presets.${state.goalPreset}`)}
         </span>
       </div>
@@ -209,14 +209,14 @@ function Scenarios({ comp, selected, bmr }: { comp: Computation; selected: strin
                   {s.ratePct === 0 ? "" : t("perWeek", { rate: n.signedDec(s.ratePct, 2) })}
                   {s.capped && (
                     <>
-                      <span aria-hidden="true" className="ml-0.5 text-warm">
+                      <span aria-hidden="true" className="ml-0.5 text-panel-warm">
                         *
                       </span>
                       <span className="sr-only"> ({t("capped")})</span>
                     </>
                   )}
                 </td>
-                <td className={`rounded-r-lg py-1.5 pr-2 pl-3 text-right whitespace-nowrap ${low ? "text-warm" : ""}`}>
+                <td className={`rounded-r-lg py-1.5 pr-2 pl-3 text-right whitespace-nowrap ${low ? "text-panel-warm" : ""}`}>
                   {low && (
                     <>
                       <span aria-hidden="true" className="mr-1.5 inline-block size-1.5 rounded-full bg-warm align-middle" />
@@ -233,7 +233,7 @@ function Scenarios({ comp, selected, bmr }: { comp: Computation; selected: strin
       <div aria-hidden="true" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-panel-ink-2">
         {comp.scenarios.some((s) => s.capped) && (
           <span>
-            <span className="text-warm">*</span> {t("capped")}
+            <span className="text-panel-warm">*</span> {t("capped")}
           </span>
         )}
         {comp.scenarios.some((s) => s.target < bmr) && (
@@ -311,11 +311,11 @@ export function MobileTargetBar({ comp, editing }: { comp: Computation; editing?
   return (
     <a
       href="#results"
-      className="focus-ring fixed inset-x-4 bottom-4 z-30 flex items-center justify-between rounded-full bg-panel px-5 py-3 text-panel-ink shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)] lg:hidden"
+      className="focus-ring fixed inset-x-4 bottom-4 z-30 flex items-center justify-between rounded-full bg-panel px-5 py-3 text-panel-ink shadow-[0_12px_32px_-12px_var(--panel-shadow)] lg:hidden"
     >
       <span className="caps flex items-center gap-2 text-panel-ink-2">
         {editing && (
-          <span className="grid size-6 place-items-center rounded-full bg-warm font-display text-xs font-semibold text-panel normal-case">
+          <span className="grid size-6 place-items-center rounded-full bg-warm font-display text-xs font-semibold text-[#161514] normal-case">
             <span aria-hidden="true">{editing}</span>
             <span className="sr-only">{t("stateChip", { id: editing })}</span>
           </span>

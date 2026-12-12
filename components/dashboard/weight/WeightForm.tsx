@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import type { Sex } from "@/lib/tdee/bmr";
 import { weightRange } from "@/lib/tdee/compute";
-import { kgToLb, lbToKg, type UnitSystem } from "@/lib/tdee/units";
+import type { UnitSystem } from "@/lib/tdee/units";
 import { logWeightAction, type LogWeightState } from "@/lib/weights/actions";
 import { BODY_FAT_RANGE, visualBandOf, type BodyFatMethod } from "@/lib/weights/bodyFat";
 import { MIN_DATE } from "@/lib/weights/input";
@@ -29,7 +29,6 @@ export function WeightForm({
   weights,
   today,
   unit,
-  onUnitChange,
   defaultSex,
   edit,
   onEdited,
@@ -37,8 +36,8 @@ export function WeightForm({
   weights: WeightDTO[];
   /** The reader's calendar day, YYYY-MM-DD. */
   today: string;
+  /** The user's unit setting (changed from the account menu). */
   unit: UnitSystem;
-  onUnitChange: (unit: UnitSystem) => void;
   /** Whose visual bands to show first. */
   defaultSex: Sex;
   edit: EditRequest | null;
@@ -46,7 +45,6 @@ export function WeightForm({
 }) {
   const t = useTranslations("Dashboard.weight.form");
   const te = useTranslations("Dashboard.weight.errors");
-  const tu = useTranslations("Tdee.units");
   const f = useWeightFormat(unit);
   const ids = { heading: useId(), date: useId(), weight: useId(), hint: useId(), error: useId() };
   const weightRef = useRef<HTMLInputElement>(null);
@@ -98,106 +96,100 @@ export function WeightForm({
   const error = result.status === "error" && !pending ? result.error : null;
   const fieldError = error === "date" || error === "weight" || error === "bodyFat" ? error : null;
 
-  /** Switching units converts what was typed, so the weight doesn't silently change. */
-  const switchUnit = (next: UnitSystem) => {
-    const value = Number(weight.replace(",", "."));
-    if (weight.trim() && Number.isFinite(value) && next !== unit) {
-      const converted = next === "imperial" ? kgToLb(value) : lbToKg(value);
-      setWeight(String(Math.round(converted * 10) / 10));
-    }
-    onUnitChange(next);
-  };
-
   return (
-    <form action={action} aria-labelledby={ids.heading} className="rounded-[24px] bg-field p-6 sm:p-7 lg:self-start" noValidate>
-      <h3 id={ids.heading} className="font-display text-2xl font-semibold tracking-[-0.03em]">
-        {isToday || selectedDay === null ? t("titleToday") : t("titleOther", { date: f.day(selectedDay) })}
-      </h3>
+    <form
+      action={action}
+      aria-labelledby={ids.heading}
+      className="grid gap-x-8 gap-y-4 rounded-[24px] bg-field p-5 sm:p-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr]"
+      noValidate
+    >
+      {/* Left on wide screens: what is logged every day, with the Log button right under it so the
+          optional body-fat fields (right) never push it out of reach. */}
+      <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
+        <h3 id={ids.heading} className="font-display text-2xl font-semibold tracking-[-0.03em]">
+          {isToday || selectedDay === null ? t("titleToday") : t("titleOther", { date: f.day(selectedDay) })}
+        </h3>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="min-w-0">
-          <label htmlFor={ids.weight} className="caps text-ink-2">
-            {t("weight")}
-          </label>
-          <div className="relative mt-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="min-w-0">
+            <label htmlFor={ids.weight} className="caps text-ink-2">
+              {t("weight")}
+            </label>
+            <div className="relative mt-1.5">
+              <input
+                ref={weightRef}
+                id={ids.weight}
+                name="weight"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                required
+                value={weight}
+                onChange={(e) => setWeight(e.target.value)}
+                aria-invalid={fieldError === "weight"}
+                aria-describedby={[existing ? ids.hint : "", fieldError === "weight" ? ids.error : ""].join(" ").trim() || undefined}
+                placeholder={existing ? f.weightValue(existing.weightKg) : ""}
+                className="input bg-paper pr-12"
+              />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-ink-2">
+                {f.unitLabel}
+              </span>
+              <input type="hidden" name="unit" value={unit} />
+            </div>
+          </div>
+
+          <div className="min-w-0">
+            <label htmlFor={ids.date} className="caps text-ink-2">
+              {t("date")}
+            </label>
             <input
-              ref={weightRef}
-              id={ids.weight}
-              name="weight"
-              type="text"
-              inputMode="decimal"
-              autoComplete="off"
+              id={ids.date}
+              name="date"
+              type="date"
               required
-              value={weight}
-              onChange={(e) => setWeight(e.target.value)}
-              aria-invalid={fieldError === "weight"}
-              aria-describedby={[existing ? ids.hint : "", fieldError === "weight" ? ids.error : ""].join(" ").trim() || undefined}
-              placeholder={existing ? f.weightValue(existing.weightKg) : ""}
-              className="input bg-paper pr-12 text-lg"
+              min={MIN_DATE}
+              max={today}
+              value={selected}
+              onChange={(e) => setDate(e.target.value && e.target.value !== today ? e.target.value : null)}
+              aria-invalid={fieldError === "date"}
+              aria-describedby={fieldError === "date" ? ids.error : undefined}
+              className="input mt-1.5 bg-paper"
             />
-            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-ink-2">
-              {f.unitLabel}
-            </span>
           </div>
         </div>
-        <fieldset className="flex items-end gap-2">
-          <legend className="caps mb-2 text-ink-2">{tu("legend")}</legend>
-          <input type="hidden" name="unit" value={unit} />
-          {(["metric", "imperial"] as const).map((u) => (
-            <label key={u} className="chip min-h-12 bg-paper">
-              <input type="radio" name="unit-choice" checked={unit === u} onChange={() => switchUnit(u)} className="sr-only" />
-              {u === "metric" ? tu("kg") : tu("lb")}
-            </label>
-          ))}
-        </fieldset>
-      </div>
 
-      <div className="mt-4">
-        <label htmlFor={ids.date} className="caps text-ink-2">
-          {t("date")}
-        </label>
-        <input
-          id={ids.date}
-          name="date"
-          type="date"
-          required
-          min={MIN_DATE}
-          max={today}
-          value={selected}
-          onChange={(e) => setDate(e.target.value && e.target.value !== today ? e.target.value : null)}
-          aria-invalid={fieldError === "date"}
-          aria-describedby={fieldError === "date" ? ids.error : undefined}
-          className="input mt-2 bg-paper"
-        />
-      </div>
-
-      <BodyFatFields value={bodyFat} onChange={setBodyFat} invalid={fieldError === "bodyFat"} errorId={ids.error} />
-
-      {existing && (
-        <p id={ids.hint} className="mt-4 text-sm text-ink-2">
-          {existing.bodyFatPct !== null && existing.bodyFatMethod !== null
-            ? t("existingBodyFat", { weight: f.weight(existing.weightKg), bodyFat: f.bodyFat(existing.bodyFatPct, existing.bodyFatMethod) })
-            : t("existing", { weight: f.weight(existing.weightKg) })}
-        </p>
-      )}
-
-      <div role="alert">
-        {error && (
-          <p id={ids.error} className="mt-4 rounded-2xl bg-alert-soft px-4 py-3 text-sm text-alert">
-            {error === "weight"
-              ? te("weight", { min: range.min, max: range.max, unit: f.unitLabel })
-              : error === "bodyFat"
-                ? te("bodyFat", BODY_FAT_RANGE)
-                : te(error)}
+        {existing && (
+          <p id={ids.hint} className="text-sm text-ink-2">
+            {existing.bodyFatPct !== null && existing.bodyFatMethod !== null
+              ? t("existingBodyFat", { weight: f.weight(existing.weightKg), bodyFat: f.bodyFat(existing.bodyFatPct, existing.bodyFatMethod) })
+              : t("existing", { weight: f.weight(existing.weightKg) })}
           </p>
         )}
+
+        <div role="alert" className="empty:hidden">
+          {error && (
+            <p id={ids.error} className="rounded-2xl bg-alert-soft px-4 py-3 text-sm text-alert">
+              {error === "weight"
+                ? te("weight", { min: range.min, max: range.max, unit: f.unitLabel })
+                : error === "bodyFat"
+                  ? te("bodyFat", BODY_FAT_RANGE)
+                  : te(error)}
+            </p>
+          )}
+        </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:border-l lg:border-line lg:pl-8">
+        <BodyFatFields value={bodyFat} onChange={setBodyFat} invalid={fieldError === "bodyFat"} errorId={ids.error} />
+      </div>
+
+      {/* After the body-fat fields in reading order; on wide screens it sits under the weight. On a phone it
+          sticks to the bottom of the screen, so it stays in reach while picking a body-fat band. */}
+      <div className="sticky bottom-3 z-10 -m-2 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-full bg-field/95 p-2 backdrop-blur lg:static lg:col-start-1 lg:row-start-2 lg:m-0 lg:self-start lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
         <button
           type="submit"
           disabled={pending}
-          className="focus-ring inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-medium text-paper transition-opacity disabled:opacity-60"
+          className="focus-ring inline-flex min-h-10 items-center rounded-full bg-ink px-5 font-medium text-paper transition-opacity disabled:opacity-60"
         >
           {pending ? t("saving") : existing ? t("update") : t("submit")}
         </button>

@@ -15,6 +15,8 @@ model User {
   name         String?
   image        String?
   lastSignInAt DateTime?
+  /// Preferred unit system ("metric" | "imperial"); null until chosen.
+  unit         String?
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
   accounts     Account[]

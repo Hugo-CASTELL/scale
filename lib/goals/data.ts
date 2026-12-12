@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { GOAL_PRESET_OPTIONS, type GoalPreset } from "@/lib/tdee/goal";
 import { hydrateState, MODES, type Mode, type TdeeState } from "@/lib/tdee/state";
+import type { UnitSystem } from "@/lib/tdee/units";
 import { summarizeGoal, type GoalDTO } from "./summary";
 
 /**
@@ -76,9 +77,9 @@ export const getMyGoals = cache(async (): Promise<MyGoals | null> => {
 
 export type PinStatus =
   | { signedIn: false; providers: ReturnType<typeof enabledProviders> }
-  | { signedIn: true; currentKcal: number | null };
+  | { signedIn: true; currentKcal: number | null; unit: UnitSystem | null };
 
-/** What the calculator's pin control needs: who is signed in and the current goal's target. */
+/** What the calculator needs from the session: who is signed in, the current goal's target, the unit setting. */
 export async function getPinStatus(): Promise<PinStatus> {
   const user = await getCurrentUser();
   if (!user) return { signedIn: false, providers: enabledProviders() };
@@ -87,7 +88,7 @@ export async function getPinStatus(): Promise<PinStatus> {
     orderBy: { pinnedAt: "desc" },
     select: { kcal: true },
   });
-  return { signedIn: true, currentKcal: current?.kcal ?? null };
+  return { signedIn: true, currentKcal: current?.kcal ?? null, unit: user.unit };
 }
 
 export type PinResult = { ok: true; kcal: number } | { ok: false; error: "incomplete" | "limit" };

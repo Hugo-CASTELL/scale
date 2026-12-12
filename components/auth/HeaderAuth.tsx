@@ -6,7 +6,7 @@ import { UserMenu } from "./UserMenu";
 /** Reads the session, so it must render inside <Suspense> (Cache Components). */
 export async function HeaderAuth() {
   const user = await getCurrentUser();
-  if (user) return <UserMenu name={user.name} email={user.email} />;
+  if (user) return <UserMenu name={user.name} email={user.email} unit={user.unit} />;
   return <SignInDialog providers={enabledProviders()} handleOAuthErrors />;
 }
 

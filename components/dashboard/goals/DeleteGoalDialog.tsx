@@ -89,7 +89,7 @@ export function DeleteGoalDialog({ target, onDone }: { target: DeleteTarget | nu
               type="button"
               disabled={pending}
               onClick={() => ref.current?.close()}
-              className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full border border-line px-6 font-medium hover:border-ink disabled:opacity-60"
+              className="focus-ring inline-flex min-h-10 items-center justify-center rounded-full border border-line px-5 font-medium hover:border-ink disabled:opacity-60"
             >
               {t("confirm.cancel")}
             </button>
@@ -97,7 +97,7 @@ export function DeleteGoalDialog({ target, onDone }: { target: DeleteTarget | nu
               type="button"
               disabled={pending}
               onClick={confirm}
-              className="focus-ring inline-flex min-h-12 items-center justify-center rounded-full bg-alert px-6 font-medium text-paper transition-opacity disabled:opacity-60"
+              className="focus-ring inline-flex min-h-10 items-center justify-center rounded-full bg-alert px-5 font-medium text-paper transition-opacity disabled:opacity-60"
             >
               {pending ? t("confirm.deleting") : t("confirm.confirm")}
             </button>

@@ -154,7 +154,16 @@
             "label": "Extra active",
             "description": "Very hard exercise or a physical job"
           }
-        }
+        },
+        "by": {
+          "legend": "Pick the level",
+          "level": "By description",
+          "steps": "By daily steps"
+        },
+        "stepsInfo": "Your level comes from your average daily steps, about 5,000 steps a level. If your workouts are not walking or running, choose by description instead, or use the Refined mode.",
+        "stepsLevels": "Level for your steps",
+        "stepsRange": "{min, number}–{max, number} steps a day",
+        "stepsOpen": "{min, number}+ steps a day"
       },
       "steps": {
         "label": "Average steps per day",
@@ -342,7 +351,12 @@
       "expiry": "It expires in 10 minutes and can be used only once.",
       "ignore": "If you did not ask for it, you can ignore this email."
     },
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "units": {
+      "legend": "Units",
+      "metric": "kg",
+      "imperial": "lb"
+    }
   },
   "Dashboard": {
     "eyebrow": "Your space",

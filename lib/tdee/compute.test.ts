@@ -17,6 +17,16 @@ describe("compute", () => {
     expect(c.equation).toBe("mifflin");
     expect(c.bmr).toBeCloseTo(1648.75);
     expect(c.maintenance).toBeCloseTo(1648.75 * 1.55);
+    expect(c.quickLevel).toBe("moderate");
+  });
+  it("quick mode by steps", () => {
+    const c = compute({ ...base, quickBy: "steps", level: "sedentary", steps: "22000" });
+    expect(c.quickLevel).toBe("extra");
+    expect(c.maintenance).toBeCloseTo(1648.75 * 1.9);
+    const invalid = compute({ ...base, quickBy: "steps", steps: "abc" });
+    expect(invalid.quickLevel).toBeNull();
+    expect(invalid.maintenance).toBeNull();
+    expect(invalid.errors.steps).toBeDefined();
   });
   it("switches to Katch-McArdle", () => {
     const c = compute({ ...base, useBodyFat: true, bodyFat: "20" });

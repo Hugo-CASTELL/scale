@@ -32,7 +32,7 @@ export async function DashboardContent() {
 async function SignInRequired() {
   const t = await getTranslations("Dashboard.signInRequired");
   return (
-    <div className="max-w-2xl rounded-[24px] border border-line p-6 sm:p-8">
+    <div className="max-w-2xl rounded-[24px] border border-line p-5 sm:p-7">
       <h2 className="font-display text-2xl font-semibold tracking-[-0.03em]">
         {t("title")}
         <span className="text-accent">.</span>
@@ -42,7 +42,7 @@ async function SignInRequired() {
         <SignInDialog
           providers={enabledProviders()}
           label={t("cta")}
-          triggerClassName="focus-ring inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-medium text-paper"
+          triggerClassName="focus-ring inline-flex min-h-10 items-center rounded-full bg-ink px-5 font-medium text-paper"
         />
         <Link href="/tdee" className="focus-ring rounded text-ink-2 underline underline-offset-4 hover:text-ink">
           {t("calculator")}

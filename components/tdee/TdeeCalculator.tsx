@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Suspense, useMemo, type ReactNode } from "react";
+import { Suspense, use, useEffect, useMemo, type ReactNode } from "react";
 import type { PinStatus } from "@/lib/goals/data";
 import { compute } from "@/lib/tdee/compute";
 import { ActivityModeTabs } from "./ActivityModeTabs";
@@ -10,7 +10,7 @@ import { GoalAdjustment } from "./GoalAdjustment";
 import { Comparison, type SlotView } from "./Comparison";
 import { PinGoal } from "./PinGoal";
 import { MobileTargetBar, Results } from "./Results";
-import { useCompareState, useTdeeState } from "./useTdeeState";
+import { seedUnit, useCompareState, useTdeeState } from "./useTdeeState";
 
 /**
  * Two columns on desktop: page header + form on the left, results on the right starting level
@@ -64,6 +64,19 @@ export function TdeeCalculator({ header, footer, pinStatus }: { header: ReactNod
       </div>
       <div className="lg:hidden">{footer}</div>
       <MobileTargetBar comp={comp} editing={editing} />
+      <Suspense fallback={null}>
+        <SeedUnit status={pinStatus} />
+      </Suspense>
     </div>
   );
+}
+
+/** Renders nothing: once the session is read, a signed-in user's unit setting becomes the form's starting unit. */
+function SeedUnit({ status }: { status: Promise<PinStatus> }) {
+  const s = use(status);
+  const unit = s.signedIn ? s.unit : null;
+  useEffect(() => {
+    if (unit) seedUnit(unit);
+  }, [unit]);
+  return null;
 }

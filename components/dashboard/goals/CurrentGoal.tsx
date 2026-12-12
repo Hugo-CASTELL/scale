@@ -5,7 +5,7 @@ import { useId } from "react";
 import { activeDays, type GoalDTO } from "@/lib/goals/summary";
 import { useGoalFormat } from "./useGoalFormat";
 
-/** The current goal, in the same dark panel as the calculator's results. */
+/** The current goal, in the same contrast panel as the calculator's results. */
 export function CurrentGoal({ goal, now, onDelete }: { goal: GoalDTO; now: string; onDelete: () => void }) {
   const t = useTranslations("Dashboard.goals");
   const f = useGoalFormat();
@@ -15,7 +15,7 @@ export function CurrentGoal({ goal, now, onDelete }: { goal: GoalDTO; now: strin
   return (
     <article
       aria-labelledby={headingId}
-      className="rounded-[24px] bg-panel p-6 text-panel-ink shadow-[0_24px_60px_-30px_rgb(0_0_0/0.5)] sm:p-7 lg:self-start"
+      className="rounded-[24px] bg-panel p-5 text-panel-ink shadow-[0_24px_60px_-30px_var(--panel-shadow)] sm:p-6 lg:self-start"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 id={headingId} className="caps flex items-center gap-2 text-panel-ink-2">

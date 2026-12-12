@@ -66,7 +66,7 @@ export function Comparison({ compare, change, slots }: { compare: CompareState; 
                     <span
                       aria-hidden="true"
                       className={`grid size-7 flex-none place-items-center rounded-full font-display text-sm font-semibold ${
-                        isActive ? "bg-warm text-panel" : "border border-panel-line text-panel-ink"
+                        isActive ? "bg-warm text-[#161514]" : "border border-panel-line text-panel-ink"
                       }`}
                     >
                       {slot.id}
@@ -74,7 +74,7 @@ export function Comparison({ compare, change, slots }: { compare: CompareState; 
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium">
                         {t("state", { id: slot.id })}
-                        {isActive && <span className="ml-2 text-xs font-normal text-warm">{t("editingShort")}</span>}
+                        {isActive && <span className="ml-2 text-xs font-normal text-panel-warm">{t("editingShort")}</span>}
                       </span>
                       <SlotMeta state={slot.state} comp={slot.comp} />
                     </span>
@@ -135,7 +135,7 @@ function SlotMeta({ state, comp }: { state: TdeeState; comp: Computation }) {
   }
   parts.push(
     state.mode === "quick"
-      ? t(`activity.quick.levels.${state.level}.label`)
+      ? t(`activity.quick.levels.${comp.quickLevel ?? state.level}.label`)
       : t(`activity.modes.${state.mode}.tab`),
   );
   const goal = t(`goal.presets.${state.goalPreset}`);

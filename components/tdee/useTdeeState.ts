@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { DEFAULT_COMPARE, hydrateCompare, type CompareChange, type CompareState } from "@/lib/tdee/compare";
 import { DEFAULT_STATE, hydrateState, type TdeeState } from "@/lib/tdee/state";
+import type { UnitSystem } from "@/lib/tdee/units";
 
 /** A JSON value persisted in localStorage (in memory when storage is blocked), shared across tabs. */
 function createStore<T>(key: string, fallback: T, hydrate: (raw: unknown) => T) {
@@ -60,7 +61,10 @@ function createStore<T>(key: string, fallback: T, hydrate: (raw: unknown) => T) 
     };
   }
 
-  return { get, set, notify, subscribe, getServer: () => fallback };
+  /** Whether a value was ever saved (in this browser, or in memory this visit). */
+  const hasSaved = () => read() !== null;
+
+  return { get, set, notify, subscribe, hasSaved, getServer: () => fallback };
 }
 
 const stateStore = createStore("scale.tdee.v1", DEFAULT_STATE, hydrateState);
@@ -74,6 +78,13 @@ export function useTdeeState() {
     stateStore.notify();
   }, []);
   return [state, update] as const;
+}
+
+/** Starts a first visit in the account's unit; once the form was used, its own unit wins. */
+export function seedUnit(unit: UnitSystem) {
+  if (stateStore.hasSaved()) return;
+  stateStore.set({ ...stateStore.get(), unit });
+  stateStore.notify();
 }
 
 /**

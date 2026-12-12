@@ -31,13 +31,13 @@ export async function GoalsSection() {
       {hasGoals ? (
         <GoalsBoard goals={goals} now={now} focusId={`${SECTION_ID}-heading`} />
       ) : (
-        <div className="rounded-[24px] border border-dashed border-line p-6 sm:p-8">
+        <div className="rounded-[24px] border border-dashed border-line p-5 sm:p-7">
           <h3 className="font-display text-2xl font-semibold tracking-[-0.03em]">{t("empty.title")}</h3>
           <p className="mt-2 max-w-xl text-ink-2">{t("empty.body")}</p>
           <p className="mt-6">
             <Link
               href="/tdee"
-              className="focus-ring inline-flex min-h-12 items-center gap-3 rounded-full bg-ink px-6 font-medium text-paper transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+              className="focus-ring inline-flex min-h-10 items-center gap-3 rounded-full bg-ink px-5 font-medium text-paper transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
             >
               {t("empty.cta")}
               <span aria-hidden="true">→</span>

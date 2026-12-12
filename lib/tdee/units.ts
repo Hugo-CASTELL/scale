@@ -1,5 +1,8 @@
 export type UnitSystem = "metric" | "imperial";
 
+export const UNIT_SYSTEMS: readonly UnitSystem[] = ["metric", "imperial"];
+export const isUnitSystem = (value: unknown): value is UnitSystem => value === "metric" || value === "imperial";
+
 const LB_PER_KG = 2.2046226218;
 const CM_PER_IN = 2.54;
 

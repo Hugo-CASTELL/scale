@@ -43,7 +43,7 @@ function SignedIn({ currentKcal, state, target }: { currentKcal: number | null; 
     <div className="mt-3">
       {isPinned ? (
         <p className="flex min-h-10 flex-wrap items-center gap-x-2 text-sm text-panel-ink-2">
-          <PinIcon className="text-warm" filled />
+          <PinIcon className="text-panel-warm" filled />
           <span className="text-panel-ink">{t("pinned")}</span>
           <span aria-hidden="true">·</span>
           <Link href="/dashboard" className={subtleLink}>
@@ -69,7 +69,7 @@ function SignedIn({ currentKcal, state, target }: { currentKcal: number | null; 
         {result.status === "pinned" ? t("pinnedStatus", { kcal: n.kcal(result.kcal) }) : ""}
       </p>
       <div role="alert">
-        {result.status === "error" && !pending && <p className="mt-2 text-sm text-warm">{t(`errors.${result.error}`)}</p>}
+        {result.status === "error" && !pending && <p className="mt-2 text-sm text-panel-warm">{t(`errors.${result.error}`)}</p>}
       </div>
     </div>
   );

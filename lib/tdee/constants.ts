@@ -29,6 +29,18 @@ export const QUICK_MULTIPLIERS = {
 export type ActivityLevel = keyof typeof QUICK_MULTIPLIERS;
 export const ACTIVITY_LEVELS = Object.keys(QUICK_MULTIPLIERS) as ActivityLevel[];
 
+/**
+ * Quick mode "by steps": the least average daily steps of each level, from the lowest level up.
+ * A rough mapping of the levels' descriptions to walking volume, about 5,000 steps a level.
+ */
+export const STEP_LEVELS: readonly { level: ActivityLevel; minSteps: number }[] = [
+  { level: "sedentary", minSteps: 0 },
+  { level: "light", minSteps: 5000 },
+  { level: "moderate", minSteps: 10000 },
+  { level: "very", minSteps: 15000 },
+  { level: "extra", minSteps: 20000 },
+];
+
 export const INTENSITIES = ["light", "moderate", "hard"] as const;
 export type Intensity = (typeof INTENSITIES)[number];
 

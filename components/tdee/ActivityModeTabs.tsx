@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useId, useRef, type KeyboardEvent } from "react";
-import { ACTIVITY_LEVELS, INTENSITIES, QUICK_MULTIPLIERS } from "@/lib/tdee/constants";
-import { MODES, type Mode, type SessionInput } from "@/lib/tdee/state";
+import { ACTIVITY_LEVELS, INTENSITIES, QUICK_MULTIPLIERS, STEP_LEVELS } from "@/lib/tdee/constants";
+import { MODES, QUICK_BY, type Mode, type QuickBy, type SessionInput } from "@/lib/tdee/state";
 import { Checkbox, Group, NumberField, RadioGroup, Section } from "./fields";
 import { InfoTip } from "./InfoTip";
 import type { SectionProps } from "./types";
@@ -78,7 +78,23 @@ export function ActivityModeTabs(props: SectionProps) {
   );
 }
 
-function QuickMode({ state, update }: SectionProps) {
+function QuickMode({ state, update, comp }: SectionProps) {
+  const t = useTranslations("Tdee.activity.quick");
+  return (
+    <div className="grid gap-5">
+      <RadioGroup<QuickBy>
+        legend={t("by.legend")}
+        name="quickBy"
+        value={state.quickBy}
+        onChange={(quickBy) => update((s) => ({ ...s, quickBy }))}
+        options={QUICK_BY.map((by) => ({ value: by, label: t(`by.${by}`) }))}
+      />
+      {state.quickBy === "steps" ? <QuickBySteps state={state} update={update} comp={comp} /> : <QuickByLevel state={state} update={update} comp={comp} />}
+    </div>
+  );
+}
+
+function QuickByLevel({ state, update }: SectionProps) {
   const t = useTranslations("Tdee.activity.quick");
   const n = useNumberFormat();
   return (
@@ -96,6 +112,55 @@ function QuickMode({ state, update }: SectionProps) {
         aside: t("multiplier", { value: n.dec(QUICK_MULTIPLIERS[level], 3) }),
       }))}
     />
+  );
+}
+
+/** Steps typed in, level derived: the levels are listed with their step ranges, the matching one marked. */
+function QuickBySteps({ state, update, comp }: SectionProps) {
+  const t = useTranslations("Tdee");
+  const n = useNumberFormat();
+  const listId = useId();
+  return (
+    <div className="grid gap-4">
+      <NumberField
+        className="sm:max-w-[calc((100%-1.5rem)/2)]"
+        label={t("activity.steps.label")}
+        unit={t("units.steps")}
+        integer
+        value={state.steps}
+        onChange={(steps) => update((s) => ({ ...s, steps }))}
+        error={comp.errors.steps}
+        info={t("activity.quick.stepsInfo")}
+      />
+      <div>
+        <p id={listId} className="caps mb-2 text-ink-2">
+          {t("activity.quick.stepsLevels")}
+        </p>
+        <ul aria-labelledby={listId} className="grid gap-2">
+          {STEP_LEVELS.map(({ level, minSteps }, i) => {
+            const next = STEP_LEVELS[i + 1];
+            const current = comp.quickLevel === level;
+            return (
+              <li
+                key={level}
+                aria-current={current ? "true" : undefined}
+                className={`flex items-center gap-3.5 rounded-xl border px-3.5 py-2 ${current ? "border-ink bg-field shadow-[inset_0_0_0_1px_var(--ink)]" : "border-line text-ink-2"}`}
+              >
+                <span className="min-w-0 flex-1">
+                  <span className={`block font-medium ${current ? "text-ink" : ""}`}>{t(`activity.quick.levels.${level}.label`)}</span>
+                  <span className="block text-sm">
+                    {next
+                      ? t("activity.quick.stepsRange", { min: minSteps, max: next.minSteps })
+                      : t("activity.quick.stepsOpen", { min: minSteps })}
+                  </span>
+                </span>
+                <span className="shrink-0 text-sm tabular-nums">{t("activity.quick.multiplier", { value: n.dec(QUICK_MULTIPLIERS[level], 3) })}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }
 

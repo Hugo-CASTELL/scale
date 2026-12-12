@@ -1,6 +1,6 @@
-import { deeperTdee, kcalPer1000Steps, quickTdee, refinedTdee, sessionKcal, type DeeperResult, type RefinedResult } from "./activity";
+import { deeperTdee, kcalPer1000Steps, levelFromSteps, quickTdee, refinedTdee, sessionKcal, type DeeperResult, type RefinedResult } from "./activity";
 import { katchMcArdle, leanMass, mifflinStJeor, tinsley, type Equation, type Sex } from "./bmr";
-import { LIMITS, MET } from "./constants";
+import { LIMITS, MET, type ActivityLevel } from "./constants";
 import { GOAL_PRESETS, PRESET_IDS, capGoalDelta, goalDelta, overrideDelta, rateFromDelta, signedRate, type Goal, type GoalPreset } from "./goal";
 import type { SessionInput, TdeeState } from "./state";
 import { ftInToCm, kgToLb, lbToKg } from "./units";
@@ -83,6 +83,8 @@ export interface Computation {
   sessions: { gym: SessionResult; cardio: SessionResult };
   /** Estimates shown in Deeper-mode info texts. */
   deeperEstimates: { gym: number | null; cardio: number | null };
+  /** The level quick mode uses: the one picked, or the one matching the steps (null while they are invalid). */
+  quickLevel: ActivityLevel | null;
   quick: number | null;
   refined: RefinedResult | null;
   deeper: DeeperResult | null;
@@ -174,12 +176,19 @@ export function compute(s: TdeeState): Computation {
   };
 
   // Only validate fields of the active mode to avoid errors on hidden tabs.
+  let quickLevel: ActivityLevel | null = null;
   let quick: number | null = null;
   let refined: RefinedResult | null = null;
   let deeper: DeeperResult | null = null;
 
   if (s.mode === "quick") {
-    quick = bmr !== null ? quickTdee(bmr, s.level) : null;
+    if (s.quickBy === "steps") {
+      const steps = take("steps", check(s.steps, LIMITS.steps, 0));
+      quickLevel = steps !== null ? levelFromSteps(steps) : null;
+    } else {
+      quickLevel = s.level;
+    }
+    quick = bmr !== null && quickLevel !== null ? quickTdee(bmr, quickLevel) : null;
   } else if (s.mode === "refined") {
     const steps = take("steps", check(s.steps, LIMITS.steps, 0));
     if (
@@ -267,6 +276,7 @@ export function compute(s: TdeeState): Computation {
     stepsPer1000,
     sessions: { gym, cardio },
     deeperEstimates,
+    quickLevel,
     quick,
     refined,
     deeper,

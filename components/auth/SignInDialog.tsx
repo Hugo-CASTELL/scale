@@ -12,9 +12,9 @@ type ErrorCode = keyof (typeof messages)["Auth"]["errors"];
 const OAUTH_ERRORS = new Set<string>(["cancelled", "invalid_state", "email_unverified", "provider_error", "provider_disabled"]);
 
 const providerButton =
-  "focus-ring flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-line px-5 font-medium transition-colors hover:border-ink";
+  "focus-ring flex min-h-11 w-full items-center justify-center gap-3 rounded-full border border-line px-5 font-medium transition-colors hover:border-ink";
 const primaryButton =
-  "focus-ring inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-6 font-medium text-paper transition-opacity disabled:opacity-60";
+  "focus-ring inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-6 font-medium text-paper transition-opacity disabled:opacity-60";
 const linkButton = "focus-ring rounded text-sm text-ink-2 underline underline-offset-4 hover:text-ink disabled:opacity-60";
 
 const headerTrigger = "focus-ring inline-flex h-9 items-center rounded-full bg-ink px-4 text-sm font-medium text-paper";

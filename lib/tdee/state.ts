@@ -6,6 +6,10 @@ import type { UnitSystem } from "./units";
 export type Mode = "quick" | "refined" | "deeper";
 export const MODES: Mode[] = ["quick", "refined", "deeper"];
 
+/** How quick mode picks the level: from its description, or from the average daily steps. */
+export type QuickBy = "level" | "steps";
+export const QUICK_BY: QuickBy[] = ["level", "steps"];
+
 export interface SessionInput {
   perWeek: string;
   intensity: Intensity;
@@ -30,7 +34,9 @@ export interface TdeeState {
   /** Resistance-trained: switches the lean-mass equation to Tinsley 2019. */
   athlete: boolean;
   mode: Mode;
+  quickBy: QuickBy;
   level: ActivityLevel;
+  /** Average daily steps: quick mode by steps, and refined mode. */
   steps: string;
   gym: SessionInput;
   cardio: SessionInput;
@@ -65,6 +71,7 @@ export const DEFAULT_STATE: TdeeState = {
   bodyFat: "",
   athlete: false,
   mode: "quick",
+  quickBy: "level",
   level: "moderate",
   steps: "7000",
   gym: { perWeek: "3", intensity: "moderate", minutes: "60", useOverride: false, kcal: "" },
@@ -108,6 +115,7 @@ export function hydrateState(raw: unknown): TdeeState {
   out.unit = oneOf(out.unit, ["metric", "imperial"], d.unit);
   out.sex = oneOf(out.sex, ["male", "female"], d.sex);
   out.mode = oneOf(out.mode, MODES, d.mode);
+  out.quickBy = oneOf(out.quickBy, QUICK_BY, d.quickBy);
   out.level = oneOf(out.level, ACTIVITY_LEVELS, d.level);
   out.gym.intensity = oneOf(out.gym.intensity, INTENSITIES, d.gym.intensity);
   out.cardio.intensity = oneOf(out.cardio.intensity, INTENSITIES, d.cardio.intensity);

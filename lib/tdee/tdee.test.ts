@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { katchMcArdle, mifflinStJeor, tinsley } from "./bmr";
-import { deeperTdee, kcalPer1000Steps, quickTdee, refinedTdee, sessionKcal, stepsKcal } from "./activity";
+import { deeperTdee, kcalPer1000Steps, levelFromSteps, quickTdee, refinedTdee, sessionKcal, stepsKcal } from "./activity";
 import { capGoalDelta, goalDelta, overrideDelta, rateFromDelta } from "./goal";
 import { cmToFtIn, ftInToCm, kgToLb, lbToKg } from "./units";
 
@@ -13,6 +13,16 @@ describe("bmr", () => {
 
 describe("activity", () => {
   it("quick", () => expect(quickTdee(1000, "moderate")).toBeCloseTo(1550));
+  it("level from steps", () => {
+    expect(levelFromSteps(0)).toBe("sedentary");
+    expect(levelFromSteps(4999)).toBe("sedentary");
+    expect(levelFromSteps(5000)).toBe("light");
+    expect(levelFromSteps(12000)).toBe("moderate");
+    expect(levelFromSteps(15000)).toBe("very");
+    expect(levelFromSteps(19999)).toBe("very");
+    expect(levelFromSteps(20000)).toBe("extra");
+    expect(levelFromSteps(50000)).toBe("extra");
+  });
   it("kcal per 1000 steps", () => expect(kcalPer1000Steps(70, 175)).toBeCloseTo(0.5 * 70 * 0.72625));
   it("steps below baseline count zero", () => expect(stepsKcal(70, 175, 2000)).toBe(0));
   it("steps above baseline", () =>

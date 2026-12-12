@@ -154,7 +154,16 @@
             "label": "Extrêmement actif",
             "description": "Exercice très intense ou travail physique"
           }
-        }
+        },
+        "by": {
+          "legend": "Choisir le niveau",
+          "level": "Par description",
+          "steps": "Par pas quotidiens"
+        },
+        "stepsInfo": "Votre niveau découle de votre moyenne de pas par jour, environ 5 000 pas par niveau. Si vos séances ne sont ni de la marche ni de la course, choisissez plutôt par description, ou utilisez le mode Affiné.",
+        "stepsLevels": "Niveau pour vos pas",
+        "stepsRange": "{min, number}–{max, number} pas par jour",
+        "stepsOpen": "{min, number} pas et plus par jour"
       },
       "steps": {
         "label": "Pas moyens par jour",
@@ -342,7 +351,12 @@
       "expiry": "Il expire dans 10 minutes et ne peut servir qu’une fois.",
       "ignore": "Si vous ne l’avez pas demandé, ignorez cet e-mail."
     },
-    "dashboard": "Tableau de bord"
+    "dashboard": "Tableau de bord",
+    "units": {
+      "legend": "Unités",
+      "metric": "kg",
+      "imperial": "lb"
+    }
   },
   "Dashboard": {
     "eyebrow": "Votre espace",

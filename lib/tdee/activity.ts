@@ -3,6 +3,7 @@ import {
   MET,
   QUICK_MULTIPLIERS,
   STEP_BASELINE,
+  STEP_LEVELS,
   STRIDE_RATIO,
   WALK_NET_KCAL_PER_KG_KM,
   type ActivityLevel,
@@ -12,6 +13,13 @@ import {
 
 export function quickTdee(bmr: number, level: ActivityLevel): number {
   return bmr * QUICK_MULTIPLIERS[level];
+}
+
+/** The quick-mode level matching an average number of daily steps (see STEP_LEVELS). */
+export function levelFromSteps(steps: number): ActivityLevel {
+  let level = STEP_LEVELS[0].level;
+  for (const band of STEP_LEVELS) if (steps >= band.minSteps) level = band.level;
+  return level;
 }
 
 /** Net kcal per 1000 steps = 0.5 × kg × (0.415 × height_m). */
