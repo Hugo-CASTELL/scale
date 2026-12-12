@@ -11,7 +11,9 @@
     "macroQuizTitle": "Quiz macros",
     "macroQuizDescription": "Répartissez votre objectif calorique en protéines, lipides et glucides en moins d’une minute : quelques questions, et vos macros du jour.",
     "macrosTitle": "Calculateur de macros",
-    "macrosDescription": "Répartissez un objectif calorique quotidien en protéines, lipides et glucides, à partir de préréglages ajustables."
+    "macrosDescription": "Répartissez un objectif calorique quotidien en protéines, lipides et glucides, à partir de préréglages ajustables.",
+    "quickLogTitle": "Saisie rapide",
+    "quickLogDescription": "Notez votre poids et votre masse grasse en quelques gestes."
   },
   "Common": {
     "skipToContent": "Aller au contenu",
@@ -26,8 +28,39 @@
       "dashboard": "Tableau de bord",
       "calorieQuiz": "Quiz objectif calorique",
       "macros": "Calculateur de macros",
-      "macroQuiz": "Quiz macros"
-    }
+      "macroQuiz": "Quiz macros",
+      "quizzes": "Quiz",
+      "toolbox": "Boîte à outils",
+      "quickLog": "Saisie rapide",
+      "account": "Votre espace",
+      "settings": "Réglages",
+      "descriptions": {
+        "calorieQuiz": "Votre objectif calorique en sept questions.",
+        "macroQuiz": "Répartissez vos calories en protéines, lipides et glucides.",
+        "calculator": "Votre dépense énergétique et vos objectifs.",
+        "macros": "Protéines, lipides et glucides depuis un objectif calorique.",
+        "quickLog": "Notez votre journée en quelques gestes.",
+        "dashboard": "Vos pesées, votre tendance et vos objectifs."
+      }
+    },
+    "search": {
+      "open": "Rechercher une page",
+      "placeholder": "Rechercher une page…",
+      "empty": "Aucune page ne correspond à « {query} ».",
+      "hint": "↑ ↓ pour choisir, Entrée pour ouvrir, Échap pour fermer",
+      "results": "Pages",
+      "signIn": "Se connecter",
+      "signInHint": "Gardez vos objectifs et notez votre poids.",
+      "keywords": {
+        "calorieQuiz": "calories objectif cible perte prise poids questions",
+        "macroQuiz": "macros protéines lipides glucides questions",
+        "calculator": "tdee métabolisme calories maintien dépense énergétique",
+        "macros": "macros protéines lipides glucides répartition",
+        "quickLog": "saisie poids pesée masse grasse rapide",
+        "dashboard": "tableau de bord poids tendance objectifs historique graphique"
+      }
+    },
+    "settingsHint": "Enregistré sur cet appareil. Connectez-vous pour le garder sur votre compte."
   },
   "Home": {
     "title": "Scale",
@@ -918,6 +951,19 @@
         },
         "bodyFat": "Masse grasse"
       }
+    }
+  },
+  "QuickLog": {
+    "eyebrow": "Votre espace",
+    "title": "Saisie rapide",
+    "intro": "Les chiffres du jour en quelques gestes, pensé pour le téléphone.",
+    "empty": "Rien à saisir ici pour l’instant : cette page arrive bientôt. En attendant, notez vos pesées depuis le tableau de bord.",
+    "dashboard": "Ouvrir le tableau de bord",
+    "loading": "Chargement…",
+    "signInRequired": {
+      "title": "Connectez-vous pour saisir",
+      "body": "Vos saisies sont privées : vous seul pouvez y accéder une fois connecté.",
+      "cta": "Se connecter"
     }
   }
 }

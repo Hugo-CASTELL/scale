@@ -321,6 +321,29 @@ body::after {
     }
   }
 
+  /* Page search (a modal <dialog>): hangs from the top, where the field stays clear of a phone's keyboard. */
+  .palette {
+    position: fixed;
+    inset: calc(env(safe-area-inset-top) + 0.75rem) 0 auto;
+    margin: 0 auto;
+    width: min(36rem, calc(100% - 1.5rem));
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--paper);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.06),
+      0 24px 56px -16px var(--panel-shadow);
+  }
+  @media (min-width: 64rem) {
+    .palette {
+      inset-block-start: 14vh;
+    }
+  }
+
   /* Toggletip bubble. Position is set in JS from the button's rect (see InfoTip). */
   .infotip[popover] {
     position: fixed;

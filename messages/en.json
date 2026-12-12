@@ -11,7 +11,9 @@
     "macroQuizTitle": "Macros quiz",
     "macroQuizDescription": "Split your calorie goal into protein, fat and carbs in under a minute: a few questions, and your daily macros.",
     "macrosTitle": "Macro calculator",
-    "macrosDescription": "Split a daily calorie goal into protein, fat and carbs, from presets you can tweak."
+    "macrosDescription": "Split a daily calorie goal into protein, fat and carbs, from presets you can tweak.",
+    "quickLogTitle": "Quick log",
+    "quickLogDescription": "Log your weight and body fat in a few taps."
   },
   "Common": {
     "skipToContent": "Skip to content",
@@ -26,8 +28,39 @@
       "dashboard": "Dashboard",
       "calorieQuiz": "Calorie goal quiz",
       "macros": "Macro calculator",
-      "macroQuiz": "Macros quiz"
-    }
+      "macroQuiz": "Macros quiz",
+      "quizzes": "Quizzes",
+      "toolbox": "Toolbox",
+      "quickLog": "Quick log",
+      "account": "Your space",
+      "settings": "Settings",
+      "descriptions": {
+        "calorieQuiz": "Find your daily calorie target in seven questions.",
+        "macroQuiz": "Split your calories into protein, fat and carbs.",
+        "calculator": "Your daily energy expenditure and targets.",
+        "macros": "Protein, fat and carbs from a calorie goal.",
+        "quickLog": "Log today in a few taps.",
+        "dashboard": "Your weigh-ins, trend and goals."
+      }
+    },
+    "search": {
+      "open": "Search pages",
+      "placeholder": "Search pages…",
+      "empty": "No page matches “{query}”.",
+      "hint": "↑ ↓ to move, Enter to open, Esc to close",
+      "results": "Pages",
+      "signIn": "Sign in",
+      "signInHint": "Save your goals and log your weight.",
+      "keywords": {
+        "calorieQuiz": "calories goal target weight loss gain questions",
+        "macroQuiz": "macros protein fat carbs questions",
+        "calculator": "tdee bmr calories maintenance energy expenditure burn",
+        "macros": "macros protein fat carbs split",
+        "quickLog": "log weight weigh-in body fat entry fast",
+        "dashboard": "dashboard weight trend goals history chart"
+      }
+    },
+    "settingsHint": "Saved on this device. Sign in to keep it on your account."
   },
   "Home": {
     "title": "Scale",
@@ -918,6 +951,19 @@
         },
         "bodyFat": "Body fat"
       }
+    }
+  },
+  "QuickLog": {
+    "eyebrow": "Your space",
+    "title": "Quick log",
+    "intro": "Today’s numbers in a few taps, made for your phone.",
+    "empty": "Nothing to log here yet: this page is coming soon. Meanwhile, log your weigh-ins from the dashboard.",
+    "dashboard": "Open the dashboard",
+    "loading": "Loading…",
+    "signInRequired": {
+      "title": "Sign in to log",
+      "body": "Your logs are private: only you can see them, once signed in.",
+      "cta": "Sign in"
     }
   }
 }

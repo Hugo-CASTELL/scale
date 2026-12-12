@@ -11,7 +11,9 @@
     "macroQuizTitle": "Quiz makro",
     "macroQuizDescription": "Podziel swój cel kaloryczny na białko, tłuszcze i węglowodany w mniej niż minutę: kilka pytań i Twoje dzienne makro.",
     "macrosTitle": "Kalkulator makro",
-    "macrosDescription": "Podziel dzienny cel kaloryczny na białko, tłuszcze i węglowodany, zaczynając od ustawień, które możesz dopasować."
+    "macrosDescription": "Podziel dzienny cel kaloryczny na białko, tłuszcze i węglowodany, zaczynając od ustawień, które możesz dopasować.",
+    "quickLogTitle": "Szybki wpis",
+    "quickLogDescription": "Zapisz wagę i tkankę tłuszczową w kilka dotknięć."
   },
   "Common": {
     "skipToContent": "Przejdź do treści",
@@ -26,8 +28,39 @@
       "dashboard": "Panel",
       "calorieQuiz": "Quiz celu kalorycznego",
       "macros": "Kalkulator makro",
-      "macroQuiz": "Quiz makro"
-    }
+      "macroQuiz": "Quiz makro",
+      "quizzes": "Quizy",
+      "toolbox": "Narzędzia",
+      "quickLog": "Szybki wpis",
+      "account": "Twoja przestrzeń",
+      "settings": "Ustawienia",
+      "descriptions": {
+        "calorieQuiz": "Twój dzienny cel kaloryczny w siedmiu pytaniach.",
+        "macroQuiz": "Podziel kalorie na białko, tłuszcz i węglowodany.",
+        "calculator": "Twoje dzienne zapotrzebowanie i cele.",
+        "macros": "Białko, tłuszcz i węglowodany z celu kalorycznego.",
+        "quickLog": "Zapisz dzisiejszy dzień w kilka dotknięć.",
+        "dashboard": "Twoje pomiary, trend i cele."
+      }
+    },
+    "search": {
+      "open": "Szukaj stron",
+      "placeholder": "Szukaj stron…",
+      "empty": "Żadna strona nie pasuje do „{query}”.",
+      "hint": "↑ ↓ by wybrać, Enter by otworzyć, Esc by zamknąć",
+      "results": "Strony",
+      "signIn": "Zaloguj się",
+      "signInHint": "Zachowaj swoje cele i zapisuj wagę.",
+      "keywords": {
+        "calorieQuiz": "kalorie cel waga odchudzanie przybieranie pytania",
+        "macroQuiz": "makro białko tłuszcz węglowodany pytania",
+        "calculator": "tdee bmr kalorie zapotrzebowanie wydatek energetyczny",
+        "macros": "makro białko tłuszcz węglowodany podział",
+        "quickLog": "wpis waga pomiar tkanka tłuszczowa szybki",
+        "dashboard": "panel waga trend cele historia wykres"
+      }
+    },
+    "settingsHint": "Zapisane na tym urządzeniu. Zaloguj się, by zachować je na koncie."
   },
   "Home": {
     "title": "Scale",
@@ -918,6 +951,19 @@
         },
         "bodyFat": "Tkanka tłuszczowa"
       }
+    }
+  },
+  "QuickLog": {
+    "eyebrow": "Twoja przestrzeń",
+    "title": "Szybki wpis",
+    "intro": "Dzisiejsze liczby w kilka dotknięć, z myślą o telefonie.",
+    "empty": "Na razie nie ma tu nic do zapisania: ta strona pojawi się wkrótce. Do tego czasu zapisuj pomiary w panelu.",
+    "dashboard": "Otwórz panel",
+    "loading": "Ładowanie…",
+    "signInRequired": {
+      "title": "Zaloguj się, by zapisywać",
+      "body": "Twoje wpisy są prywatne: po zalogowaniu widzisz je tylko Ty.",
+      "cta": "Zaloguj się"
     }
   }
 }

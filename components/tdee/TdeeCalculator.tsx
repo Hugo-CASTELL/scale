@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Suspense, use, useEffect, useMemo, type ReactNode } from "react";
 import type { PinStatus } from "@/lib/goals/data";
 import { compute } from "@/lib/tdee/compute";
+import { useDeviceUnit } from "@/components/layout/useUnitPreference";
 import { ActivityModeTabs } from "./ActivityModeTabs";
 import { BodyFields } from "./BodyFields";
 import { GoalAdjustment } from "./GoalAdjustment";
@@ -71,10 +72,14 @@ export function TdeeCalculator({ header, footer, pinStatus }: { header: ReactNod
   );
 }
 
-/** Renders nothing: once the session is read, a signed-in user's unit setting becomes the form's starting unit. */
+/**
+ * Renders nothing: once the session is read, the unit setting (the account's when signed in,
+ * else this device's) becomes the form's starting unit.
+ */
 function SeedUnit({ status }: { status: Promise<PinStatus> }) {
   const s = use(status);
-  const unit = s.signedIn ? s.unit : null;
+  const [deviceUnit] = useDeviceUnit();
+  const unit = s.signedIn ? s.unit : deviceUnit;
   useEffect(() => {
     if (unit) seedUnit(unit);
   }, [unit]);
