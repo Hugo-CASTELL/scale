@@ -12,11 +12,11 @@ const isScrolled = () => window.scrollY > 4;
 
 /**
  * Slim sticky bar over the paper ground: a hairline shows only once the page scrolls under it.
- * `children` is the menu; the onboarding gets a bare exit instead, so the quiz reads as one flow.
+ * `children` is the menu; the quizzes get a bare exit instead, so the quiz reads as one flow.
  */
 export function SiteHeader({ children }: { children: ReactNode }) {
   const t = useTranslations("Common");
-  const onStart = usePathname() === "/start";
+  const inQuiz = usePathname().startsWith("/quiz/");
   const scrolled = useSyncExternalStore(subscribeScroll, isScrolled, () => false);
 
   return (
@@ -28,7 +28,7 @@ export function SiteHeader({ children }: { children: ReactNode }) {
         <Link href="/" className="focus-ring rounded font-display text-xl font-bold tracking-[-0.04em]">
           scale<span className="text-accent">.</span>
         </Link>
-        {onStart ? (
+        {inQuiz ? (
           <Link href="/" className="focus-ring -mr-2 grid size-10 place-items-center rounded-full text-ink-2 transition-colors hover:text-ink">
             <span aria-hidden="true" className="text-2xl leading-none">
               ×

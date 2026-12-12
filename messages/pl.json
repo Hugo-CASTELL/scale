@@ -6,8 +6,12 @@
     "tdeeDescription": "Oszacuj, ile kalorii spalasz dziennie (całkowita przemiana materii, TDEE), i poznaj dzienne cele, by utrzymać, zmniejszyć lub zwiększyć wagę.",
     "dashboardTitle": "Panel",
     "dashboardDescription": "Twój przypięty cel kaloryczny i jego historia.",
-    "startTitle": "Zacznij",
-    "startDescription": "Poznaj swój dzienny cel kaloryczny w minutę: dlaczego to działa, kilka pytań i Twój pierwszy cel."
+    "calorieQuizTitle": "Quiz celu kalorycznego",
+    "calorieQuizDescription": "Poznaj swój dzienny cel kaloryczny w minutę: dlaczego to działa, kilka pytań i Twój pierwszy cel.",
+    "macroQuizTitle": "Quiz makro",
+    "macroQuizDescription": "Podziel swój cel kaloryczny na białko, tłuszcze i węglowodany w mniej niż minutę: kilka pytań i Twoje dzienne makro.",
+    "macrosTitle": "Kalkulator makro",
+    "macrosDescription": "Podziel dzienny cel kaloryczny na białko, tłuszcze i węglowodany, zaczynając od ustawień, które możesz dopasować."
   },
   "Common": {
     "skipToContent": "Przejdź do treści",
@@ -20,33 +24,38 @@
       "label": "Główna",
       "calculator": "Kalkulator TDEE",
       "dashboard": "Panel",
-      "start": "Ustal swój pierwszy cel"
+      "calorieQuiz": "Quiz celu kalorycznego",
+      "macros": "Kalkulator makro",
+      "macroQuiz": "Quiz makro"
     }
   },
   "Home": {
     "title": "Scale",
     "intro": "Proste, przejrzyste narzędzia żywieniowe.",
-    "tdeeLink": "Otwórz kalkulator TDEE"
+    "tdeeLink": "Otwórz kalkulator TDEE",
+    "macrosLink": "Podziel kalorie na makro"
   },
-  "Start": {
-    "eyebrow": "Twój pierwszy cel",
+  "Quiz": {
     "progress": "Krok {current} z {total}",
-    "chapters": {
-      "label": "Etapy",
-      "why": "Dlaczego to działa",
-      "you": "O Tobie",
-      "target": "Twój cel"
-    },
     "chapterProgress": "{current} z {total}",
     "done": "ukończono",
     "current": "bieżący etap",
     "back": "Wstecz",
     "next": "Dalej",
+    "loading": "Ładowanie…",
+    "chaptersLabel": "Etapy"
+  },
+  "CalorieQuiz": {
+    "eyebrow": "Quiz celu kalorycznego",
+    "chapters": {
+      "why": "Dlaczego to działa",
+      "you": "O Tobie",
+      "target": "Twój cel"
+    },
     "getStarted": "Zaczynamy",
     "letsGo": "Odpowiedz na 7 pytań",
     "seeTarget": "Pokaż mój cel",
     "keep": "Zachowaj ten cel",
-    "loading": "Ładowanie…",
     "intro": {
       "title": "Skup się na życiu, nie na liczeniu",
       "body": "Odżywianie potrafi przytłoczyć. Stworzyliśmy te narzędzia, żeby liczyły za Ciebie, a Ty mógł(-a) cieszyć się życiem bez rezygnowania ze swoich celów.",
@@ -125,7 +134,8 @@
       "weekly": "Oczekiwana zmiana",
       "perWeek": "{value} {unit}/tydzień",
       "stable": "Bez zmian",
-      "next": "Celuj każdego dnia w okolice tej liczby, waż się kilka razy w tygodniu i po 2–3 tygodniach wprowadź korekty, jeśli Twoje ciało zachowuje się po swojemu."
+      "next": "Celuj każdego dnia w okolice tej liczby, waż się kilka razy w tygodniu i po 2–3 tygodniach wprowadź korekty, jeśli Twoje ciało zachowuje się po swojemu.",
+      "macrosLink": "Podziel go na makro"
     },
     "account": {
       "title": "Miej swój plan pod ręką",
@@ -138,6 +148,83 @@
       "signIn": "Zapisz mój plan",
       "continue": "Na razie pomiń",
       "continueHint": "Twoje dane zostają w tej przeglądarce i otworzą się w pełnym kalkulatorze.",
+      "startOver": "Zacznij od nowa"
+    }
+  },
+  "MacroQuiz": {
+    "eyebrow": "Quiz makro",
+    "chapters": {
+      "why": "Dlaczego makro",
+      "you": "Twój talerz",
+      "split": "Twój podział"
+    },
+    "getStarted": "Zaczynamy",
+    "letsGo": "Odpowiedz na 3 pytania",
+    "seeSplit": "Pokaż mój podział",
+    "keep": "Co dalej",
+    "intro": {
+      "title": "Kalorie wyznaczają kierunek, makro nadaje mu kształt",
+      "body": "Cel kaloryczny decyduje, dokąd zmierza waga. To, z czego składają się te kalorie, decyduje, jak się czujesz po drodze: syty, silny i pełen energii.",
+      "points": [
+        "Gotowe w mniej niż minutę",
+        "Białko, tłuszcze i węglowodany w gramach",
+        "Oparte na Twoim własnym celu kalorycznym",
+        "Łatwe do dopasowania później"
+      ]
+    },
+    "plate": {
+      "title": "Najpierw białko, potem reszta",
+      "body": "Białko ustalamy na podstawie masy ciała, tłuszczom dajemy zdrową część, a węglowodany wypełniają resztę. Żaden produkt nie jest zakazany.",
+      "points": [
+        "Białko chroni mięśnie i trzyma głód w ryzach",
+        "Tłuszcze wspierają hormony i dodają smaku",
+        "Węglowodany napędzają treningi i codzienną energię"
+      ]
+    },
+    "calories": {
+      "title": "Zacznij od celu kalorycznego",
+      "body": "Makro dzieli dzienny cel. Użyj celu z kalkulatora albo wpisz ten, którego już się trzymasz.",
+      "fromCalculator": "Użyj mojego celu",
+      "fromCalculatorAside": "{kcal} kcal · {weight}",
+      "manual": "Użyj innego celu",
+      "manualDescription": "Ten, którego już się trzymasz",
+      "missing": "Nie masz jeszcze celu? Quiz celu kalorycznego znajdzie go w około minutę.",
+      "quizLink": "Rozwiąż quiz celu kalorycznego"
+    },
+    "training": {
+      "title": "Powiedz nam, jak trenujesz",
+      "body": "Zapotrzebowanie na białko rośnie z treningiem. Nie masz pewności? Wybierz lżejszą opcję, zawsze możesz ją później podnieść.",
+      "descriptions": {
+        "baseline": "Głównie codzienne życie, mało ruchu",
+        "active": "Spacery, bieganie, zajęcia lub sport kilka razy w tygodniu",
+        "strength": "Trening siłowy, by budować mięśnie",
+        "cutLifting": "Trening siłowy na redukcji, by zachować każdy gram mięśni"
+      }
+    },
+    "diet": {
+      "title": "Wybierz swój talerz",
+      "body": "Jedz tak, jak lubisz! Gdy białko się zgadza, proporcja tłuszczów i węglowodanów liczy się dużo mniej niż wytrwałość.",
+      "descriptions": {
+        "lowerFat": "Drużyna makaronu, ryżu i owoców",
+        "balanced": "Wszystkiego po trochu",
+        "lowerCarb": "Więcej jajek, orzechów i oliwy",
+        "keto": "Bardzo mało węglowodanów, głównie tłuszcze"
+      }
+    },
+    "result": {
+      "title": "Twój dzienny podział",
+      "next": "Trafiaj w białko, trzymaj się blisko kalorii, a tłuszcze i węglowodany niech się trochę zmieniają z dnia na dzień. Liczy się średnia z tygodnia."
+    },
+    "next": {
+      "title": "Dopasuj go do siebie",
+      "body": "Twój podział jest zapisany w tej przeglądarce. Dopracuj go, kiedy chcesz.",
+      "points": [
+        "Zmieniaj ustawienia lub wpisz dokładne wartości",
+        "Zobacz każdy gram i każdą kalorię",
+        "Podąża za Twoim celem kalorycznym, gdy się zmienia"
+      ],
+      "macros": "Dopracuj moje makro",
+      "calculator": "Otwórz kalkulator TDEE",
       "startOver": "Zacznij od nowa"
     }
   },
@@ -391,7 +478,8 @@
       "bmrShort": "PPM",
       "capped": "ograniczone do 25% utrzymania",
       "cappedNote": "Twoje tempo wymagałoby {requested} kcal/dzień; jest ograniczone do {applied} kcal/dzień (25% utrzymania), czyli około {rate} tygodniowo.",
-      "stateChip": "Stan {id}"
+      "stateChip": "Stan {id}",
+      "macrosLink": "Podziel na makro"
     },
     "errors": {
       "required": "Wpisz wartość.",
@@ -426,6 +514,110 @@
         "limit": "Osiągnięto maksymalną liczbę zapisanych celów. Usuń stare w panelu.",
         "invalid": "Nie udało się przypiąć tego celu. Odśwież stronę i spróbuj ponownie."
       }
+    }
+  },
+  "Macros": {
+    "eyebrow": "Makro",
+    "title": "Kalkulator makro",
+    "intro": "Podziel dzienny cel kaloryczny na białko, tłuszcze i węglowodany. Zacznij od gotowego ustawienia, a potem dopasuj wszystko.",
+    "disclaimer": "To punkty wyjścia dla zdrowych dorosłych, a nie porada medyczna. Jeśli chorujesz, jesteś w ciąży lub stosujesz dietę leczniczą, skonsultuj się ze specjalistą.",
+    "goal": {
+      "legend": "Cel kaloryczny",
+      "info": "Makro dzieli cel kaloryczny: weź go z kalkulatora TDEE albo wpisz ten, którego już się trzymasz.",
+      "sourceLegend": "Źródło",
+      "fromCalculator": "Z mojego kalkulatora",
+      "fromCalculatorAside": "{kcal} kcal · {weight}",
+      "manual": "Wpiszę własny",
+      "manualAside": "Dowolny cel, którego się trzymasz",
+      "missing": "Nie masz jeszcze celu? Znajdź go w quizie lub kalkulatorze albo wpisz poniżej.",
+      "quizLink": "Quiz celu kalorycznego",
+      "calculatorLink": "Kalkulator TDEE",
+      "kcal": "Dzienny cel kaloryczny",
+      "weight": "Masa ciała",
+      "weightInfo": "Białko liczy się na kg masy ciała, więc to waga decyduje, ile go potrzebujesz."
+    },
+    "protein": {
+      "legend": "Białko",
+      "info": "Białko jest pierwsze, na kg masy ciała: chroni i buduje mięśnie oraz daje sytość. Około 1,6 g/kg wystarcza większości aktywnych osób; do 2,2 g/kg pomaga zachować mięśnie na redukcji. Źródła: Morton RW i in. Br J Sports Med. 2018;52(6):376–384; Jäger R i in. J Int Soc Sports Nutr. 2017;14:20.",
+      "presetsLegend": "Poziom białka",
+      "presets": {
+        "baseline": {
+          "label": "Podstawowy",
+          "description": "Mało lub brak ćwiczeń"
+        },
+        "active": {
+          "label": "Aktywny",
+          "description": "Regularny ruch dowolnego rodzaju"
+        },
+        "strength": {
+          "label": "Siłowy",
+          "description": "Trening siłowy, by budować mięśnie"
+        },
+        "cutLifting": {
+          "label": "Siłownia na redukcji",
+          "description": "Zachowanie mięśni na deficycie"
+        },
+        "custom": {
+          "label": "Własny",
+          "description": "Twoja własna ilość"
+        }
+      },
+      "perKg": "{value} g/kg",
+      "custom": "Białko na kg",
+      "perLb": "To {value} g na funt masy ciała."
+    },
+    "fat": {
+      "legend": "Tłuszcze i węglowodany",
+      "info": "Tłuszcze dostają część kalorii (20% lub więcej pasuje większości osób), a węglowodany wypełniają resztę. Wybierz styl, który lubisz: przy odpowiedniej ilości białka wyniki zależą od kalorii dużo bardziej niż od tego podziału. Źródło: Hall KD, Guo J. Gastroenterology. 2017;152(7):1718–1727.",
+      "presetsLegend": "Styl jedzenia",
+      "presets": {
+        "lowerFat": {
+          "label": "Mniej tłuszczu",
+          "description": "Więcej miejsca na pieczywo, ryż i owoce"
+        },
+        "balanced": {
+          "label": "Zrównoważony",
+          "description": "Równa mieszanka, łatwa do utrzymania"
+        },
+        "lowerCarb": {
+          "label": "Mniej węglowodanów",
+          "description": "Więcej tłuszczu, mniej skrobi"
+        },
+        "keto": {
+          "label": "Keto",
+          "description": "Bardzo mało węglowodanów, głównie tłuszcze"
+        },
+        "custom": {
+          "label": "Własny",
+          "description": "Twoja własna część tłuszczu"
+        }
+      },
+      "pct": "{value}% tłuszczu",
+      "custom": "Udział tłuszczu",
+      "carbsHint": "Węglowodany biorą resztę: {pct}% kalorii."
+    },
+    "results": {
+      "heading": "Twoje makro",
+      "goal": "Cel kaloryczny",
+      "kcalPerDay": "kcal/dzień",
+      "incomplete": "Dodaj cel kaloryczny i masę ciała, aby zobaczyć podział.",
+      "summary": "{protein} g białka, {fat} g tłuszczu i {carbs} g węglowodanów dziennie",
+      "macros": {
+        "protein": "Białko",
+        "fat": "Tłuszcze",
+        "carbs": "Węglowodany"
+      },
+      "grams": "{value} g",
+      "detail": "{kcal} kcal · {pct}%",
+      "perKg": "{value} g/kg",
+      "split": "Podział kalorii",
+      "formula": "Białko: g/kg × masa ciała, 4 kcal na gram. Tłuszcze: udział × cel, 9 kcal na gram. Węglowodany: reszta, 4 kcal na gram.",
+      "howLabel": "Jak to liczymy",
+      "fromCalculator": "Z Twojego kalkulatora",
+      "noCarbs": "Białko i tłuszcze zużywają już cały cel, więc nie zostaje miejsca na węglowodany. Zmniejsz białko lub udział tłuszczu.",
+      "lowFat": "To mniej niż {grams} g tłuszczu dziennie (0,5 g/kg). Bardzo mało tłuszczu może zaburzyć gospodarkę hormonalną: większy udział jest bezpieczniejszy.",
+      "mobile": "{protein} B · {fat} T · {carbs} W",
+      "mobileLabel": "Makro"
     }
   },
   "Auth": {

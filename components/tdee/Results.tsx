@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useId, type ReactNode } from "react";
 import type { Computation } from "@/lib/tdee/compute";
+import { Link } from "@/i18n/navigation";
 import { InfoTip } from "./InfoTip";
 import type { SectionProps } from "./types";
 import { useNumberFormat } from "./useNumberFormat";
@@ -58,6 +59,14 @@ export function Results({
       </div>
 
       {target !== null && pin?.(target)}
+      {target !== null && (
+        <p className="mt-3 text-sm">
+          <Link href="/macros" className="focus-ring inline-flex items-center gap-1.5 rounded font-medium underline-offset-4 hover:underline">
+            {t("macrosLink")}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      )}
 
       {!ready ? (
         <p className="mt-5 text-panel-ink-2">{t("incomplete")}</p>

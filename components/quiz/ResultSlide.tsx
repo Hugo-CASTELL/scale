@@ -2,13 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { useNumberFormat } from "@/components/tdee/useNumberFormat";
+import { Link } from "@/i18n/navigation";
 import type { Computation } from "@/lib/tdee/compute";
 import type { TdeeState } from "@/lib/tdee/state";
 import { kgToLb } from "@/lib/tdee/units";
 
 /** The payoff: the daily target, what it is made of, and what to do with it. */
 export function ResultSlide({ state, comp }: { state: TdeeState; comp: Computation }) {
-  const t = useTranslations("Start.result");
+  const t = useTranslations("CalorieQuiz.result");
   const tt = useTranslations("Tdee");
   const n = useNumberFormat();
   if (comp.maintenance === null || comp.bmr === null || !comp.body) return null;
@@ -44,6 +45,12 @@ export function ResultSlide({ state, comp }: { state: TdeeState; comp: Computati
       </div>
       {target < comp.bmr && <p className="mt-4 text-sm font-medium text-alert">{tt("results.belowBmr", { bmr: n.kcal(comp.bmr) })}</p>}
       <p className="mt-6 leading-relaxed">{t("next")}</p>
+      <p className="mt-4">
+        <Link href="/quiz/macros" className="focus-ring inline-flex items-center gap-2 rounded font-medium text-accent underline-offset-4 hover:underline">
+          {t("macrosLink")}
+          <span aria-hidden="true">→</span>
+        </Link>
+      </p>
       <p className="mt-4 text-sm leading-relaxed text-ink-2">{tt("disclaimer")}</p>
     </div>
   );

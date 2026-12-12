@@ -31,7 +31,9 @@ export function AppMenu({ user, providers }: { user: MenuUser | null; providers:
 
   const links = [
     { href: "/tdee", text: t("nav.calculator") },
-    user ? { href: "/dashboard", text: t("nav.dashboard") } : { href: "/start", text: t("nav.start") },
+    { href: "/macros", text: t("nav.macros") },
+    user ? { href: "/dashboard", text: t("nav.dashboard") } : { href: "/quiz/calories", text: t("nav.calorieQuiz") },
+    { href: "/quiz/macros", text: t("nav.macroQuiz") },
   ] as const;
 
   return (

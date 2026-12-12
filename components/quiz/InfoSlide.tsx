@@ -1,25 +1,31 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import type { RefObject } from "react";
 
-type InfoId = "intro" | "why" | "custom";
-
 /** Explainer slide: an illustration, a display title, a short text and three or four key points. */
-export function InfoSlide({ id, headingRef }: { id: InfoId; headingRef: RefObject<HTMLHeadingElement | null> }) {
-  const t = useTranslations("Start");
-  const points = t.raw(`${id}.points`) as string[];
-  const Illustration = ILLUSTRATIONS[id];
+export function InfoSlide({
+  title,
+  body,
+  points,
+  art: Illustration,
+  headingRef,
+}: {
+  title: string;
+  body: string;
+  points: string[];
+  art: () => React.JSX.Element;
+  headingRef: RefObject<HTMLHeadingElement | null>;
+}) {
   return (
     <div className="flex flex-col gap-6 sm:gap-6">
       <div className="flex justify-center">
         <Illustration />
       </div>
       <h1 ref={headingRef} tabIndex={-1} className="font-display text-[clamp(2.25rem,9vw,3.25rem)] leading-[0.98] font-semibold tracking-[-0.045em] outline-none">
-        {t(`${id}.title`)}
+        {title}
         <span className="text-accent">.</span>
       </h1>
-      <p className="text-lg leading-relaxed text-ink-2">{t(`${id}.body`)}</p>
+      <p className="text-lg leading-relaxed text-ink-2">{body}</p>
       <ul className="mt-4 grid gap-3">
         {points.map((p) => (
           <li key={p} className="flex items-start gap-3">
@@ -39,7 +45,7 @@ export function InfoSlide({ id, headingRef }: { id: InfoId; headingRef: RefObjec
 const svgProps = { "aria-hidden": true, viewBox: "0 0 240 120", className: "h-28 w-auto text-ink sm:h-32" } as const;
 
 /** Energy balance: what you eat against what you burn. */
-function BalanceArt() {
+export function BalanceArt() {
   return (
     <svg {...svgProps} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
       <path d="M120 22v80M84 110h72" />
@@ -53,7 +59,7 @@ function BalanceArt() {
 }
 
 /** A weight trend reaching its target line. */
-function TrendArt() {
+export function TrendArt() {
   const points: [number, number][] = [
     [20, 30], [44, 38], [68, 34], [92, 50], [116, 56], [140, 62], [164, 74], [188, 78], [212, 86],
   ];
@@ -70,7 +76,7 @@ function TrendArt() {
 }
 
 /** Sliders: everything can be tuned. */
-function TuneArt() {
+export function TuneArt() {
   const rows: { y: number; knob: number; tone: string }[] = [
     { y: 28, knob: 160, tone: "fill-accent" },
     { y: 60, knob: 80, tone: "fill-warm" },
@@ -89,4 +95,17 @@ function TuneArt() {
   );
 }
 
-const ILLUSTRATIONS: Record<InfoId, () => React.JSX.Element> = { intro: BalanceArt, why: TrendArt, custom: TuneArt };
+/** A plate shared out in three: protein, fat and carbs. */
+export function PlateArt() {
+  return (
+    <svg {...svgProps} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="120" cy="60" r="50" />
+      <circle cx="120" cy="60" r="38" className="stroke-line" />
+      {/* Protein a third, fat a quarter, carbs the rest (clockwise from the top). */}
+      <path d="M120 60V26A34 34 0 0 1 149.4 77Z" className="fill-accent stroke-accent" />
+      <path d="M120 60L149.4 77A34 34 0 0 1 103 89.4Z" className="fill-warm stroke-warm" />
+      <path d="M120 60L103 89.4A34 34 0 0 1 120 26Z" fill="currentColor" />
+      <path d="M36 24v72M30 24v16a6 6 0 0 0 12 0V24M204 24c10 8 10 32 0 40v32" />
+    </svg>
+  );
+}

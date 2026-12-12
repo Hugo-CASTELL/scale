@@ -16,7 +16,7 @@ type QuestionId = "units" | "sex" | "age" | "height" | "weight" | "activity" | "
  */
 export function QuestionSlide({ id, state, update, comp }: SectionProps & { id: QuestionId }) {
   const t = useTranslations("Tdee");
-  const ts = useTranslations("Start");
+  const ts = useTranslations("CalorieQuiz");
   const n = useNumberFormat();
 
   switch (id) {

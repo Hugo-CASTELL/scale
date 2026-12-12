@@ -6,8 +6,12 @@
     "tdeeDescription": "Estimate how many calories you burn per day (Total Daily Energy Expenditure) and get daily targets to maintain, lose or gain weight.",
     "dashboardTitle": "Dashboard",
     "dashboardDescription": "Your pinned calorie goal and its history.",
-    "startTitle": "Get started",
-    "startDescription": "Find your daily calorie target in a minute: why it works, a few questions, and your first goal."
+    "calorieQuizTitle": "Calorie goal quiz",
+    "calorieQuizDescription": "Find your daily calorie target in a minute: why it works, a few questions, and your first goal.",
+    "macroQuizTitle": "Macros quiz",
+    "macroQuizDescription": "Split your calorie goal into protein, fat and carbs in under a minute: a few questions, and your daily macros.",
+    "macrosTitle": "Macro calculator",
+    "macrosDescription": "Split a daily calorie goal into protein, fat and carbs, from presets you can tweak."
   },
   "Common": {
     "skipToContent": "Skip to content",
@@ -20,33 +24,38 @@
       "label": "Main",
       "calculator": "TDEE calculator",
       "dashboard": "Dashboard",
-      "start": "Set your first goal"
+      "calorieQuiz": "Calorie goal quiz",
+      "macros": "Macro calculator",
+      "macroQuiz": "Macros quiz"
     }
   },
   "Home": {
     "title": "Scale",
     "intro": "Simple, transparent nutrition tools.",
-    "tdeeLink": "Open the TDEE calculator"
+    "tdeeLink": "Open the TDEE calculator",
+    "macrosLink": "Split your calories into macros"
   },
-  "Start": {
-    "eyebrow": "Your first goal",
+  "Quiz": {
     "progress": "Step {current} of {total}",
-    "chapters": {
-      "label": "Steps",
-      "why": "Why it works",
-      "you": "About you",
-      "target": "Your target"
-    },
     "chapterProgress": "{current} of {total}",
     "done": "done",
     "current": "current step",
     "back": "Back",
     "next": "Next",
+    "loading": "Loading…",
+    "chaptersLabel": "Steps"
+  },
+  "CalorieQuiz": {
+    "eyebrow": "Calorie goal quiz",
+    "chapters": {
+      "why": "Why it works",
+      "you": "About you",
+      "target": "Your target"
+    },
     "getStarted": "Get started",
     "letsGo": "Answer 7 questions",
     "seeTarget": "See my target",
     "keep": "Keep this goal",
-    "loading": "Loading…",
     "intro": {
       "title": "Focus on your life, not the math",
       "body": "Nutrition can feel overwhelming. We built these tools to take care of the math, so you can enjoy every bit of your life without sacrificing your goals.",
@@ -125,7 +134,8 @@
       "weekly": "Expected shift",
       "perWeek": "{value} {unit}/week",
       "stable": "Steady",
-      "next": "Aim around this number each day, hop on the scale a few times a week, and tweak things after 2–3 weeks if your body does its own thing."
+      "next": "Aim around this number each day, hop on the scale a few times a week, and tweak things after 2–3 weeks if your body does its own thing.",
+      "macrosLink": "Split it into macros"
     },
     "account": {
       "title": "Keep your game plan handy",
@@ -138,6 +148,83 @@
       "signIn": "Save my plan",
       "continue": "Skip for now",
       "continueHint": "Your numbers stay right here in this browser and open in the full calculator.",
+      "startOver": "Start fresh"
+    }
+  },
+  "MacroQuiz": {
+    "eyebrow": "Macros quiz",
+    "chapters": {
+      "why": "Why macros",
+      "you": "Your plate",
+      "split": "Your split"
+    },
+    "getStarted": "Get started",
+    "letsGo": "Answer 3 questions",
+    "seeSplit": "See my split",
+    "keep": "What’s next",
+    "intro": {
+      "title": "Calories set the pace, macros shape the ride",
+      "body": "Your calorie goal decides where the scale goes whereas calories defines how you feel on the way: full, strong and fueled.",
+      "points": [
+        "Ready in under a minute",
+        "Built on your own calorie goal",
+        "Protein, fat and carbs, in grams",
+        "Easy to tweak afterwards"
+      ]
+    },
+    "plate": {
+      "title": "Protein first, fat second, carbs fill the gap",
+      "body": "We set your protein from your body weight, give fat a healthy share, and let carbs fill the gap. No food is off limits.",
+      "points": [
+        "Protein keeps your muscle and your appetite in check",
+        "Fat supports your hormones and makes food taste great",
+        "Carbs fuel your workouts and your everyday energy"
+      ]
+    },
+    "calories": {
+      "title": "Start from your calorie goal",
+      "body": "Macros share out a daily goal. Use the one from your calculator, or type in the one you already follow.",
+      "fromCalculator": "Use my goal",
+      "fromCalculatorAside": "{kcal} kcal · {weight}",
+      "manual": "Use another goal",
+      "manualDescription": "One you already follow",
+      "missing": "No goal yet? The calorie goal quiz finds yours in about a minute.",
+      "quizLink": "Take the calorie goal quiz"
+    },
+    "training": {
+      "title": "Tell us how you train",
+      "body": "Your protein needs grow with your training. Not sure? Go with the lighter option, you can always bump it up later.",
+      "descriptions": {
+        "baseline": "Mostly daily life, little exercise",
+        "active": "Walks, runs, classes or sports, a few times a week",
+        "strength": "Lifting weights to build muscle",
+        "cutLifting": "Lifting while losing fat, to keep every bit of muscle"
+      }
+    },
+    "diet": {
+      "title": "Pick your kind of plate",
+      "body": "Eat the way you enjoy! Once protein is covered, the mix of fat and carbs matters far less than sticking with it.",
+      "descriptions": {
+        "lowerFat": "Team pasta, rice and fruit",
+        "balanced": "A little bit of everything",
+        "lowerCarb": "More eggs, nuts and olive oil",
+        "keto": "Very low carb, mostly fat"
+      }
+    },
+    "result": {
+      "title": "Your daily split",
+      "next": "Hit your protein, stay near your calories, and let fat and carbs flex a little from day to day. It’s the weekly average that counts."
+    },
+    "next": {
+      "title": "Make it yours",
+      "body": "Your split is saved right here in this browser. Fine-tune it whenever you like.",
+      "points": [
+        "Switch presets or dial in exact amounts",
+        "See every gram and every calorie",
+        "Follows your calorie goal when it changes"
+      ],
+      "macros": "Fine-tune my macros",
+      "calculator": "Open the TDEE calculator",
       "startOver": "Start fresh"
     }
   },
@@ -391,7 +478,8 @@
       "bmrShort": "BMR",
       "capped": "limited to 25% of maintenance",
       "cappedNote": "Your pace would need {requested} kcal/day; it is limited to {applied} kcal/day (25% of maintenance), about {rate} per week.",
-      "stateChip": "State {id}"
+      "stateChip": "State {id}",
+      "macrosLink": "Split into macros"
     },
     "errors": {
       "required": "Enter a value.",
@@ -426,6 +514,110 @@
         "limit": "You have reached the maximum number of saved goals. Delete old ones from your dashboard.",
         "invalid": "This goal could not be pinned. Reload the page and try again."
       }
+    }
+  },
+  "Macros": {
+    "eyebrow": "Macros",
+    "title": "Macro calculator",
+    "intro": "Split a daily calorie goal into protein, fat and carbs. Start from a preset, then tweak anything.",
+    "disclaimer": "These are starting points for healthy adults, not medical advice. If you have a medical condition, are pregnant or follow a clinical diet, ask a professional.",
+    "goal": {
+      "legend": "Calorie goal",
+      "info": "Macros share out a calorie goal: take it from the TDEE calculator, or type in the one you already follow.",
+      "sourceLegend": "Source",
+      "fromCalculator": "From my calculator",
+      "fromCalculatorAside": "{kcal} kcal · {weight}",
+      "manual": "Enter my own",
+      "manualAside": "Any goal you follow",
+      "missing": "No goal yet? Find yours with the quiz or the calculator, or type it in below.",
+      "quizLink": "Calorie goal quiz",
+      "calculatorLink": "TDEE calculator",
+      "kcal": "Daily calorie goal",
+      "weight": "Body weight",
+      "weightInfo": "Protein is set per kg of body weight, so your weight decides how much you need."
+    },
+    "protein": {
+      "legend": "Protein",
+      "info": "Protein comes first, per kg of body weight: it keeps and builds muscle and keeps you full. About 1.6 g/kg covers most active people; up to 2.2 g/kg helps keep muscle while losing fat. Sources: Morton RW et al. Br J Sports Med. 2018;52(6):376–384; Jäger R et al. J Int Soc Sports Nutr. 2017;14:20.",
+      "presetsLegend": "Protein level",
+      "presets": {
+        "baseline": {
+          "label": "Baseline",
+          "description": "Little or no exercise"
+        },
+        "active": {
+          "label": "Active",
+          "description": "Regular exercise of any kind"
+        },
+        "strength": {
+          "label": "Strength",
+          "description": "Lifting to build muscle"
+        },
+        "cutLifting": {
+          "label": "Lifting on a cut",
+          "description": "Keeping muscle in a deficit"
+        },
+        "custom": {
+          "label": "Custom",
+          "description": "Your own amount"
+        }
+      },
+      "perKg": "{value} g/kg",
+      "custom": "Protein per kg",
+      "perLb": "That is {value} g per lb of body weight."
+    },
+    "fat": {
+      "legend": "Fat and carbs",
+      "info": "Fat takes a share of your calories (20% or more suits most people) and carbs fill the rest. Pick the style you enjoy: with enough protein, results depend on calories far more than on this split. Source: Hall KD, Guo J. Gastroenterology. 2017;152(7):1718–1727.",
+      "presetsLegend": "Diet style",
+      "presets": {
+        "lowerFat": {
+          "label": "Lower fat",
+          "description": "More room for bread, rice and fruit"
+        },
+        "balanced": {
+          "label": "Balanced",
+          "description": "An even mix, easy to stick with"
+        },
+        "lowerCarb": {
+          "label": "Lower carb",
+          "description": "More fat, fewer starches"
+        },
+        "keto": {
+          "label": "Keto",
+          "description": "Very low carb, mostly fat"
+        },
+        "custom": {
+          "label": "Custom",
+          "description": "Your own fat share"
+        }
+      },
+      "pct": "{value} % fat",
+      "custom": "Fat share",
+      "carbsHint": "Carbs take what is left: {pct} % of your calories."
+    },
+    "results": {
+      "heading": "Your macros",
+      "goal": "Calorie goal",
+      "kcalPerDay": "kcal/day",
+      "incomplete": "Add a calorie goal and your weight to see your split.",
+      "summary": "{protein} g protein, {fat} g fat and {carbs} g carbs a day",
+      "macros": {
+        "protein": "Protein",
+        "fat": "Fat",
+        "carbs": "Carbs"
+      },
+      "grams": "{value} g",
+      "detail": "{kcal} kcal · {pct} %",
+      "perKg": "{value} g/kg",
+      "split": "Calorie split",
+      "formula": "Protein: g/kg × weight, 4 kcal per gram. Fat: share × goal, 9 kcal per gram. Carbs: what is left, 4 kcal per gram.",
+      "howLabel": "How it is calculated",
+      "fromCalculator": "From your calculator",
+      "noCarbs": "Protein and fat already use up your whole goal, so there is no room left for carbs. Lower the protein or the fat share.",
+      "lowFat": "That is under {grams} g of fat a day (0.5 g/kg). Very low fat can upset hormone health: a higher share is safer.",
+      "mobile": "{protein} P · {fat} F · {carbs} C",
+      "mobileLabel": "Macros"
     }
   },
   "Auth": {

@@ -1,7 +1,8 @@
 import type { Computation } from "../tdee/compute";
 import type { TdeeState } from "../tdee/state";
+import { firstBlockedStep as firstBlocked } from "./slides";
 
-/** Onboarding slides, in order: why, questions (quick mode only), payoff. Each belongs to a chapter of the side rail. */
+/** Calorie goal quiz slides, in order: why, questions (quick mode only), payoff. Each belongs to a chapter of the side rail. */
 export const SLIDES = [
   { id: "intro", kind: "info", chapter: "why" },
   { id: "why", kind: "info", chapter: "why" },
@@ -20,20 +21,9 @@ export const SLIDES = [
 export const CHAPTERS = ["why", "you", "target"] as const;
 export type ChapterId = (typeof CHAPTERS)[number];
 
-/** Where a chapter's slides start and end (inclusive); a chapter's slides are contiguous. */
-export function chapterRange(chapter: ChapterId): { first: number; last: number } {
-  const first = SLIDES.findIndex((s) => s.chapter === chapter);
-  return { first, last: SLIDES.findLastIndex((s) => s.chapter === chapter) };
-}
-
 export type Slide = (typeof SLIDES)[number];
 export type SlideId = Slide["id"];
 export const LAST_STEP = SLIDES.length - 1;
-
-/** Keeps a stored step inside the slide list. */
-export function clampStep(n: unknown): number {
-  return typeof n === "number" && Number.isInteger(n) ? Math.min(Math.max(n, 0), LAST_STEP) : 0;
-}
 
 const filled = (raw: string) => raw.trim() !== "";
 
@@ -60,8 +50,7 @@ export function canAdvance(id: SlideId, state: TdeeState, comp: Computation): bo
   }
 }
 
-/** The first slide (from the questions on) that still blocks, so a resumed visit can't skip past it. */
+/** The first slide that still blocks, so a resumed visit can't skip past it. */
 export function firstBlockedStep(state: TdeeState, comp: Computation): number {
-  const i = SLIDES.findIndex((s) => !canAdvance(s.id, state, comp));
-  return i === -1 ? LAST_STEP : i;
+  return firstBlocked(SLIDES, (id) => canAdvance(id, state, comp));
 }

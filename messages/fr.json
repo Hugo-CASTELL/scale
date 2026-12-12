@@ -6,8 +6,12 @@
     "tdeeDescription": "Estimez vos dépenses caloriques quotidiennes (TDEE) et obtenez des objectifs clairs pour maintenir, perdre ou prendre du poids.",
     "dashboardTitle": "Tableau de bord",
     "dashboardDescription": "Votre objectif calorique épinglé et son historique.",
-    "startTitle": "Démarrer",
-    "startDescription": "Trouvez votre objectif calorique quotidien en une minute : pourquoi ça marche, quelques questions et votre premier objectif."
+    "calorieQuizTitle": "Quiz objectif calorique",
+    "calorieQuizDescription": "Trouvez votre objectif calorique quotidien en une minute : pourquoi ça marche, quelques questions et votre premier objectif.",
+    "macroQuizTitle": "Quiz macros",
+    "macroQuizDescription": "Répartissez votre objectif calorique en protéines, lipides et glucides en moins d’une minute : quelques questions, et vos macros du jour.",
+    "macrosTitle": "Calculateur de macros",
+    "macrosDescription": "Répartissez un objectif calorique quotidien en protéines, lipides et glucides, à partir de préréglages ajustables."
   },
   "Common": {
     "skipToContent": "Aller au contenu",
@@ -20,33 +24,38 @@
       "label": "Principale",
       "calculator": "Calculateur de TDEE",
       "dashboard": "Tableau de bord",
-      "start": "Fixer mon premier objectif"
+      "calorieQuiz": "Quiz objectif calorique",
+      "macros": "Calculateur de macros",
+      "macroQuiz": "Quiz macros"
     }
   },
   "Home": {
     "title": "Scale",
     "intro": "Des outils de nutrition simples et transparents.",
-    "tdeeLink": "Ouvrir le calculateur de TDEE"
+    "tdeeLink": "Ouvrir le calculateur de TDEE",
+    "macrosLink": "Répartir mes calories en macros"
   },
-  "Start": {
-    "eyebrow": "Votre premier objectif",
+  "Quiz": {
     "progress": "Étape {current} sur {total}",
-    "chapters": {
-      "label": "Étapes",
-      "why": "Pourquoi ça marche",
-      "you": "À propos de vous",
-      "target": "Votre objectif"
-    },
     "chapterProgress": "{current} sur {total}",
     "done": "terminé",
     "current": "étape en cours",
     "back": "Retour",
     "next": "Suivant",
+    "loading": "Chargement…",
+    "chaptersLabel": "Étapes"
+  },
+  "CalorieQuiz": {
+    "eyebrow": "Quiz objectif calorique",
+    "chapters": {
+      "why": "Pourquoi ça marche",
+      "you": "À propos de vous",
+      "target": "Votre objectif"
+    },
     "getStarted": "C’est parti",
     "letsGo": "Répondre à 7 questions",
     "seeTarget": "Voir mon objectif",
     "keep": "Garder cet objectif",
-    "loading": "Chargement…",
     "intro": {
       "title": "Concentrez-vous sur votre vie, pas sur les calculs",
       "body": "La nutrition peut vite paraître compliquée. On a conçu ces outils pour faire les calculs à votre place, afin que vous profitiez pleinement de votre vie sans sacrifier vos objectifs.",
@@ -125,7 +134,8 @@
       "weekly": "Évolution prévue",
       "perWeek": "{value} {unit}/semaine",
       "stable": "Stable",
-      "next": "Visez autour de ce chiffre chaque jour, montez sur la balance quelques fois par semaine, et ajustez après 2 à 3 semaines si votre corps fait à sa tête."
+      "next": "Visez autour de ce chiffre chaque jour, montez sur la balance quelques fois par semaine, et ajustez après 2 à 3 semaines si votre corps fait à sa tête.",
+      "macrosLink": "Le répartir en macros"
     },
     "account": {
       "title": "Gardez votre plan à portée de main",
@@ -139,6 +149,83 @@
       "continue": "Passer pour l’instant",
       "continueHint": "Vos chiffres restent ici dans ce navigateur et s’ouvrent dans le calculateur complet.",
       "startOver": "Repartir de zéro"
+    }
+  },
+  "MacroQuiz": {
+    "eyebrow": "Quiz macros",
+    "chapters": {
+      "why": "Pourquoi les macros",
+      "you": "Votre assiette",
+      "split": "Votre répartition"
+    },
+    "getStarted": "C’est parti",
+    "letsGo": "Répondre à 3 questions",
+    "seeSplit": "Voir ma répartition",
+    "keep": "Et ensuite",
+    "intro": {
+      "title": "Les calories fixent le cap, les macros dessinent le trajet",
+      "body": "Votre objectif calorique décide où va la balance. Ce qui compose ces calories décide de comment vous vous sentez en chemin : rassasié, fort et plein d’énergie.",
+      "points": [
+        "Prêt en moins d’une minute",
+        "Protéines, lipides et glucides, en grammes",
+        "Construit sur votre propre objectif calorique",
+        "Facile à ajuster ensuite"
+      ]
+    },
+    "plate": {
+      "title": "Les protéines d’abord, puis le reste",
+      "body": "On fixe vos protéines selon votre poids, on donne aux lipides une part saine, et les glucides complètent. Aucun aliment n’est interdit.",
+      "points": [
+        "Les protéines préservent vos muscles et calment la faim",
+        "Les lipides soutiennent vos hormones et donnent du goût",
+        "Les glucides alimentent vos entraînements et votre énergie au quotidien"
+      ]
+    },
+    "calories": {
+      "title": "Partez de votre objectif calorique",
+      "body": "Les macros répartissent un objectif quotidien. Utilisez celui de votre calculateur, ou saisissez celui que vous suivez déjà.",
+      "fromCalculator": "Utiliser mon objectif",
+      "fromCalculatorAside": "{kcal} kcal · {weight}",
+      "manual": "Utiliser un autre objectif",
+      "manualDescription": "Celui que vous suivez déjà",
+      "missing": "Pas encore d’objectif ? Le quiz objectif calorique trouve le vôtre en une minute environ.",
+      "quizLink": "Faire le quiz objectif calorique"
+    },
+    "training": {
+      "title": "Racontez-nous comment vous vous entraînez",
+      "body": "Vos besoins en protéines augmentent avec l’entraînement. Pas sûr ? Choisissez l’option la plus légère, vous pourrez toujours monter ensuite.",
+      "descriptions": {
+        "baseline": "Surtout la vie quotidienne, peu de sport",
+        "active": "Marche, course, cours collectifs ou sport, quelques fois par semaine",
+        "strength": "Musculation pour prendre du muscle",
+        "cutLifting": "Musculation pendant une perte de gras, pour garder chaque gramme de muscle"
+      }
+    },
+    "diet": {
+      "title": "Choisissez votre style d’assiette",
+      "body": "Mangez comme vous aimez ! Une fois les protéines couvertes, l’équilibre entre lipides et glucides compte bien moins que de tenir sur la durée.",
+      "descriptions": {
+        "lowerFat": "Team pâtes, riz et fruits",
+        "balanced": "Un peu de tout",
+        "lowerCarb": "Plus d’œufs, de noix et d’huile d’olive",
+        "keto": "Très peu de glucides, surtout des lipides"
+      }
+    },
+    "result": {
+      "title": "Votre répartition quotidienne",
+      "next": "Atteignez vos protéines, restez proche de vos calories, et laissez lipides et glucides varier un peu d’un jour à l’autre. C’est la moyenne de la semaine qui compte."
+    },
+    "next": {
+      "title": "Faites-la vôtre",
+      "body": "Votre répartition est enregistrée dans ce navigateur. Ajustez-la quand vous voulez.",
+      "points": [
+        "Changez de préréglage ou fixez des valeurs exactes",
+        "Voyez chaque gramme et chaque calorie",
+        "Suit votre objectif calorique quand il change"
+      ],
+      "macros": "Ajuster mes macros",
+      "calculator": "Ouvrir le calculateur de TDEE",
+      "startOver": "Recommencer"
     }
   },
   "Tdee": {
@@ -391,7 +478,8 @@
       "bmrShort": "BMR",
       "capped": "plafonné à 25 % du maintien",
       "cappedNote": "Votre rythme demanderait {requested} kcal/jour ; il est plafonné à {applied} kcal/jour (25 % du maintien), soit environ {rate} par semaine.",
-      "stateChip": "État {id}"
+      "stateChip": "État {id}",
+      "macrosLink": "Répartir en macros"
     },
     "errors": {
       "required": "Entrez une valeur.",
@@ -426,6 +514,110 @@
         "limit": "Vous avez atteint le nombre maximal d’objectifs enregistrés. Supprimez-en d’anciens depuis votre tableau de bord.",
         "invalid": "Impossible d’épingler cet objectif. Rechargez la page et réessayez."
       }
+    }
+  },
+  "Macros": {
+    "eyebrow": "Macros",
+    "title": "Calculateur de macros",
+    "intro": "Répartissez un objectif calorique quotidien en protéines, lipides et glucides. Partez d’un préréglage, puis ajustez tout ce que vous voulez.",
+    "disclaimer": "Ce sont des points de départ pour des adultes en bonne santé, pas un avis médical. En cas de problème de santé, de grossesse ou de régime prescrit, demandez conseil à un professionnel.",
+    "goal": {
+      "legend": "Objectif calorique",
+      "info": "Les macros répartissent un objectif calorique : prenez celui du calculateur de TDEE, ou saisissez celui que vous suivez déjà.",
+      "sourceLegend": "Source",
+      "fromCalculator": "Depuis mon calculateur",
+      "fromCalculatorAside": "{kcal} kcal · {weight}",
+      "manual": "Saisir le mien",
+      "manualAside": "Tout objectif que vous suivez",
+      "missing": "Pas encore d’objectif ? Trouvez-le avec le quiz ou le calculateur, ou saisissez-le ci-dessous.",
+      "quizLink": "Quiz objectif calorique",
+      "calculatorLink": "Calculateur de TDEE",
+      "kcal": "Objectif calorique quotidien",
+      "weight": "Poids",
+      "weightInfo": "Les protéines se calculent par kg de poids du corps : votre poids détermine vos besoins."
+    },
+    "protein": {
+      "legend": "Protéines",
+      "info": "Les protéines passent en premier, par kg de poids du corps : elles préservent et construisent le muscle et rassasient. Environ 1,6 g/kg couvre la plupart des personnes actives ; jusqu’à 2,2 g/kg aide à garder le muscle pendant une perte de gras. Sources : Morton RW et al. Br J Sports Med. 2018;52(6):376–384 ; Jäger R et al. J Int Soc Sports Nutr. 2017;14:20.",
+      "presetsLegend": "Niveau de protéines",
+      "presets": {
+        "baseline": {
+          "label": "Base",
+          "description": "Peu ou pas de sport"
+        },
+        "active": {
+          "label": "Actif",
+          "description": "Sport régulier, de tout type"
+        },
+        "strength": {
+          "label": "Force",
+          "description": "Musculation pour prendre du muscle"
+        },
+        "cutLifting": {
+          "label": "Musculation en sèche",
+          "description": "Garder le muscle en déficit"
+        },
+        "custom": {
+          "label": "Personnalisé",
+          "description": "Votre propre quantité"
+        }
+      },
+      "perKg": "{value} g/kg",
+      "custom": "Protéines par kg",
+      "perLb": "Soit {value} g par livre de poids du corps."
+    },
+    "fat": {
+      "legend": "Lipides et glucides",
+      "info": "Les lipides prennent une part de vos calories (20 % ou plus convient à la plupart des gens) et les glucides complètent. Choisissez le style qui vous plaît : avec assez de protéines, les résultats dépendent bien plus des calories que de cette répartition. Source : Hall KD, Guo J. Gastroenterology. 2017;152(7):1718–1727.",
+      "presetsLegend": "Style d’alimentation",
+      "presets": {
+        "lowerFat": {
+          "label": "Moins de lipides",
+          "description": "Plus de place pour le pain, le riz et les fruits"
+        },
+        "balanced": {
+          "label": "Équilibré",
+          "description": "Un mélange égal, facile à tenir"
+        },
+        "lowerCarb": {
+          "label": "Moins de glucides",
+          "description": "Plus de lipides, moins de féculents"
+        },
+        "keto": {
+          "label": "Céto",
+          "description": "Très peu de glucides, surtout des lipides"
+        },
+        "custom": {
+          "label": "Personnalisé",
+          "description": "Votre propre part de lipides"
+        }
+      },
+      "pct": "{value} % lipides",
+      "custom": "Part de lipides",
+      "carbsHint": "Les glucides prennent le reste : {pct} % de vos calories."
+    },
+    "results": {
+      "heading": "Vos macros",
+      "goal": "Objectif calorique",
+      "kcalPerDay": "kcal/jour",
+      "incomplete": "Ajoutez un objectif calorique et votre poids pour voir votre répartition.",
+      "summary": "{protein} g de protéines, {fat} g de lipides et {carbs} g de glucides par jour",
+      "macros": {
+        "protein": "Protéines",
+        "fat": "Lipides",
+        "carbs": "Glucides"
+      },
+      "grams": "{value} g",
+      "detail": "{kcal} kcal · {pct} %",
+      "perKg": "{value} g/kg",
+      "split": "Répartition des calories",
+      "formula": "Protéines : g/kg × poids, 4 kcal par gramme. Lipides : part × objectif, 9 kcal par gramme. Glucides : le reste, 4 kcal par gramme.",
+      "howLabel": "Méthode de calcul",
+      "fromCalculator": "Depuis votre calculateur",
+      "noCarbs": "Les protéines et les lipides utilisent déjà tout votre objectif : il ne reste rien pour les glucides. Baissez les protéines ou la part de lipides.",
+      "lowFat": "Cela fait moins de {grams} g de lipides par jour (0,5 g/kg). Trop peu de lipides peut perturber l’équilibre hormonal : une part plus élevée est plus sûre.",
+      "mobile": "{protein} P · {fat} L · {carbs} G",
+      "mobileLabel": "Macros"
     }
   },
   "Auth": {
