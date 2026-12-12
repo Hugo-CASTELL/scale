@@ -164,7 +164,7 @@ function Slides({ providers }: { providers: OnboardingStatus["providers"] }) {
   );
 
   return (
-    <div className="-mb-16 mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-xl flex-col sm:min-h-[calc(100dvh-4rem)]">
+    <div className="-mb-16 mx-auto flex min-h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] max-w-xl flex-col">
       <div className="pt-6">
         <div className="flex items-center justify-between gap-4">
           <p className="caps text-ink-2">{t("eyebrow")}</p>

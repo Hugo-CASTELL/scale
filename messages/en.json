@@ -11,10 +11,20 @@
   },
   "Common": {
     "skipToContent": "Skip to content",
-    "languageNav": "Language",
     "languages": {
       "en": "English",
       "fr": "Français"
+    },
+    "openMenu": "Open menu",
+    "menuTitle": "Menu",
+    "closeMenu": "Close menu",
+    "leaveQuiz": "Leave the quiz",
+    "language": "Language",
+    "nav": {
+      "label": "Main",
+      "calculator": "TDEE calculator",
+      "dashboard": "Dashboard",
+      "start": "Set your first goal"
     }
   },
   "Home": {
@@ -63,7 +73,7 @@
         "Six built-in paces, or dial in your own custom rate"
       ]
     },
-"units": {
+    "units": {
       "title": "Pick your measurement style",
       "body": "Choose your favorite units. You can flip the switch anytime."
     },
@@ -457,7 +467,6 @@
       "expiry": "It expires in 10 minutes and can be used only once.",
       "ignore": "If you did not ask for it, you can ignore this email."
     },
-    "dashboard": "Dashboard",
     "units": {
       "legend": "Units",
       "metric": "kg",

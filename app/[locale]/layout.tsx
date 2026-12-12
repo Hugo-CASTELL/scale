@@ -1,11 +1,11 @@
+import type { Viewport } from "next";
 import { Bricolage_Grotesque, Geist_Mono, Host_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { HeaderAuth, HeaderAuthFallback } from "@/components/auth/HeaderAuth";
-import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { Link } from "@/i18n/navigation";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -23,6 +23,15 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+/** Edge to edge on notched phones (the header pads by the safe area), browser chrome tinted like the paper. */
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f5ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0e0d" },
+  ],
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -44,17 +53,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           >
             {t("skipToContent")}
           </a>
-          <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7">
-            <Link href="/" className="focus-ring rounded font-display text-xl font-bold tracking-[-0.04em]">
-              scale<span className="text-accent">.</span>
-            </Link>
-            <div className="flex items-center gap-3">
-              <LanguageSwitcher />
-              <Suspense fallback={<HeaderAuthFallback />}>
-                <HeaderAuth />
-              </Suspense>
-            </div>
-          </header>
+          <SiteHeader>
+            <Suspense fallback={<HeaderAuthFallback />}>
+              <HeaderAuth />
+            </Suspense>
+          </SiteHeader>
           <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-5 pb-16 sm:px-8">
             {children}
           </main>

@@ -49,7 +49,7 @@ export function TdeeCalculator({ header, footer, pinStatus }: { header: ReactNod
         </form>
         <div className="hidden lg:block">{footer}</div>
       </div>
-      <div className="lg:sticky lg:top-6 lg:mt-16 lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:rounded-[24px] lg:[scrollbar-width:thin]">
+      <div className="lg:sticky lg:top-20 lg:mt-16 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:rounded-[24px] lg:[scrollbar-width:thin]">
         <Results
           state={state}
           comp={comp}

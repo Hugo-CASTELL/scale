@@ -11,10 +11,20 @@
   },
   "Common": {
     "skipToContent": "Aller au contenu",
-    "languageNav": "Langue",
     "languages": {
       "en": "English",
       "fr": "Français"
+    },
+    "openMenu": "Ouvrir le menu",
+    "menuTitle": "Menu",
+    "closeMenu": "Fermer le menu",
+    "leaveQuiz": "Quitter le questionnaire",
+    "language": "Langue",
+    "nav": {
+      "label": "Principale",
+      "calculator": "Calculateur de TDEE",
+      "dashboard": "Tableau de bord",
+      "start": "Fixer mon premier objectif"
     }
   },
   "Home": {
@@ -457,7 +467,6 @@
       "expiry": "Il expire dans 10 minutes et ne peut être utilisé qu’une seule fois.",
       "ignore": "Si vous ne l’avez pas demandé, vous pouvez simplement ignorer cet e-mail."
     },
-    "dashboard": "Tableau de bord",
     "units": {
       "legend": "Unités",
       "metric": "kg",
