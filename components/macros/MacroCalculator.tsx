@@ -2,12 +2,12 @@
 
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { NumberField, RadioGroup, Section } from "@/components/tdee/fields";
+import { Section } from "@/components/tdee/fields";
 import { useNumberFormat } from "@/components/tdee/useNumberFormat";
 import { Link } from "@/i18n/navigation";
-import { FAT_BY, FAT_KG_PRESETS, FAT_KG_PRESET_OPTIONS, FAT_PCT_PRESETS, FAT_PCT_PRESET_OPTIONS, MACRO_PRIORITY, PROTEIN_PRESETS, PROTEIN_PRESET_OPTIONS } from "@/lib/macros/constants";
-import { kgToLb } from "@/lib/tdee/units";
+import { MACRO_PRIORITY } from "@/lib/macros/constants";
 import { GoalFields } from "./GoalFields";
+import { FatFields, ProteinFields } from "./MacroFields";
 import { MACRO_TONE, MacroResults, MobileMacroBar, PriorityTag } from "./MacroResults";
 import { useMacros } from "./useMacroState";
 
@@ -65,11 +65,6 @@ export function MacroCalculator({ header, footer }: { header: ReactNode; footer:
   const n = useNumberFormat();
   const { state, update, comp } = useMacros();
 
-  // Choosing "custom" starts from the preset that was selected, so the numbers don't jump.
-  const proteinPerKgNow = comp.proteinPerKg ?? PROTEIN_PRESETS.active;
-  const customProteinHint =
-    comp.unit === "imperial" && comp.proteinPerKg !== null ? t("protein.perLb", { value: n.dec(comp.proteinPerKg / kgToLb(1), 2) }) : undefined;
-
   return (
     <div className="grid gap-10 pb-20 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14 lg:pb-0 xl:grid-cols-[minmax(0,1fr)_26rem]">
       <div className="min-w-0">
@@ -87,113 +82,11 @@ export function MacroCalculator({ header, footer }: { header: ReactNode; footer:
           </Section>
 
           <Section index={2} title={t("protein.legend")} info={t("protein.info")} aside={<PriorityTag macro="protein" />}>
-            <div className="grid gap-6">
-              <RadioGroup
-                legend={t("protein.presetsLegend")}
-                name="protein-preset"
-                variant="cards"
-                columns="grid-cols-1 gap-1.5"
-                compact
-                value={state.proteinPreset}
-                onChange={(proteinPreset) =>
-                  update((s) => ({ ...s, proteinPreset, proteinPerKg: proteinPreset === "custom" && s.proteinPreset !== "custom" ? String(proteinPerKgNow) : s.proteinPerKg }))
-                }
-                options={PROTEIN_PRESET_OPTIONS.map((id) => ({
-                  value: id,
-                  label: t(`protein.presets.${id}.label`),
-                  description: t(`protein.presets.${id}.description`),
-                  aside: id === "custom" ? undefined : t("protein.perKg", { value: n.dec(PROTEIN_PRESETS[id], 1) }),
-                }))}
-              />
-              {state.proteinPreset === "custom" && (
-                <NumberField
-                  className="sm:max-w-xs"
-                  label={t("protein.custom")}
-                  unit="g/kg"
-                  value={state.proteinPerKg}
-                  onChange={(proteinPerKg) => update((s) => ({ ...s, proteinPerKg }))}
-                  error={comp.errors.proteinPerKg}
-                  hint={customProteinHint}
-                />
-              )}
-            </div>
+            <ProteinFields state={state} update={update} comp={comp} />
           </Section>
 
           <Section index={3} title={t("fat.legend")} info={t("fat.info")} aside={<PriorityTag macro="fat" />}>
-            <div className="grid gap-6">
-              <RadioGroup
-                legend={t("fat.byLegend")}
-                name="fat-by"
-                value={state.fatBy}
-                onChange={(fatBy) => update((s) => ({ ...s, fatBy }))}
-                options={FAT_BY.map((by) => ({ value: by, label: t(`fat.by.${by}`) }))}
-              />
-              {state.fatBy === "perKg" ? (
-                <>
-                  <RadioGroup
-                    legend={t("fat.legend")}
-                    hideLegend
-                    name="fat-kg-preset"
-                    variant="cards"
-                    columns="grid-cols-1 gap-1.5"
-                    compact
-                    value={state.fatKgPreset}
-                    onChange={(fatKgPreset) =>
-                      update((s) => ({ ...s, fatKgPreset, fatPerKg: fatKgPreset === "custom" && s.fatKgPreset !== "custom" ? String(FAT_KG_PRESETS[s.fatKgPreset]) : s.fatPerKg }))
-                    }
-                    options={FAT_KG_PRESET_OPTIONS.map((id) => ({
-                      value: id,
-                      label: t(`fat.kgPresets.${id}.label`),
-                      description: t(`fat.kgPresets.${id}.description`),
-                      aside: id === "custom" ? undefined : t("fat.perKg", { value: n.dec(FAT_KG_PRESETS[id], 1) }),
-                    }))}
-                  />
-                  {state.fatKgPreset === "custom" && (
-                    <NumberField
-                      className="sm:max-w-xs"
-                      label={t("fat.customKg")}
-                      unit="g/kg"
-                      value={state.fatPerKg}
-                      onChange={(fatPerKg) => update((s) => ({ ...s, fatPerKg }))}
-                      error={comp.errors.fatPerKg}
-                    />
-                  )}
-                </>
-              ) : (
-                <>
-                  <RadioGroup
-                    legend={t("fat.legend")}
-                    hideLegend
-                    name="fat-pct-preset"
-                    variant="cards"
-                    columns="grid-cols-1 gap-1.5"
-                    compact
-                    value={state.fatPctPreset}
-                    onChange={(fatPctPreset) =>
-                      update((s) => ({ ...s, fatPctPreset, fatPct: fatPctPreset === "custom" && s.fatPctPreset !== "custom" ? String(FAT_PCT_PRESETS[s.fatPctPreset]) : s.fatPct }))
-                    }
-                    options={FAT_PCT_PRESET_OPTIONS.map((id) => ({
-                      value: id,
-                      label: t(`fat.pctPresets.${id}.label`),
-                      description: t(`fat.pctPresets.${id}.description`),
-                      aside: id === "custom" ? undefined : t("fat.pct", { value: FAT_PCT_PRESETS[id] }),
-                    }))}
-                  />
-                  {state.fatPctPreset === "custom" && (
-                    <NumberField
-                      className="sm:max-w-xs"
-                      label={t("fat.customPct")}
-                      unit="%"
-                      integer
-                      value={state.fatPct}
-                      onChange={(fatPct) => update((s) => ({ ...s, fatPct }))}
-                      error={comp.errors.fatPct}
-                    />
-                  )}
-                  {comp.split && <p className="text-sm text-ink-2">{t("fat.pctResult", { value: n.dec(comp.split.fat.perKg, 2) })}</p>}
-                </>
-              )}
-            </div>
+            <FatFields state={state} update={update} comp={comp} />
           </Section>
 
           <Section index={4} title={t("carbs.legend")} info={t("carbs.info")} aside={<PriorityTag macro="carbs" />}>

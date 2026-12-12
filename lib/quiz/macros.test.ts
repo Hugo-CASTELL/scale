@@ -27,6 +27,16 @@ describe("canAdvance", () => {
     expect(can("calories", { ...DEFAULT_MACROS, source: "manual" }, calc)).toBe(false);
   });
 
+  it("needs a valid custom protein amount", () => {
+    expect(can("training", { ...manual, proteinPreset: "custom", proteinPerKg: "9" })).toBe(false);
+    expect(can("training", { ...manual, proteinPreset: "custom", proteinPerKg: "2" })).toBe(true);
+  });
+
+  it("needs a valid custom fat amount or share", () => {
+    expect(can("fat", { ...manual, fatKgPreset: "custom", fatPerKg: "" })).toBe(false);
+    expect(can("fat", { ...manual, fatBy: "percent", fatPctPreset: "custom", fatPct: "25" })).toBe(true);
+  });
+
   it("needs a complete split to show the result", () => {
     expect(can("result", manual)).toBe(true);
     expect(can("result", { ...manual, fatKgPreset: "custom", fatPerKg: "abc" })).toBe(false);

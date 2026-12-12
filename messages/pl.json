@@ -198,7 +198,8 @@
         "baseline": "Głównie codzienne życie, mało ruchu",
         "active": "Spacery, bieganie, zajęcia lub sport kilka razy w tygodniu",
         "strength": "Trening siłowy, by budować mięśnie",
-        "cutLifting": "Trening siłowy na redukcji, by zachować każdy gram mięśni"
+        "cutLifting": "Trening siłowy na redukcji, by zachować każdy gram mięśni",
+        "custom": "Znasz swoją liczbę? Ustaw własną ilość"
       }
     },
     "fat": {
@@ -207,7 +208,8 @@
       "descriptions": {
         "lower": "Więcej miejsca na makaron, ryż i owoce",
         "balanced": "Złoty środek dla większości osób",
-        "higher": "Więcej jajek, orzechów, sera i oliwy"
+        "higher": "Więcej jajek, orzechów, sera i oliwy",
+        "custom": "Znasz swoją liczbę? Ustaw własną ilość"
       }
     },
     "result": {

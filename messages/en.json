@@ -198,7 +198,8 @@
         "baseline": "Mostly daily life, little exercise",
         "active": "Walks, runs, classes or sports, a few times a week",
         "strength": "Lifting weights to build muscle",
-        "cutLifting": "Lifting while losing fat, to keep every bit of muscle"
+        "cutLifting": "Lifting while losing fat, to keep every bit of muscle",
+        "custom": "Know your number? Set your own amount"
       }
     },
     "fat": {
@@ -207,7 +208,8 @@
       "descriptions": {
         "lower": "More room for pasta, rice and fruit",
         "balanced": "The sweet spot for most people",
-        "higher": "More eggs, nuts, cheese and olive oil"
+        "higher": "More eggs, nuts, cheese and olive oil",
+        "custom": "Know your number? Set your own amount"
       }
     },
     "result": {

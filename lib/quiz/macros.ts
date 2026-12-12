@@ -24,6 +24,9 @@ export function canAdvance(id: SlideId, comp: MacroComputation): boolean {
   switch (id) {
     case "calories":
       return comp.kcal !== null && comp.kg !== null;
+    case "training":
+      // A custom amount must be valid before moving on.
+      return comp.proteinPerKg !== null;
     case "fat":
     case "result":
       return comp.split !== null;

@@ -198,7 +198,8 @@
         "baseline": "Surtout la vie quotidienne, peu de sport",
         "active": "Marche, course, cours collectifs ou sport, quelques fois par semaine",
         "strength": "Musculation pour prendre du muscle",
-        "cutLifting": "Musculation pendant une perte de gras, pour garder chaque gramme de muscle"
+        "cutLifting": "Musculation pendant une perte de gras, pour garder chaque gramme de muscle",
+        "custom": "Vous connaissez votre chiffre ? Fixez votre propre quantité"
       }
     },
     "fat": {
@@ -207,7 +208,8 @@
       "descriptions": {
         "lower": "Plus de place pour les pâtes, le riz et les fruits",
         "balanced": "Le bon équilibre pour la plupart des gens",
-        "higher": "Plus d’œufs, de noix, de fromage et d’huile d’olive"
+        "higher": "Plus d’œufs, de noix, de fromage et d’huile d’olive",
+        "custom": "Vous connaissez votre chiffre ? Fixez votre propre quantité"
       }
     },
     "result": {
