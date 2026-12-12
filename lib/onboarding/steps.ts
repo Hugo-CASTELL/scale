@@ -1,21 +1,30 @@
 import type { Computation } from "../tdee/compute";
 import type { TdeeState } from "../tdee/state";
 
-/** Onboarding slides, in order: why, questions (quick mode only), payoff. */
+/** Onboarding slides, in order: why, questions (quick mode only), payoff. Each belongs to a chapter of the side rail. */
 export const SLIDES = [
-  { id: "intro", kind: "info" },
-  { id: "why", kind: "info" },
-  { id: "custom", kind: "info" },
-  { id: "units", kind: "question" },
-  { id: "sex", kind: "question" },
-  { id: "age", kind: "question" },
-  { id: "height", kind: "question" },
-  { id: "weight", kind: "question" },
-  { id: "activity", kind: "question" },
-  { id: "goal", kind: "question" },
-  { id: "result", kind: "result" },
-  { id: "account", kind: "account" },
+  { id: "intro", kind: "info", chapter: "why" },
+  { id: "why", kind: "info", chapter: "why" },
+  { id: "custom", kind: "info", chapter: "why" },
+  { id: "units", kind: "question", chapter: "you" },
+  { id: "sex", kind: "question", chapter: "you" },
+  { id: "age", kind: "question", chapter: "you" },
+  { id: "height", kind: "question", chapter: "you" },
+  { id: "weight", kind: "question", chapter: "you" },
+  { id: "activity", kind: "question", chapter: "you" },
+  { id: "goal", kind: "question", chapter: "you" },
+  { id: "result", kind: "result", chapter: "target" },
+  { id: "account", kind: "account", chapter: "target" },
 ] as const;
+
+export const CHAPTERS = ["why", "you", "target"] as const;
+export type ChapterId = (typeof CHAPTERS)[number];
+
+/** Where a chapter's slides start and end (inclusive); a chapter's slides are contiguous. */
+export function chapterRange(chapter: ChapterId): { first: number; last: number } {
+  const first = SLIDES.findIndex((s) => s.chapter === chapter);
+  return { first, last: SLIDES.findLastIndex((s) => s.chapter === chapter) };
+}
 
 export type Slide = (typeof SLIDES)[number];
 export type SlideId = Slide["id"];

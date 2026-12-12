@@ -1,10 +1,8 @@
 import "server-only";
 import { getTranslations } from "next-intl/server";
 import { Resend } from "resend";
-import type { routing } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 import { isProduction, requireEnv } from "@/lib/auth/env";
-
-type Locale = (typeof routing.locales)[number];
 
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

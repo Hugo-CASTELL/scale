@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { use, useCallback, useEffect, useMemo, useRef, useSyncExternalStore, type FormEvent } from "react";
 import { useTdeeState } from "@/components/tdee/useTdeeState";
 import { useRouter } from "@/i18n/navigation";
-import { LAST_STEP, SLIDES, canAdvance, clampStep, firstBlockedStep, type SlideId } from "@/lib/onboarding/steps";
+import { CHAPTERS, LAST_STEP, SLIDES, canAdvance, chapterRange, clampStep, firstBlockedStep, type SlideId } from "@/lib/onboarding/steps";
 import { compute } from "@/lib/tdee/compute";
 import type { TdeeState } from "@/lib/tdee/state";
 import { AccountSlide } from "./AccountSlide";
@@ -124,7 +124,7 @@ function Slides({ providers }: { providers: OnboardingStatus["providers"] }) {
 
   const body = (
     <>
-      <div ref={slideRef} key={slide.id} data-dir={lastDirection} className="slide-in flex-1 pt-6 pb-8 sm:pt-10">
+      <div ref={slideRef} key={slide.id} data-dir={lastDirection} className="slide-in flex-1 pt-6 pb-8 sm:pt-8">
         {slide.kind === "info" && <InfoSlide id={slide.id} headingRef={headingRef} />}
         {slide.kind !== "info" && (
           <>
@@ -142,7 +142,7 @@ function Slides({ providers }: { providers: OnboardingStatus["providers"] }) {
         )}
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-5 flex items-center gap-3 border-t border-line bg-paper px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:border-t-0 sm:px-0">
+      <div className="sticky bottom-0 z-10 -mx-5 flex items-center gap-3 border-t border-line bg-paper px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:-mx-10 sm:rounded-b-[32px] sm:px-10 sm:pt-5 sm:pb-8">
         {step > 0 && (
           <button type="button" onClick={() => go(step - 1)} className="focus-ring inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 font-medium transition-colors hover:border-ink">
             <span aria-hidden="true">←</span>
@@ -164,24 +164,73 @@ function Slides({ providers }: { providers: OnboardingStatus["providers"] }) {
   );
 
   return (
-    <div className="-mb-16 mx-auto flex min-h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] max-w-xl flex-col">
-      <div className="pt-6">
-        <div className="flex items-center justify-between gap-4">
-          <p className="caps text-ink-2">{t("eyebrow")}</p>
-          <p className="caps text-ink-2 tabular-nums">{t("progress", { current: step + 1, total: SLIDES.length })}</p>
+    // Phone: the whole screen, actions pinned to its bottom. From `sm`: a card centred on the page,
+    // actions on its bottom edge. From `lg`: a chapter rail beside the card.
+    <div className="-mb-16 mx-auto flex min-h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] max-w-xl flex-col sm:mb-0 sm:min-h-[calc(100dvh-7.5rem-env(safe-area-inset-top))] sm:justify-center sm:py-8 lg:grid lg:max-w-[56rem] lg:grid-cols-[13rem_minmax(0,1fr)] lg:content-center lg:items-start lg:gap-12">
+      <ChapterRail step={step} />
+      <div className="flex flex-1 flex-col sm:min-h-[38rem] sm:flex-none sm:rounded-[32px] sm:border sm:border-line sm:bg-paper sm:px-10 sm:pt-8 sm:shadow-[0_32px_64px_-40px_var(--panel-shadow)]">
+        <div className="pt-6 sm:pt-0">
+          <div className="flex items-center justify-between gap-4 lg:justify-end">
+            <p className="caps text-ink-2 lg:hidden">{t("eyebrow")}</p>
+            <p className="caps text-ink-2 tabular-nums">{t("progress", { current: step + 1, total: SLIDES.length })}</p>
+          </div>
+          <div aria-hidden="true" className="mt-3 h-1 overflow-hidden rounded-full bg-line">
+            <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${((step + 1) / SLIDES.length) * 100}%` }} />
+          </div>
         </div>
-        <div aria-hidden="true" className="mt-3 h-1 overflow-hidden rounded-full bg-line">
-          <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${((step + 1) / SLIDES.length) * 100}%` }} />
-        </div>
+        {/* The account slide holds the sign-in dialog, which has its own <form>: no wrapping form there. */}
+        {slide.kind === "account" ? (
+          <div className="flex flex-1 flex-col">{body}</div>
+        ) : (
+          <form onSubmit={next} noValidate className="flex flex-1 flex-col">
+            {body}
+          </form>
+        )}
       </div>
-      {/* The account slide holds the sign-in dialog, which has its own <form>: no wrapping form there. */}
-      {slide.kind === "account" ? (
-        <div className="flex flex-1 flex-col">{body}</div>
-      ) : (
-        <form onSubmit={next} noValidate className="flex flex-1 flex-col">
-          {body}
-        </form>
-      )}
+    </div>
+  );
+}
+
+/** Desktop only: the three chapters of the quiz, where the user is in them. */
+function ChapterRail({ step }: { step: number }) {
+  const t = useTranslations("Start");
+  return (
+    <div className="hidden lg:sticky lg:top-24 lg:block lg:pt-8">
+      <p className="caps text-ink-2">{t("eyebrow")}</p>
+      <ol aria-label={t("chapters.label")} className="mt-6 grid gap-1">
+        {CHAPTERS.map((chapter, i) => {
+          const { first, last } = chapterRange(chapter);
+          const state = step > last ? "done" : step >= first ? "current" : "todo";
+          return (
+            <li key={chapter} aria-current={state === "current" ? "step" : undefined} className="flex gap-3.5 py-2">
+              <span
+                aria-hidden="true"
+                className={`grid size-7 flex-none place-items-center rounded-full text-xs font-semibold tabular-nums transition-colors ${
+                  state === "done" ? "bg-ink text-paper" : state === "current" ? "bg-accent text-paper" : "border border-line text-ink-2"
+                }`}
+              >
+                {state === "done" ? (
+                  <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3.5 8.5l3 3 6-7" />
+                  </svg>
+                ) : (
+                  i + 1
+                )}
+              </span>
+              <span className="pt-0.5">
+                <span className={`block font-medium ${state === "todo" ? "text-ink-2" : ""}`}>{t(`chapters.${chapter}`)}</span>
+                {state === "done" && <span className="sr-only"> · {t("done")}</span>}
+                {state === "current" && (
+                  <span className="caps mt-1 block text-ink-2 tabular-nums">
+                    <span className="sr-only">{t("current")} · </span>
+                    {t("chapterProgress", { current: step - first + 1, total: last - first + 1 })}
+                  </span>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

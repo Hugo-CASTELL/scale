@@ -3,9 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { DashboardContent } from "@/components/dashboard/DashboardContent";
 import { DashboardSectionSkeleton } from "@/components/dashboard/DashboardSection";
-import { routing } from "@/i18n/routing";
-
-type Locale = (typeof routing.locales)[number];
+import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/dashboard">): Promise<Metadata> {
   const { locale } = await params;

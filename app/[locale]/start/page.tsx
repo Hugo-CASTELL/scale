@@ -4,9 +4,7 @@ import { Suspense } from "react";
 import { Onboarding, OnboardingFallback, type OnboardingStatus } from "@/components/onboarding/Onboarding";
 import { getSession } from "@/lib/auth/dal";
 import { enabledProviders } from "@/lib/auth/env";
-import { routing } from "@/i18n/routing";
-
-type Locale = (typeof routing.locales)[number];
+import { routing, type Locale } from "@/i18n/routing";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/start">): Promise<Metadata> {
   const { locale } = await params;

@@ -1,0 +1,689 @@
+{
+  "Metadata": {
+    "homeTitle": "Scale",
+    "homeDescription": "Narzędzia żywieniowe.",
+    "tdeeTitle": "Kalkulator TDEE",
+    "tdeeDescription": "Oszacuj, ile kalorii spalasz dziennie (całkowita przemiana materii, TDEE), i poznaj dzienne cele, by utrzymać, zmniejszyć lub zwiększyć wagę.",
+    "dashboardTitle": "Panel",
+    "dashboardDescription": "Twój przypięty cel kaloryczny i jego historia.",
+    "startTitle": "Zacznij",
+    "startDescription": "Poznaj swój dzienny cel kaloryczny w minutę: dlaczego to działa, kilka pytań i Twój pierwszy cel."
+  },
+  "Common": {
+    "skipToContent": "Przejdź do treści",
+    "openMenu": "Otwórz menu",
+    "menuTitle": "Menu",
+    "closeMenu": "Zamknij menu",
+    "leaveQuiz": "Opuść quiz",
+    "language": "Język",
+    "nav": {
+      "label": "Główna",
+      "calculator": "Kalkulator TDEE",
+      "dashboard": "Panel",
+      "start": "Ustal swój pierwszy cel"
+    }
+  },
+  "Home": {
+    "title": "Scale",
+    "intro": "Proste, przejrzyste narzędzia żywieniowe.",
+    "tdeeLink": "Otwórz kalkulator TDEE"
+  },
+  "Start": {
+    "eyebrow": "Twój pierwszy cel",
+    "progress": "Krok {current} z {total}",
+    "chapters": {
+      "label": "Etapy",
+      "why": "Dlaczego to działa",
+      "you": "O Tobie",
+      "target": "Twój cel"
+    },
+    "chapterProgress": "{current} z {total}",
+    "done": "ukończono",
+    "current": "bieżący etap",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "getStarted": "Zaczynamy",
+    "letsGo": "Odpowiedz na 7 pytań",
+    "seeTarget": "Pokaż mój cel",
+    "keep": "Zachowaj ten cel",
+    "loading": "Ładowanie…",
+    "intro": {
+      "title": "Skup się na życiu, nie na liczeniu",
+      "body": "Odżywianie potrafi przytłoczyć. Stworzyliśmy te narzędzia, żeby liczyły za Ciebie, a Ty mógł(-a) cieszyć się życiem bez rezygnowania ze swoich celów.",
+      "points": [
+        "Gotowe w około minutę",
+        "Jeden dzienny cel kaloryczny",
+        "Dopasowane do Ciebie, Twojego ciała i aktywności",
+        "Wskazówki, jak trzymać się celu i dostosowywać go z czasem",
+        "Praktyczne sposoby, by nie zboczyć z kursu, gdy życie się dzieje"
+      ]
+    },
+    "why": {
+      "title": "Dlaczego to działa",
+      "body": "Waga zależy od bilansu energetycznego w skali tygodni, nie dni — i nie ma jednego celu dla wszystkich. Na podstawie Twojego ciała, aktywności, celu i preferencji Scale tworzy spersonalizowany plan, który pomoże Ci się go trzymać.",
+      "points": [
+        "Sprawdzone wzory, każdy krok widoczny",
+        "Przejrzyste obliczenia, żadnych ukrytych algorytmów",
+        "Twoje tempo, Twoje założenia, Twoje korekty",
+        "Zboczyłeś(-aś) z kursu? Praktyczne wskazówki, jak wrócić, bez poczucia winy"
+      ]
+    },
+    "custom": {
+      "title": "Po Twojemu",
+      "body": "Zacznij prosto już dziś i zmieniaj, kiedy chcesz. Scale ma być Twoim osobistym pomocnikiem, a nie kolejnym sztywnym regulaminem.",
+      "points": [
+        "System metryczny lub imperialny — jak Ci wygodniej",
+        "Aktywność według stylu życia, liczby kroków lub każdego treningu",
+        "Opcjonalnie poziom tkanki tłuszczowej dla jeszcze dokładniejszych obliczeń",
+        "Sześć gotowych temp albo własne tempo zmian"
+      ]
+    },
+    "units": {
+      "title": "Wybierz jednostki",
+      "body": "Wybierz ulubione jednostki. Możesz je zmienić w każdej chwili."
+    },
+    "sex": {
+      "title": "Podaj swoją płeć",
+      "body": "Kobiety i mężczyźni zużywają w spoczynku nieco inną ilość energii — to pomaga nam dobrze ustalić Twój punkt wyjścia."
+    },
+    "age": {
+      "title": "Ile świeczek było na ostatnim torcie?",
+      "body": "Z wiekiem metabolizm naturalnie trochę zwalnia. Przeznaczone dla dorosłych od 18. roku życia."
+    },
+    "height": {
+      "title": "Ile masz wzrostu?",
+      "body": "Wzrost pomaga nam oszacować spalanie w spoczynku i długość Twojego kroku."
+    },
+    "weight": {
+      "title": "Podaj swoją obecną wagę",
+      "body": "Bez presji! Dzisiejsza waga pomaga tylko ustalić tempo na start. I pamiętaj: żadna liczba nie określa, jak świetnie wyglądasz i się czujesz."
+    },
+    "activity": {
+      "title": "Pokaż, jak się ruszasz",
+      "body": "Uwzględnij pracę, codzienne spacery i treningi. Nie masz pewności? Wybierz lżejszą opcję — zawsze możemy to później dostosować.",
+      "steps": "Twój poziom: {level}"
+    },
+    "goal": {
+      "title": "Ustal tempo zmian",
+      "body": "Wybierz tempo, które pasuje do Twojego życia. Wolniejsze, równe tempo łatwiej utrzymać i lepiej chroni mięśnie.",
+      "descriptions": {
+        "aggressiveCut": "Około 1% masy ciała tygodniowo (szybka ścieżka)",
+        "cut": "Około 0,5% tygodniowo (stały postęp)",
+        "leanCut": "Około 0,25% tygodniowo (powoli i łagodnie)",
+        "maintain": "Wszystko zostaje tak, jak jest",
+        "leanBulk": "Około 0,25% tygodniowo, bez zbędnego tłuszczu",
+        "bulk": "Około 0,5% tygodniowo (klasyczna masa)"
+      },
+      "perDay": "{kcal} kcal/dzień"
+    },
+    "result": {
+      "title": "Twój dzienny złoty środek",
+      "unit": "kcal dziennie",
+      "maintenance": "Utrzymanie",
+      "bmr": "W spoczynku (PPM)",
+      "adjustment": "Korekta celu",
+      "weekly": "Oczekiwana zmiana",
+      "perWeek": "{value} {unit}/tydzień",
+      "stable": "Bez zmian",
+      "next": "Celuj każdego dnia w okolice tej liczby, waż się kilka razy w tygodniu i po 2–3 tygodniach wprowadź korekty, jeśli Twoje ciało zachowuje się po swojemu."
+    },
+    "account": {
+      "title": "Miej swój plan pod ręką",
+      "body": "Załóż darmowe konto, żeby zapisać cel, notować wagę i obserwować trend. Żadnych haseł do zapamiętania — logujesz się kodem z e-maila.",
+      "points": [
+        "Cel zsynchronizowany na wszystkich urządzeniach",
+        "Łatwe notowanie wagi i tkanki tłuszczowej",
+        "Czytelna linia trendu, dzięki której wiesz, kiedy zmienić kurs"
+      ],
+      "signIn": "Zapisz mój plan",
+      "continue": "Na razie pomiń",
+      "continueHint": "Twoje dane zostają w tej przeglądarce i otworzą się w pełnym kalkulatorze.",
+      "startOver": "Zacznij od nowa"
+    }
+  },
+  "Tdee": {
+    "title": "Kalkulator TDEE",
+    "intro": "Oszacuj, ile kalorii spalasz dziennie i ile jeść, by osiągnąć swój cel. Każdy wzór jest widoczny — wybierz przyciski informacji, by zobaczyć, jak każde pole wpływa na wynik.",
+    "disclaimer": "To szacunek, zwykle w granicach ±10–15% rzeczywistego zapotrzebowania, a nie porada medyczna. Śledź wagę przez 2–3 tygodnie i dostosuj spożycie, jeśli zmienia się inaczej, niż oczekiwano.",
+    "info": {
+      "open": "Więcej o: {field}"
+    },
+    "units": {
+      "legend": "Jednostki",
+      "metric": "Metryczne",
+      "imperial": "Imperialne",
+      "kg": "kg",
+      "lb": "lb",
+      "cm": "cm",
+      "ft": "ft",
+      "in": "in",
+      "years": "lat",
+      "percent": "%",
+      "kcal": "kcal",
+      "kcalPerDay": "kcal/dzień",
+      "steps": "kroków/dzień",
+      "minutes": "min",
+      "perWeek": "tygodniowo",
+      "daysPerWeek": "dni/tydzień",
+      "percentPerWeek": "%/tydzień"
+    },
+    "body": {
+      "legend": "O Tobie",
+      "sex": {
+        "label": "Płeć",
+        "male": "Mężczyzna",
+        "female": "Kobieta",
+        "info": "Używana tylko we wzorze Mifflina-St Jeora: dodaje +5 kcal u mężczyzn i −161 kcal u kobiet, co odzwierciedla średnie różnice w beztłuszczowej masie ciała. Wzór Katcha-McArdle’a ją pomija, bo korzysta bezpośrednio z beztłuszczowej masy ciała. Źródło: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "age": {
+        "label": "Wiek",
+        "info": "Wzór Mifflina-St Jeora odejmuje 5 kcal za każdy rok życia, bo metabolizm spoczynkowy z wiekiem powoli spada. Te wzory są przeznaczone dla dorosłych (od 18 lat). Wzór Katcha-McArdle’a pomija wiek. Źródło: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "weight": {
+        "label": "Waga",
+        "info": "Każdy kg dodaje 10 kcal do PPM we wzorze Mifflina-St Jeora albo 21,6 kcal na kg beztłuszczowej masy ciała we wzorze Katcha-McArdle’a. Od wagi zależą też kalorie z kroków, treningów i celu zmiany wagi. Źródło: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "height": {
+        "label": "Wzrost",
+        "feet": "Wzrost, stopy",
+        "inches": "Wzrost, cale",
+        "info": "Każdy cm dodaje 6,25 kcal do PPM we wzorze Mifflina-St Jeora. Wzrost wyznacza też długość kroku (0,415 × wzrost), używaną do szacowania kalorii z kroków. Źródło: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "bodyFatToggle": {
+        "label": "Znam swój procent tkanki tłuszczowej",
+        "info": "Po zaznaczeniu kalkulator przechodzi na wzór oparty na beztłuszczowej masie ciała (Katch-McArdle albo Tinsley 2019, jeśli trenujesz siłowo). Jest dokładniejszy tylko wtedy, gdy Twój wynik tkanki tłuszczowej jest wiarygodny (DEXA, Bod Pod, pomiar fałdów skórnych przez specjalistę). Wagi domowe i ocena na oko często mylą się o ±5% — w takim przypadku zostaw to pole odznaczone."
+      },
+      "bodyFat": {
+        "label": "Tkanka tłuszczowa",
+        "info": "Beztłuszczowa masa ciała = waga × (1 − % tkanki tłuszczowej). Katch-McArdle: PPM = 370 + 21,6 × beztłuszczowa masa ciała. Tinsley (2019): PPM = 25,9 × beztłuszczowa masa ciała + 284. Mięśnie spalają w spoczynku około 13 kcal/kg dziennie, tłuszcz około 4,5, dlatego beztłuszczowa masa ciała lepiej przewiduje PPM. Źródło: Cunningham JJ. Am J Clin Nutr. 1991;54(6):963–969. Katch FI, McArdle WD. Nutrition, Weight Control and Exercise, 1977. Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+      },
+      "notUsed": "Nieużywane we wzorach opartych na beztłuszczowej masie ciała.",
+      "athlete": {
+        "label": "Regularnie trenuję siłowo",
+        "info": "Przełącza na wzór Tinsleya (2019), opracowany na osobach trenujących siłowo, u których starsze wzory zwykle zaniżają metabolizm spoczynkowy. Przy tej samej beztłuszczowej masie ciała daje wyższe PPM niż Katch-McArdle (około +170 kcal/dzień przy 60 kg beztłuszczowej masy ciała, przed mnożnikiem aktywności). Źródło: Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+      }
+    },
+    "equation": {
+      "legend": "Wzór",
+      "locked": "Wybierany automatycznie, nie można go zmienić.",
+      "info": "PPM (podstawowa przemiana materii) to energia, której ciało potrzebuje w całkowitym spoczynku. Każda opcja aktywności ją mnoży lub coś do niej dodaje. Domyślnie używany jest wzór Mifflina-St Jeora; Katch-McArdle zastępuje go, gdy podasz procent tkanki tłuszczowej, a Tinsley (2019), gdy dodatkowo regularnie trenujesz siłowo.",
+      "mifflin": {
+        "name": "Mifflin-St Jeor",
+        "formula": "PPM = 10 × waga (kg) + 6,25 × wzrost (cm) − 5 × wiek + s, gdzie s = +5 dla mężczyzn i −161 dla kobiet",
+        "reason": "Używany, bo nie podano procentu tkanki tłuszczowej.",
+        "withValues": "10 × {weight} + 6,25 × {height} − 5 × {age} {sign} {constant} = {bmr} kcal/dzień",
+        "source": "Źródło: Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+      },
+      "katch": {
+        "name": "Katch-McArdle (Cunningham 1991)",
+        "formula": "PPM = 370 + 21,6 × beztłuszczowa masa ciała (kg), gdzie beztłuszczowa masa ciała = waga × (1 − % tkanki tłuszczowej)",
+        "reason": "Używany, bo podano procent tkanki tłuszczowej.",
+        "withValues": "370 + 21,6 × {lean} = {bmr} kcal/dzień (beztłuszczowa masa ciała {lean} kg)",
+        "source": "Źródło: Cunningham JJ. Am J Clin Nutr. 1991;54(6):963–969. Katch FI, McArdle WD. Nutrition, Weight Control and Exercise, 1977."
+      },
+      "incomplete": "Uzupełnij swoje dane, by zobaczyć obliczenia.",
+      "tinsley": {
+        "name": "Tinsley i in. (2019)",
+        "formula": "PPM = 25,9 × beztłuszczowa masa ciała (kg) + 284, gdzie beztłuszczowa masa ciała = waga × (1 − % tkanki tłuszczowej)",
+        "reason": "Używany, bo podano procent tkanki tłuszczowej i regularnie trenujesz siłowo.",
+        "withValues": "25,9 × {lean} + 284 = {bmr} kcal/dzień (beztłuszczowa masa ciała {lean} kg)",
+        "source": "Źródło: Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+      }
+    },
+    "activity": {
+      "legend": "Aktywność",
+      "tabsLabel": "Jak opisać swoją aktywność",
+      "modes": {
+        "quick": {
+          "tab": "Szybko",
+          "summary": "Wybierz ogólny poziom aktywności. Daje jeden średni cel dzienny.",
+          "info": "TDEE = PPM × mnożnik. Każdy mnożnik obejmuje wszystko: codzienny ruch, treningi i trawienie. Prosto, ale z grubsza."
+        },
+        "refined": {
+          "tab": "Dokładniej",
+          "summary": "Podaj kroki i treningi w tygodniu. Daje jeden średni cel dzienny.",
+          "info": "TDEE = PPM × 1,2 + kalorie z kroków + (tygodniowe kalorie z treningów ÷ 7). 1,2 to poziom „Siedzący”: trawienie (około 10% tego, co jesz) i podstawowe codzienne czynności, w tym około 2500 kroków. U osób aktywnych ten tryb daje zwykle wynik o 10–15% niższy niż tryb szybki, bo liczy tylko to, co mierzysz."
+        },
+        "deeper": {
+          "tab": "Szczegółowo",
+          "summary": "Osobny cel na dni odpoczynku, dni na siłowni, dni z cardio i dni z jednym i drugim.",
+          "info": "Dzień odpoczynku = PPM × 1,2 + kalorie z kroków. Każdy dzień treningowy dodaje do celu dnia odpoczynku kalorie z danej sesji. Średnia tygodniowa waży każdy rodzaj dnia tym, ile takich dni masz w tygodniu."
+        }
+      },
+      "quick": {
+        "legend": "Poziom aktywności",
+        "multiplier": "× {value}",
+        "info": "Twoje PPM jest mnożone przez współczynnik podany przy każdym poziomie. Wyższy poziom oznacza wyższy cel dzienny.",
+        "levels": {
+          "sedentary": {
+            "label": "Siedzący",
+            "description": "Praca przy biurku, mało lub brak ćwiczeń"
+          },
+          "light": {
+            "label": "Lekko aktywny",
+            "description": "Lekkie ćwiczenia 1–3 dni w tygodniu"
+          },
+          "moderate": {
+            "label": "Umiarkowanie aktywny",
+            "description": "Umiarkowane ćwiczenia 3–5 dni w tygodniu"
+          },
+          "very": {
+            "label": "Bardzo aktywny",
+            "description": "Intensywne ćwiczenia 6–7 dni w tygodniu"
+          },
+          "extra": {
+            "label": "Wyjątkowo aktywny",
+            "description": "Bardzo intensywne ćwiczenia lub praca fizyczna"
+          }
+        },
+        "by": {
+          "legend": "Wybierz poziom",
+          "level": "Według opisu",
+          "steps": "Według dziennych kroków"
+        },
+        "stepsInfo": "Twój poziom wynika ze średniej liczby kroków dziennie, około 5000 kroków na poziom. Jeśli Twoje treningi to nie chodzenie ani bieganie, wybierz poziom według opisu albo użyj trybu „Dokładniej”.",
+        "stepsLevels": "Poziom dla Twoich kroków",
+        "stepsRange": "{min, number}–{max, number} kroków dziennie",
+        "stepsOpen": "{min, number}+ kroków dziennie"
+      },
+      "steps": {
+        "label": "Średnia liczba kroków dziennie",
+        "minLabel": "Minimalna liczba kroków dziennie",
+        "info": "Liczą się tylko kroki powyżej 2500 dziennie, bo te są już w podstawie (PPM × 1,2). Kalorie netto na 1000 kroków = 0,5 × waga (kg) × długość kroku (km), przy długości kroku = 0,415 × wzrost. U Ciebie: {perThousand} kcal na 1000 kroków. Jeśli Twój licznik liczy kroki z biegania, a dodajesz też sesje cardio, te kalorie liczą się podwójnie. Źródło: równanie chodu ACSM (ACSM's Guidelines for Exercise Testing and Prescription).",
+        "minInfo": "Kroki, które robisz codziennie, także w dni odpoczynku; są dodawane do każdego rodzaju dnia. Liczą się tylko kroki powyżej 2500. Kalorie netto na 1000 kroków = 0,5 × waga (kg) × długość kroku (km), przy długości kroku = 0,415 × wzrost. U Ciebie: {perThousand} kcal na 1000 kroków. Źródło: równanie chodu ACSM (ACSM's Guidelines for Exercise Testing and Prescription).",
+        "result": "{kcal} kcal/dzień z kroków"
+      },
+      "session": {
+        "gym": "Sesje na siłowni",
+        "cardio": "Sesje cardio",
+        "perWeek": "Sesje w tygodniu",
+        "perWeekInfo": "Kalorie ze wszystkich sesji w tygodniu są rozkładane równo na 7 dni.",
+        "intensity": "Intensywność",
+        "intensityInfo": "Intensywność wyznacza MET, czyli koszt energetyczny aktywności w porównaniu ze spoczynkiem. Kalorie netto = (MET − 1) × waga (kg) × godziny. Siłownia: lekko 3,5, umiarkowanie 5, intensywnie 6. Cardio: lekko 5, umiarkowanie 7, intensywnie 10. Źródło: Ainsworth BE et al. 2011 Compendium of Physical Activities. Med Sci Sports Exerc. 2011;43(8):1575–1581.",
+        "intensities": {
+          "light": "Lekko",
+          "moderate": "Umiarkowanie",
+          "hard": "Intensywnie"
+        },
+        "duration": "Czas trwania",
+        "durationInfo": "Kalorie rosną proporcjonalnie do długości sesji.",
+        "useOverride": "Znam kalorie jednej sesji",
+        "overrideLabel": "Kalorie na sesję",
+        "overrideInfo": "Jeśli zegarek z pulsometrem lub urządzenie podaje wartość, której ufasz, wpisz ją tutaj: zastąpi szacunek. Urządzenia często zawyżają wyniki, zwłaszcza przy treningu siłowym, więc niższa wartość jest bezpieczniejsza.",
+        "estimate": "Szacunek: {kcal} kcal na sesję",
+        "weekly": "Średnio {kcal} kcal/dzień"
+      },
+      "deeper": {
+        "gymKcal": "Kalorie na sesję na siłowni",
+        "gymKcalInfo": "Średnie kalorie netto spalane podczas jednej sesji na siłowni, ponad zapotrzebowanie dnia odpoczynku. Kalorie netto = (MET − 1) × waga (kg) × godziny. U Ciebie 60 min o umiarkowanej intensywności (MET 5) to około {estimate} kcal.",
+        "cardioKcal": "Kalorie na sesję cardio",
+        "cardioKcalInfo": "Średnie kalorie netto spalane podczas jednej sesji cardio, ponad zapotrzebowanie dnia odpoczynku. Kalorie netto = (MET − 1) × waga (kg) × godziny. U Ciebie 45 min o umiarkowanej intensywności (MET 7) to około {estimate} kcal.",
+        "daysLegend": "Twój typowy tydzień",
+        "daysInfo": "Używane tylko do średniej tygodniowej. Dni, których tu nie liczysz, to dni odpoczynku.",
+        "gymDays": "Dni tylko z siłownią",
+        "cardioDays": "Dni tylko z cardio",
+        "bothDays": "Dni z siłownią i cardio",
+        "restDays": "{count, plural, =0 {Brak dni odpoczynku} one {# dzień odpoczynku} few {# dni odpoczynku} many {# dni odpoczynku} other {# dnia odpoczynku}} w tygodniu",
+        "overbooked": "Twoje dni sumują się do ponad 7. Średnia tygodniowa używa {count} dni."
+      }
+    },
+    "goal": {
+      "legend": "Cel",
+      "info": "Dzienna zmiana = tempo (% masy ciała na tydzień) × waga (kg) × 7700 kcal na kg ÷ 7, ograniczona do 25% utrzymania, żeby cele były do utrzymania. Typowe tempo: 0,5–1% tygodniowo przy redukcji, 0,25–0,5% tygodniowo przy budowaniu masy. Źródło: Wishnofsky M. Am J Clin Nutr. 1958;6(5):542–546 (reguła orientacyjna).",
+      "options": {
+        "cut": "Schudnąć",
+        "bulk": "Przytyć"
+      },
+      "rate": "Tempo",
+      "rateInfo": "Twoje własne tempo tygodniowe jako % masy ciała. Im wyższe tempo, tym większy dzienny deficyt lub nadwyżka. Tracenie ponad 1% tygodniowo utrudnia zachowanie mięśni.",
+      "rateResult": "{change} tygodniowo, {delta} kcal/dzień",
+      "override": {
+        "legend": "Własna korekta",
+        "info": "Dodawana do każdego celu lub od niego odejmowana po uwzględnieniu Twojego celu. Użyj jej do dopracowania po kilku tygodniach śledzenia wagi.",
+        "add": "Dodaj",
+        "subtract": "Odejmij",
+        "amount": "Kalorie dziennie",
+        "toggle": "Dodaj własną korektę"
+      },
+      "presetsLegend": "Tempo",
+      "presets": {
+        "aggressiveCut": "Agresywna redukcja",
+        "cut": "Redukcja",
+        "leanCut": "Łagodna redukcja",
+        "maintain": "Utrzymanie",
+        "leanBulk": "Czysta masa",
+        "bulk": "Masa",
+        "custom": "Własne"
+      },
+      "presetRate": "{rate} %/tydzień",
+      "presetMaintain": "Ta sama waga",
+      "presetCustom": "Twoje własne tempo",
+      "direction": "Kierunek"
+    },
+    "results": {
+      "heading": "Twoje wyniki",
+      "incomplete": "Uzupełnij powyżej swoje dane, by zobaczyć wyniki.",
+      "bmr": "PPM (w spoczynku)",
+      "maintenance": "Utrzymanie",
+      "target": "Cel dzienny",
+      "breakdown": "Rozbicie",
+      "base": "Podstawa (PPM × 1,2)",
+      "steps": "Kroki",
+      "exercise": "Treningi (średnia tygodniowa)",
+      "override": "Własna korekta",
+      "days": {
+        "rest": "Dzień odpoczynku",
+        "gym": "Dzień na siłowni",
+        "cardio": "Dzień z cardio",
+        "both": "Dzień z siłownią i cardio",
+        "average": "Średnia tygodniowa"
+      },
+      "maintenanceShort": "utrzymanie {kcal}",
+      "belowBmr": "Twój cel jest poniżej PPM ({bmr} kcal/dzień). Tak niskie spożycie trudno utrzymać i może kosztować utratę mięśni; rozważ wolniejsze tempo.",
+      "summary": "Cel dzienny: {kcal} kcal",
+      "scenarios": "Wszystkie scenariusze",
+      "scenariosInfo": "Cele dla każdego tempa na podstawie Twojego utrzymania, z uwzględnieniem własnej korekty. Dzienna zmiana = tempo × waga × 7700 kcal ÷ 7.",
+      "selected": "wybrane",
+      "perWeek": "{rate} %/tydz.",
+      "belowBmrShort": "poniżej PPM",
+      "kcalPerDay": "kcal/dzień",
+      "dayTargets": "Cele według rodzaju dnia",
+      "bmrShort": "PPM",
+      "capped": "ograniczone do 25% utrzymania",
+      "cappedNote": "Twoje tempo wymagałoby {requested} kcal/dzień; jest ograniczone do {applied} kcal/dzień (25% utrzymania), czyli około {rate} tygodniowo.",
+      "stateChip": "Stan {id}"
+    },
+    "errors": {
+      "required": "Wpisz wartość.",
+      "range": "Wpisz wartość od {min} do {max}."
+    },
+    "eyebrow": "Narzędzie żywieniowe",
+    "compare": {
+      "toggle": "Porównaj stany",
+      "info": "Zapisuje bieżące ustawienia jako stan A. „Dodaj stan” zamraża edytowany stan i kontynuuje na kopii, dzięki czemu możesz zmienić kilka ustawień i porównać. Wybierz stan, by znów go edytować; maksymalnie {max} stanów, zapisanych w tej przeglądarce. Wyłączenie tej opcji zachowuje stany na później.",
+      "legend": "Zapisane stany",
+      "state": "Stan {id}",
+      "editing": "Edytujesz stan {id}",
+      "editingShort": "edycja",
+      "editingBanner": "Tryb porównania · edycja stanu {id}",
+      "vs": "{delta} vs {id}",
+      "delete": "Usuń stan {id}",
+      "add": "Dodaj stan (kopia {id})",
+      "count": "{count} / {max}",
+      "same": "tak samo jak {id}"
+    },
+    "pin": {
+      "pin": "Przypnij jako mój cel",
+      "pinning": "Przypinanie…",
+      "pinned": "Twój przypięty cel",
+      "viewDashboard": "Zobacz panel",
+      "current": "Obecny cel: {kcal} kcal/dzień",
+      "signInToPin": "Zaloguj się, by przypiąć ten cel",
+      "pinnedStatus": "{kcal} kcal/dzień przypięte jako Twój cel.",
+      "errors": {
+        "unauthenticated": "Twoja sesja wygasła. Zaloguj się ponownie, by przypiąć ten cel.",
+        "incomplete": "Uzupełnij swoje dane, by przypiąć cel.",
+        "limit": "Osiągnięto maksymalną liczbę zapisanych celów. Usuń stare w panelu.",
+        "invalid": "Nie udało się przypiąć tego celu. Odśwież stronę i spróbuj ponownie."
+      }
+    }
+  },
+  "Auth": {
+    "signIn": "Zaloguj się",
+    "dialogTitle": "Zaloguj się do scale",
+    "dialogIntro": "Bez hasła. Kontynuuj z kontem, które już masz, albo otrzymaj jednorazowy kod e-mailem.",
+    "close": "Zamknij",
+    "continueWithGoogle": "Kontynuuj z Google",
+    "continueWithApple": "Kontynuuj z Apple",
+    "or": "lub",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "ty@przyklad.pl",
+    "sendCode": "Wyślij mi kod",
+    "sending": "Wysyłanie…",
+    "codeLabel": "Kod 6-cyfrowy",
+    "codeSentTo": "Wysłaliśmy kod na adres {email}. Wygaśnie za 10 minut.",
+    "verify": "Zaloguj się",
+    "verifying": "Sprawdzanie…",
+    "resend": "Wyślij nowy kod",
+    "resent": "Nowy kod jest w drodze.",
+    "changeEmail": "Użyj innego adresu",
+    "staySignedIn": "Pozostajesz zalogowany(-a) w tej przeglądarce, dopóki wracasz w ciągu tygodnia.",
+    "errors": {
+      "invalid_email": "Wpisz poprawny adres e-mail.",
+      "invalid_code": "Ten kod jest nieprawidłowy. Sprawdź najnowszego e-maila i spróbuj ponownie.",
+      "expired": "Ten kod wygasł. Poproś o nowy.",
+      "too_many_attempts": "Zbyt wiele błędnych kodów. Poproś o nowy.",
+      "cooldown": "Odczekaj {seconds} s, zanim poprosisz o nowy kod.",
+      "rate_limited": "Zbyt wiele próśb o kod. Spróbuj ponownie za {minutes} min.",
+      "send_failed": "Nie udało się wysłać e-maila. Spróbuj ponownie za chwilę.",
+      "cancelled": "Logowanie zostało anulowane.",
+      "invalid_state": "Logowanie wygasło lub zostało przerwane. Spróbuj ponownie.",
+      "email_unverified": "To konto nie ma zweryfikowanego adresu e-mail, więc nie można go użyć do logowania.",
+      "provider_error": "Logowanie nie powiodło się po stronie dostawcy. Spróbuj ponownie.",
+      "provider_disabled": "Ta metoda logowania jest niedostępna.",
+      "unknown": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "account": "Konto",
+    "signedInAs": "Zalogowano jako",
+    "signOut": "Wyloguj się",
+    "email": {
+      "subject": "{code} to Twój kod logowania do scale",
+      "intro": "Użyj tego kodu, by zalogować się do scale:",
+      "expiry": "Wygaśnie za 10 minut i można go użyć tylko raz.",
+      "ignore": "Jeśli to nie Ty prosiłeś(-aś) o kod, zignoruj tę wiadomość."
+    },
+    "units": {
+      "legend": "Jednostki",
+      "metric": "kg",
+      "imperial": "lb"
+    }
+  },
+  "Dashboard": {
+    "eyebrow": "Twoja przestrzeń",
+    "title": "Panel",
+    "intro": "Notuj wagę i tkankę tłuszczową, śledź ich trend i zobacz swoje cele kaloryczne w czasie.",
+    "loading": "Ładowanie panelu…",
+    "signInRequired": {
+      "title": "Zaloguj się, by zobaczyć panel",
+      "body": "Twój panel przechowuje pomiary wagi i cele kaloryczne przypięte z kalkulatora TDEE. Jest prywatny: po zalogowaniu widzisz go tylko Ty.",
+      "cta": "Zaloguj się",
+      "calculator": "Otwórz kalkulator TDEE"
+    },
+    "goals": {
+      "heading": "Cel kaloryczny",
+      "recalculate": "Przelicz ponownie",
+      "empty": {
+        "title": "Brak przypiętego celu",
+        "body": "Oblicz swój cel dzienny w kalkulatorze TDEE, a potem przypnij go z panelu wyników. Pojawi się tutaj.",
+        "cta": "Otwórz kalkulator TDEE"
+      },
+      "current": "Obecny cel",
+      "kcalPerDay": "kcal/dzień",
+      "pinnedOn": "Przypięty <time>{date}</time>",
+      "days": "{count, plural, =0 {niecały dzień} one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+      "activeFor": "Aktywny od {days}",
+      "target": "Cel dzienny (kcal)",
+      "goal": "Cel",
+      "maintenance": "Utrzymanie",
+      "bmr": "PPM",
+      "weight": "Waga",
+      "activity": "Aktywność",
+      "history": "Poprzednie cele",
+      "historyCount": "{count, plural, one {# cel} few {# cele} many {# celów} other {# celu}}",
+      "historyEmpty": "Gdy przypniesz nowy cel, ten, który zastępuje, zostanie tu zachowany, żebyś mógł(-a) je porównać.",
+      "period": "{from} → {to}",
+      "periodLabel": "Od {from} do {to}",
+      "vsCurrent": "{delta} kcal względem obecnego",
+      "sameAsCurrent": "Tak samo jak obecny",
+      "higher": "wyższy niż obecny cel",
+      "lower": "niższy niż obecny cel",
+      "compare": "Porównaj",
+      "compareLabel": "Porównaj cel przypięty {date} z obecnym celem",
+      "comparison": {
+        "caption": "Cel przypięty {date} w porównaniu z obecnym celem",
+        "metric": "Wartość",
+        "thisGoal": "Ten cel",
+        "current": "Obecny",
+        "difference": "Różnica"
+      },
+      "delete": "Usuń",
+      "deleteLabel": "Usuń cel przypięty {date}",
+      "confirm": {
+        "title": "Usunąć ten cel?",
+        "body": "Cel {kcal} kcal/dzień przypięty {date} zostanie trwale usunięty.",
+        "currentNote": "To Twój obecny cel: Twój najnowszy poprzedni cel znów stanie się obecny.",
+        "currentNoteLast": "To Twój jedyny cel: panel będzie pusty, dopóki nie przypniesz nowego.",
+        "cancel": "Anuluj",
+        "confirm": "Usuń cel",
+        "deleting": "Usuwanie…"
+      },
+      "deleted": "Usunięto cel przypięty {date}.",
+      "errors": {
+        "unauthenticated": "Twoja sesja wygasła. Zaloguj się ponownie, by zarządzać celami.",
+        "not_found": "Ten cel już nie istnieje. Strona została zaktualizowana."
+      }
+    },
+    "weight": {
+      "heading": "Waga",
+      "form": {
+        "titleToday": "Dzisiejsza waga",
+        "titleOther": "Waga z dnia {date}",
+        "weight": "Waga",
+        "date": "Data",
+        "submit": "Zapisz wagę",
+        "update": "Zaktualizuj",
+        "saving": "Zapisywanie…",
+        "existing": "Ten dzień jest już zapisany: {weight}. Zapisanie go zastąpi.",
+        "saved": "Zapisano {weight} dla dnia {date}.",
+        "updated": "Waga z dnia {date} zmieniona na {weight}.",
+        "existingBodyFat": "Ten dzień jest już zapisany: {weight}, tkanka tłuszczowa {bodyFat}. Zapisanie zastąpi oba pomiary.",
+        "savedBodyFat": "Zapisano {weight} i {bodyFat} tkanki tłuszczowej dla dnia {date}.",
+        "updatedBodyFat": "Pomiar z dnia {date} zmieniony na {weight}, {bodyFat} tkanki tłuszczowej.",
+        "bodyFat": {
+          "legend": "Tkanka tłuszczowa (opcjonalnie)",
+          "method": "Jak zmierzono",
+          "methods": {
+            "none": "Nie zapisano",
+            "visual": "Na oko",
+            "scale": "Inteligentna waga"
+          },
+          "value": "Odczyt",
+          "scaleHint": "Tak jak pokazuje Twoja waga, np. 18,4. Odczyty zależą od nawodnienia: waż się codziennie o tej samej porze.",
+          "sex": "Przedziały dla",
+          "male": "Mężczyzn",
+          "female": "Kobiet",
+          "visualHint": "Wybierz przedział, który najbardziej przypomina Twoje odbicie w lustrze — na luzie, w dobrym świetle. To przybliżony szacunek (zapisywany jako środek przedziału).",
+          "band": "{min}–{max}%",
+          "bandOpen": "{min}% i więcej",
+          "custom": "Inna wartość",
+          "customDescription": "Żaden nie pasuje, np. bardzo szczupły sportowiec poniżej przedziałów. Wpisz własny szacunek.",
+          "customValue": "Twój szacunek",
+          "customHint": "Liczba całkowita lub z jednym miejscem po przecinku, np. 5 lub 4,5. Wyświetlana jako szacunek (≈).",
+          "bands": {
+            "male": {
+              "1": "Bardzo szczupły: mięśnie brzucha i żyły wyraźnie widoczne, mięśnie ostro odseparowane.",
+              "2": "Szczupły: mięśnie brzucha widoczne, mięśnie trochę odseparowane.",
+              "3": "Wysportowany: zarys mięśni brzucha słaby, mięśnie zarysowane, ale gładsze.",
+              "4": "Przeciętny: mięśnie brzucha niewidoczne, trochę tłuszczu w talii.",
+              "5": "Powyżej przeciętnej: miękki brzuch, zaczynające się boczki.",
+              "6": "Wysoki: zaokrąglony brzuch, tłuszcz na klatce piersiowej, plecach i bokach.",
+              "7": "Bardzo wysoki: tłuszcz wyraźnie rozłożony na całym ciele, talia szersza niż biodra."
+            },
+            "female": {
+              "1": "Bardzo szczupła: mięśnie brzucha widoczne, mało tłuszczu na biodrach i udach.",
+              "2": "Szczupła: płaski brzuch, lekki zarys mięśni brzucha, widoczne napięcie mięśni.",
+              "3": "Wysportowana: ujędrniona, trochę tłuszczu na biodrach i udach, mięśnie brzucha niewidoczne.",
+              "4": "Przeciętna: miękkie krągłości, trochę tłuszczu na brzuchu, biodrach i udach.",
+              "5": "Powyżej przeciętnej: bardziej zaokrąglony brzuch, pełniejsze biodra i uda.",
+              "6": "Wysoki: tłuszcz wyraźnie na brzuchu, ramionach, biodrach i udach.",
+              "7": "Bardzo wysoki: tłuszcz rozłożony na całym ciele, talia zbliżona do bioder lub szersza."
+            }
+          }
+        }
+      },
+      "errors": {
+        "unauthenticated": "Twoja sesja wygasła. Zaloguj się ponownie, by zapisać wagę.",
+        "limit": "Osiągnięto maksymalną liczbę pomiarów. Usuń stare, by zapisywać nowe.",
+        "date": "Wybierz dzień między 1 stycznia 2000 a dzisiaj.",
+        "weight": "Wpisz wagę od {min} do {max} {unit}, np. 72,4.",
+        "bodyFat": "Wpisz tkankę tłuszczową od {min} do {max}%, np. 18,4, albo wybierz przedział."
+      },
+      "empty": {
+        "title": "Brak pomiarów",
+        "body": "Waż się rano, najlepiej codziennie. Po kilku dniach linia trendu wygładzi dzienne wahania (woda, jedzenie) i pokaże, dokąd naprawdę zmierza Twoja waga, cel po celu."
+      },
+      "stats": {
+        "latest": "Ostatni",
+        "trend": "Trend",
+        "trendNote": "Wygładzony: bez dziennych wahań",
+        "rate": "Ostatnie 4 tygodnie",
+        "perWeek": "{change}/tydz.",
+        "pace": "Obecny cel: {change}/tydz.",
+        "noGoal": "Brak przypiętego celu do porównania",
+        "notEnough": "Potrzeba {count} pomiarów w ciągu co najmniej tygodnia",
+        "bodyFat": "Tkanka tłuszczowa",
+        "leanMass": "Beztłuszczowa masa ciała {weight}",
+        "visual": "oszacowane na oko",
+        "scale": "inteligentna waga"
+      },
+      "rangeLegend": "Wyświetlany okres",
+      "ranges": {
+        "30": "30 dni",
+        "90": "90 dni",
+        "365": "1 rok",
+        "all": "Wszystko"
+      },
+      "directions": {
+        "cut": "Redukcja",
+        "maintain": "Utrzymanie",
+        "bulk": "Przybieranie"
+      },
+      "chart": {
+        "label": "Wykres wagi, {range}: {count, plural, =0 {brak pomiarów} one {# pomiar} few {# pomiary} many {# pomiarów} other {# pomiaru}}, z trendem i celem każdego dnia",
+        "keyboard": "Użyj strzałek w lewo i w prawo, by przechodzić między pomiarami, a klawiszy Home i End, by przejść do pierwszego i ostatniego. Tabela poniżej zawiera je wszystkie.",
+        "point": "{date}: {weight}, trend {trend}. {goal}",
+        "goal": "Cel: {goal}, {kcal} kcal/dzień.",
+        "noGoal": "Brak celu w tym czasie",
+        "weight": "Pomiar",
+        "trend": "trend",
+        "perDay": "/dzień",
+        "emptyRange": "Brak pomiarów w tym okresie."
+      },
+      "bodyFatChart": {
+        "title": "Tkanka tłuszczowa",
+        "label": "Wykres tkanki tłuszczowej, {range}: {count, plural, =0 {brak odczytów} one {# odczyt} few {# odczyty} many {# odczytów} other {# odczytu}}",
+        "keyboard": "Użyj strzałek w lewo i w prawo, by przechodzić między odczytami, a klawiszy Home i End, by przejść do pierwszego i ostatniego. Tabela poniżej zawiera je wszystkie.",
+        "point": "{date}: {bodyFat}, {method}.",
+        "pointTrend": "{date}: {bodyFat}, {method}, trend {trend}.",
+        "scale": "Inteligentna waga",
+        "visual": "Na oko",
+        "trend": "trend (tylko inteligentna waga)",
+        "trendShort": "trend"
+      },
+      "table": {
+        "show": "Pokaż {count, plural, one {pomiar} few {# pomiary} many {# pomiarów} other {# pomiaru}} z tego okresu",
+        "hide": "Ukryj pomiary",
+        "caption": "Pomiary z wyświetlanego okresu, od najnowszych",
+        "date": "Data",
+        "weight": "Waga",
+        "trend": "Trend",
+        "goal": "Cel",
+        "actions": "Akcje",
+        "edit": "Edytuj",
+        "editLabel": "Edytuj pomiar z dnia {date}",
+        "delete": "Usuń",
+        "deleteLabel": "Usuń pomiar z dnia {date}",
+        "confirm": "Usuń",
+        "confirmLabel": "Potwierdź: trwale usuń pomiar z dnia {date}",
+        "deleting": "Usuwanie…",
+        "cancel": "Anuluj",
+        "deleted": "Usunięto pomiar z dnia {date}.",
+        "errors": {
+          "unauthenticated": "Twoja sesja wygasła. Zaloguj się ponownie, by zarządzać pomiarami.",
+          "not_found": "Ten pomiar już nie istnieje. Strona została zaktualizowana."
+        },
+        "bodyFat": "Tkanka tłuszczowa"
+      }
+    }
+  }
+}

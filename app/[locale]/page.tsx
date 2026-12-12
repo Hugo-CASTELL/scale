@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: locale as (typeof routing.locales)[number], namespace: "Metadata" });
+  const t = await getTranslations({ locale: locale as Locale, namespace: "Metadata" });
   return { title: t("homeTitle"), description: t("homeDescription") };
 }
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
-  setRequestLocale(locale as (typeof routing.locales)[number]);
+  setRequestLocale(locale as Locale);
   const t = await getTranslations("Home");
   return (
     <div className="pt-16 sm:pt-24">

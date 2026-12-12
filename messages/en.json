@@ -11,10 +11,6 @@
   },
   "Common": {
     "skipToContent": "Skip to content",
-    "languages": {
-      "en": "English",
-      "fr": "Français"
-    },
     "openMenu": "Open menu",
     "menuTitle": "Menu",
     "closeMenu": "Close menu",
@@ -35,6 +31,15 @@
   "Start": {
     "eyebrow": "Your first goal",
     "progress": "Step {current} of {total}",
+    "chapters": {
+      "label": "Steps",
+      "why": "Why it works",
+      "you": "About you",
+      "target": "Your target"
+    },
+    "chapterProgress": "{current} of {total}",
+    "done": "done",
+    "current": "current step",
     "back": "Back",
     "next": "Next",
     "getStarted": "Get started",

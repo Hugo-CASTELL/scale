@@ -9,19 +9,20 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
+/* latin-ext: the accented letters of Polish, Czech, etc. Only downloaded when a page uses them. */
 const body = Host_Grotesk({
   variable: "--font-body",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const heading = Bricolage_Grotesque({
   variable: "--font-heading",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 /** Edge to edge on notched phones (the header pads by the safe area), browser chrome tinted like the paper. */

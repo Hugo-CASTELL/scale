@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { TdeeCalculator } from "@/components/tdee/TdeeCalculator";
 import { getPinStatus } from "@/lib/goals/data";
-import { routing } from "@/i18n/routing";
-
-type Locale = (typeof routing.locales)[number];
+import { routing, type Locale } from "@/i18n/routing";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/tdee">): Promise<Metadata> {
   const { locale } = await params;
