@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/log">): 
 }
 
 /** The header is static; the session-dependent part streams in below it. */
-export default async function QuickLogPage({ params }: PageProps<"/[locale]/log">) {
+export default async function QuickLogPage({ params, searchParams }: PageProps<"/[locale]/log">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("QuickLog");
@@ -32,7 +32,8 @@ export default async function QuickLogPage({ params }: PageProps<"/[locale]/log"
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-2 sm:text-xl">{t("intro")}</p>
       </header>
       <Suspense fallback={<DashboardSectionSkeleton label={t("loading")} />}>
-        <QuickLogContent />
+        {/* searchParams is read inside the boundary, so the header stays static. */}
+        <QuickLogContent searchParams={searchParams} />
       </Suspense>
     </div>
   );

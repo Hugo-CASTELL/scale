@@ -3,7 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useId, useMemo, useState } from "react";
 import { useTimeZone } from "@/components/layout/useLocalDate";
-import { leanMass, type Sex } from "@/lib/tdee/bmr";
+import { Link } from "@/i18n/navigation";
+import { leanMass } from "@/lib/tdee/bmr";
 import type { UnitSystem } from "@/lib/tdee/units";
 import { computeBodyFatTrend } from "@/lib/weights/bodyFat";
 import {
@@ -22,7 +23,6 @@ import { BodyFatChart } from "./BodyFatChart";
 import { DIRECTION_BG, DIRECTION_ORDER } from "./directions";
 import { useWeightFormat } from "./useWeightFormat";
 import { WeightChart } from "./WeightChart";
-import { WeightForm, type EditRequest } from "./WeightForm";
 import { WeightTable } from "./WeightTable";
 
 export const RANGES = ["30", "90", "365", "all"] as const;
@@ -32,15 +32,14 @@ export type Range = (typeof RANGES)[number];
 const RATE_WINDOW_DAYS = 28;
 
 /**
- * Weight logging, headline figures, and the chart with its table view. One period selector
- * scopes the chart and the table; the figures above it don't depend on it.
+ * Headline figures, and the chart with its table view (logging lives on the quick log page).
+ * One period selector scopes the chart and the table; the figures above it don't depend on it.
  */
 export function WeightBoard({
   weights,
   goals,
   currentRatePct,
   unit,
-  defaultSex,
   now,
   focusId,
 }: {
@@ -50,15 +49,12 @@ export function WeightBoard({
   currentRatePct: number | null;
   /** The user's unit setting. */
   unit: UnitSystem;
-  /** Whose visual body-fat bands the form shows first. */
-  defaultSex: Sex;
   now: string;
   focusId: string;
 }) {
   const t = useTranslations("Dashboard.weight");
   const timeZone = useTimeZone();
   const [range, setRange] = useState<Range>("90");
-  const [edit, setEdit] = useState<EditRequest | null>(null);
   const f = useWeightFormat(unit);
 
   const today = localDate(now, timeZone);
@@ -81,14 +77,6 @@ export function WeightBoard({
 
   return (
     <div className="grid gap-6">
-      <WeightForm
-        weights={weights}
-        today={today}
-        unit={unit}
-        defaultSex={defaultSex}
-        edit={edit}
-        onEdited={() => setEdit(null)}
-      />
       {latest ? (
         <dl className={`grid gap-x-6 gap-y-5 ${latestFat ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
           <Stat label={t("stats.latest")} value={f.weight(latest.weightKg)} note={f.day(latest.day)} />
@@ -122,6 +110,15 @@ export function WeightBoard({
         <div className="rounded-[24px] border border-dashed border-line p-5 sm:p-7">
           <h3 className="font-display text-2xl font-semibold tracking-[-0.03em]">{t("empty.title")}</h3>
           <p className="mt-2 max-w-xl text-ink-2">{t("empty.body")}</p>
+          <p className="mt-6">
+            <Link
+              href="/log"
+              className="focus-ring inline-flex min-h-10 items-center gap-3 rounded-full bg-ink px-5 font-medium text-paper transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+            >
+              {t("empty.cta")}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </p>
         </div>
       )}
 
@@ -144,10 +141,6 @@ export function WeightBoard({
               periods={periods}
               format={f}
               focusId={focusId}
-              onEdit={(p) => {
-                const fat = fatByDay.get(dayNumber(p.date)!);
-                setEdit({ ...p, bodyFatPct: fat?.pct ?? null, bodyFatMethod: fat?.method ?? null, at: Date.now() });
-              }}
             />
           </div>
         </div>
@@ -158,7 +151,7 @@ export function WeightBoard({
 
 function Stat({ label, value, note }: { label: string; value: string; note: string }) {
   return (
-    <div className="min-w-0 border-t border-line pt-3">
+    <div className="min-w-0 py-4">
       <dt className="caps text-ink-2">{label}</dt>
       <dd className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] tabular-nums">{value}</dd>
       <dd className="mt-1 text-sm text-ink-2">{note}</dd>

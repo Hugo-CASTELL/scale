@@ -812,6 +812,7 @@
     },
     "weight": {
       "heading": "Weight",
+      "logLink": "Log a weigh-in",
       "form": {
         "titleToday": "Today's weight",
         "titleOther": "Weight on {date}",
@@ -877,7 +878,8 @@
       },
       "empty": {
         "title": "No weigh-ins yet",
-        "body": "Weigh yourself in the morning, ideally every day. After a few days, the trend line smooths out daily swings (water, food) and shows where your weight is really heading, goal by goal."
+        "body": "Weigh yourself in the morning, ideally every day. After a few days, the trend line smooths out daily swings (water, food) and shows where your weight is really heading, goal by goal.",
+        "cta": "Log your first weigh-in"
       },
       "stats": {
         "latest": "Latest",
@@ -957,8 +959,7 @@
     "eyebrow": "Your space",
     "title": "Quick log",
     "intro": "Today’s numbers in a few taps, made for your phone.",
-    "empty": "Nothing to log here yet: this page is coming soon. Meanwhile, log your weigh-ins from the dashboard.",
-    "dashboard": "Open the dashboard",
+    "dashboard": "See your trend on the dashboard",
     "loading": "Loading…",
     "signInRequired": {
       "title": "Sign in to log",

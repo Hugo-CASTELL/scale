@@ -812,6 +812,7 @@
     },
     "weight": {
       "heading": "Poids",
+      "logLink": "Noter une pesée",
       "form": {
         "titleToday": "Poids du jour",
         "titleOther": "Poids du {date}",
@@ -877,7 +878,8 @@
       },
       "empty": {
         "title": "Aucune pesée pour l’instant",
-        "body": "Pesez-vous le matin, idéalement tous les jours. Au bout de quelques jours, la courbe de tendance lisse les variations du quotidien (eau, repas) et montre où votre poids se dirige vraiment, objectif par objectif."
+        "body": "Pesez-vous le matin, idéalement tous les jours. Au bout de quelques jours, la courbe de tendance lisse les variations du quotidien (eau, repas) et montre où votre poids se dirige vraiment, objectif par objectif.",
+        "cta": "Noter votre première pesée"
       },
       "stats": {
         "latest": "Dernière",
@@ -957,8 +959,7 @@
     "eyebrow": "Votre espace",
     "title": "Saisie rapide",
     "intro": "Les chiffres du jour en quelques gestes, pensé pour le téléphone.",
-    "empty": "Rien à saisir ici pour l’instant : cette page arrive bientôt. En attendant, notez vos pesées depuis le tableau de bord.",
-    "dashboard": "Ouvrir le tableau de bord",
+    "dashboard": "Voir votre tendance sur le tableau de bord",
     "loading": "Chargement…",
     "signInRequired": {
       "title": "Connectez-vous pour saisir",

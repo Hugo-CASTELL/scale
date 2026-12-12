@@ -53,7 +53,8 @@ export function WeightForm({
   const [date, setDate] = useState<string | null>(null);
   const [weight, setWeight] = useState("");
   const [bodyFat, setBodyFat] = useState<BodyFatValue>({ method: "none", scale: "", band: null, custom: "", sex: defaultSex });
-  const [prevEdit, setPrevEdit] = useState(edit);
+  // Starts from null so an edit passed on the first render (from /log?date=…) is loaded too.
+  const [prevEdit, setPrevEdit] = useState<EditRequest | null>(null);
   if (edit !== prevEdit) {
     setPrevEdit(edit);
     if (edit) {

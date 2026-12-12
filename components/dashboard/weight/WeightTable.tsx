@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useId, useState, useTransition } from "react";
 import { useGoalFormat } from "@/components/dashboard/goals/useGoalFormat";
+import { Link } from "@/i18n/navigation";
 import { deleteWeightAction } from "@/lib/weights/actions";
 import type { BodyFatPoint } from "@/lib/weights/bodyFat";
 import { dayToDate, goalOnDay, type GoalPeriod, type TrendPoint } from "@/lib/weights/trend";
@@ -10,8 +11,8 @@ import { DIRECTION_BG } from "./directions";
 import type { WeightFormat } from "./useWeightFormat";
 
 /**
- * The chart's data as a table (newest first), collapsed by default. Each row can be loaded in
- * the form to be corrected, or deleted after a second, explicit click.
+ * The chart's data as a table (newest first), collapsed by default. Each row can be opened in
+ * the quick log form to be corrected, or deleted after a second, explicit click.
  */
 export function WeightTable({
   points,
@@ -20,7 +21,6 @@ export function WeightTable({
   showBodyFat,
   format: f,
   focusId,
-  onEdit,
 }: {
   points: TrendPoint[];
   periods: GoalPeriod[];
@@ -31,7 +31,6 @@ export function WeightTable({
   format: WeightFormat;
   /** Where focus goes once a deleted row (and its buttons) is gone. */
   focusId: string;
-  onEdit: (entry: { date: string; weightKg: number }) => void;
 }) {
   const t = useTranslations("Dashboard.weight.table");
   const g = useGoalFormat();
@@ -167,14 +166,13 @@ export function WeightTable({
                         </span>
                       ) : (
                         <span className="inline-flex gap-1">
-                          <button
-                            type="button"
-                            onClick={() => onEdit({ date: dayToDate(p.day), weightKg: p.weightKg })}
+                          <Link
+                            href={{ pathname: "/log", query: { date: dayToDate(p.day) } }}
                             aria-label={t("editLabel", { date })}
                             className="focus-ring inline-flex min-h-9 items-center rounded-full px-3 text-ink-2 underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink"
                           >
                             {t("edit")}
-                          </button>
+                          </Link>
                           <button
                             id={deleteId(p.day)}
                             type="button"

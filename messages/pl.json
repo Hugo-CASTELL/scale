@@ -812,6 +812,7 @@
     },
     "weight": {
       "heading": "Waga",
+      "logLink": "Zapisz pomiar",
       "form": {
         "titleToday": "Dzisiejsza waga",
         "titleOther": "Waga z dnia {date}",
@@ -877,7 +878,8 @@
       },
       "empty": {
         "title": "Brak pomiarów",
-        "body": "Waż się rano, najlepiej codziennie. Po kilku dniach linia trendu wygładzi dzienne wahania (woda, jedzenie) i pokaże, dokąd naprawdę zmierza Twoja waga, cel po celu."
+        "body": "Waż się rano, najlepiej codziennie. Po kilku dniach linia trendu wygładzi dzienne wahania (woda, jedzenie) i pokaże, dokąd naprawdę zmierza Twoja waga, cel po celu.",
+        "cta": "Zapisz pierwszy pomiar"
       },
       "stats": {
         "latest": "Ostatni",
@@ -957,8 +959,7 @@
     "eyebrow": "Twoja przestrzeń",
     "title": "Szybki wpis",
     "intro": "Dzisiejsze liczby w kilka dotknięć, z myślą o telefonie.",
-    "empty": "Na razie nie ma tu nic do zapisania: ta strona pojawi się wkrótce. Do tego czasu zapisuj pomiary w panelu.",
-    "dashboard": "Otwórz panel",
+    "dashboard": "Zobacz swój trend w panelu",
     "loading": "Ładowanie…",
     "signInRequired": {
       "title": "Zaloguj się, by zapisywać",
