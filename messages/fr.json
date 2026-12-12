@@ -3,9 +3,11 @@
     "homeTitle": "Scale",
     "homeDescription": "Outils de nutrition.",
     "tdeeTitle": "Calculateur de TDEE",
-    "tdeeDescription": "Estimez combien de calories vous dépensez par jour (dépense énergétique journalière totale) et obtenez vos objectifs quotidiens pour maintenir, perdre ou prendre du poids.",
+    "tdeeDescription": "Estimez vos dépenses caloriques quotidiennes (TDEE) et obtenez des objectifs clairs pour maintenir, perdre ou prendre du poids.",
     "dashboardTitle": "Tableau de bord",
-    "dashboardDescription": "Votre objectif calorique épinglé et son historique."
+    "dashboardDescription": "Votre objectif calorique épinglé et son historique.",
+    "startTitle": "Démarrer",
+    "startDescription": "Trouvez votre objectif calorique quotidien en une minute : pourquoi ça marche, quelques questions et votre premier objectif."
   },
   "Common": {
     "skipToContent": "Aller au contenu",
@@ -20,10 +22,114 @@
     "intro": "Des outils de nutrition simples et transparents.",
     "tdeeLink": "Ouvrir le calculateur de TDEE"
   },
+  "Start": {
+    "eyebrow": "Votre premier objectif",
+    "progress": "Étape {current} sur {total}",
+    "back": "Retour",
+    "next": "Suivant",
+    "getStarted": "C’est parti",
+    "letsGo": "Répondre à 7 questions",
+    "seeTarget": "Voir mon objectif",
+    "keep": "Garder cet objectif",
+    "loading": "Chargement…",
+    "intro": {
+      "title": "Concentrez-vous sur votre vie, pas sur les calculs",
+      "body": "La nutrition peut vite paraître compliquée. On a conçu ces outils pour faire les calculs à votre place, afin que vous profitiez pleinement de votre vie sans sacrifier vos objectifs.",
+      "points": [
+        "Prêt en une minute environ",
+        "Un seul objectif calorique quotidien",
+        "Adapté à vous, à votre corps et à votre activité",
+        "Des repères pour suivre votre objectif et l’ajuster au fil du temps",
+        "Des conseils concrets pour garder le cap quoi qu’il arrive"
+      ]
+    },
+    "why": {
+      "title": "Pourquoi ça marche",
+      "body": "Le poids suit la balance énergétique sur plusieurs semaines, pas sur une journée — et aucun objectif unique ne convient à tout le monde. À partir de votre corps, de votre activité, de votre but et de vos préférences, Scale bâtit un plan sur mesure pour vous aider à tenir la distance.",
+      "points": [
+        "Des formules éprouvées, chaque étape affichée",
+        "Des calculs transparents, sans algorithme caché",
+        "Votre propre rythme, votre propre allure, vos propres ajustements",
+        "Un écart de route ? Des conseils concrets pour rectifier le tir sans culpabilité"
+      ]
+    },
+    "custom": {
+      "title": "À votre façon",
+      "body": "Commencez simplement aujourd’hui, ajustez quand vous le souhaitez. On a pensé Scale comme un compagnon de route, pas comme un énième règlement strict.",
+      "points": [
+        "Métrique ou impérial — ce qui vous parle le plus",
+        "Suivez votre activité selon votre mode de vie, vos pas quotidiens ou chaque séance",
+        "Masse grasse facultative pour des calculs encore plus fins",
+        "Six rythmes intégrés, ou votre propre rythme sur mesure"
+      ]
+    },
+    "units": {
+      "title": "Choisissez vos unités",
+      "body": "Sélectionnez vos unités préférées. Vous pourrez changer d’avis à tout moment."
+    },
+    "sex": {
+      "title": "Indiquez votre sexe",
+      "body": "Les hommes et les femmes ne dépensent pas tout à fait la même énergie au repos — ça nous aide à poser la bonne base."
+    },
+    "age": {
+      "title": "Comptez les bougies sur le gâteau",
+      "body": "Le métabolisme ralentit naturellement un peu avec les années. Conçu pour les adultes de 18 ans et plus."
+    },
+    "height": {
+      "title": "Voyons quelle est votre taille",
+      "body": "Votre taille nous aide à estimer votre dépense au repos et la longueur de vos pas."
+    },
+    "weight": {
+      "title": "Partagez votre poids actuel",
+      "body": "Aucune pression ! Le poids du jour nous aide simplement à caler votre rythme de départ. Et rappelez-vous : un chiffre ne définira jamais à quel point vous êtes bien ou beau/belle."
+    },
+    "activity": {
+      "title": "Montrez-nous comment vous bougez",
+      "body": "Comptez votre travail, vos marches quotidiennes et vos séances. Pas sûr ? Choisissez l’option la plus légère : on pourra toujours ajuster ensuite.",
+      "steps": "Votre ambiance : {level}"
+    },
+    "goal": {
+      "title": "Choisissez votre rythme cible",
+      "body": "Prenez un rythme qui colle à votre vie. Des rythmes plus doux et réguliers sont plus faciles à tenir et préservent mieux vos muscles.",
+      "descriptions": {
+        "aggressiveCut": "Environ 1 % du poids du corps par semaine (voie rapide)",
+        "cut": "Environ 0,5 % par semaine (progression régulière)",
+        "leanCut": "Environ 0,25 % par semaine (doux et progressif)",
+        "maintain": "Garder les choses exactement là où elles en sont",
+        "leanBulk": "Environ 0,25 % par semaine, en limitant la prise de gras",
+        "bulk": "Environ 0,5 % par semaine (prise classique)"
+      },
+      "perDay": "{kcal} kcal/jour"
+    },
+    "result": {
+      "title": "Votre zone idéale du jour",
+      "unit": "kcal par jour",
+      "maintenance": "Maintien",
+      "bmr": "Au repos (BMR)",
+      "adjustment": "Ajustement objectif",
+      "weekly": "Évolution prévue",
+      "perWeek": "{value} {unit}/semaine",
+      "stable": "Stable",
+      "next": "Visez autour de ce chiffre chaque jour, montez sur la balance quelques fois par semaine, et ajustez après 2 à 3 semaines si votre corps fait à sa tête."
+    },
+    "account": {
+      "title": "Gardez votre plan à portée de main",
+      "body": "Créez un compte gratuit pour enregistrer votre objectif, noter votre poids et voir votre tendance se dessiner. Zéro mot de passe à retenir — connectez-vous simplement avec un code reçu par e-mail.",
+      "points": [
+        "Votre objectif synchronisé sur tous vos appareils",
+        "Saisie facile du poids et de la masse grasse",
+        "Une courbe de tendance claire pour savoir exactement quand ajuster"
+      ],
+      "signIn": "Enregistrer mon plan",
+      "continue": "Passer pour l’instant",
+      "continueHint": "Vos chiffres restent ici dans ce navigateur et s’ouvrent dans le calculateur complet.",
+      "startOver": "Repartir de zéro"
+    }
+  },
   "Tdee": {
     "title": "Calculateur de TDEE",
-    "intro": "Estimez combien de calories vous dépensez par jour et combien en manger pour atteindre votre objectif. Toutes les formules sont affichées : sélectionnez les boutons d’information pour voir l’effet de chaque champ sur le résultat.",
-    "disclaimer": "Il s’agit d’une estimation, généralement à ±10–15 % des besoins réels, et non d’un avis médical. Suivez votre poids pendant 2 à 3 semaines et ajustez vos apports s’il évolue autrement que prévu.",
+    "intro": "Estimez combien de calories vous dépensez par jour et combien en manger pour atteindre votre objectif. Chaque formule est affichée — cliquez sur les boutons d’info pour voir comment chaque champ influence le résultat.",
+    "disclaimer": "Ceci est une estimation, généralement à ±10–15 % des besoins réels, et non un avis médical. Suivez votre poids pendant 2 à 3 semaines et ajustez vos apports s’il évolue autrement que prévu.",
     "info": {
       "open": "En savoir plus : {field}"
     },
@@ -47,64 +153,64 @@
       "percentPerWeek": "%/semaine"
     },
     "body": {
-      "legend": "Vous",
+      "legend": "À propos de vous",
       "sex": {
         "label": "Sexe",
         "male": "Homme",
         "female": "Femme",
-        "info": "Utilisé uniquement par Mifflin-St Jeor : +5 kcal pour les hommes et −161 kcal pour les femmes, ce qui reflète les différences moyennes de masse maigre. Katch-McArdle l’ignore, car elle utilise directement votre masse maigre. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+        "info": "Utilisé uniquement par Mifflin-St Jeor : ajoute +5 kcal pour les hommes et −161 kcal pour les femmes, ce qui reflète des différences moyennes de masse maigre. Katch-McArdle ne l’utilise pas car elle s’appuie directement sur votre masse maigre. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
       },
       "age": {
         "label": "Âge",
-        "info": "Mifflin-St Jeor retire 5 kcal par année d’âge, car le métabolisme de repos baisse lentement avec l’âge. Ces équations sont conçues pour les adultes (18 ans et plus). Katch-McArdle ignore l’âge. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+        "info": "Mifflin-St Jeor retire 5 kcal par année d’âge, car le métabolisme de repos baisse lentement avec les années. Ces équations sont prévues pour les adultes (18 ans et plus). Katch-McArdle ne tient pas compte de l’âge. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
       },
       "weight": {
         "label": "Poids",
-        "info": "Chaque kg ajoute 10 kcal à votre métabolisme de base avec Mifflin-St Jeor, ou 21,6 kcal par kg de masse maigre avec Katch-McArdle. Le poids influe aussi sur les calories des pas, des séances et de votre objectif de poids. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+        "info": "Chaque kg ajoute 10 kcal à votre BMR avec Mifflin-St Jeor, ou 21,6 kcal par kg de masse maigre avec Katch-McArdle. Le poids fait aussi varier les calories liées aux pas, aux séances et à votre objectif de poids. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
       },
       "height": {
         "label": "Taille",
         "feet": "Taille, pieds",
         "inches": "Taille, pouces",
-        "info": "Chaque cm ajoute 6,25 kcal à votre métabolisme de base avec Mifflin-St Jeor. La taille sert aussi à estimer la longueur de pas (0,415 × taille), utilisée pour les calories des pas. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
+        "info": "Chaque cm ajoute 6,25 kcal à votre BMR avec Mifflin-St Jeor. La taille sert aussi à estimer votre longueur de foulée (0,415 × taille), utilisée pour calculer les calories des pas. Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
       },
       "bodyFatToggle": {
         "label": "Je connais mon taux de masse grasse",
-        "info": "Si cette case est cochée, le calcul passe à une équation basée sur la masse maigre (Katch-McArdle, ou Tinsley 2019 si vous faites de la musculation). Elles ne sont plus précises que si votre taux de masse grasse est fiable (DEXA, Bod Pod, pince à plis cutanés utilisée par un professionnel). Les balances domestiques et les estimations visuelles se trompent souvent de ±5 % : dans ce cas, laissez la case décochée."
+        "info": "Lorsque cette option est cochée, le calculateur passe à une équation basée sur la masse maigre (Katch-McArdle, ou Tinsley 2019 si vous faites de la musculation). Ces équations ne gagnent en précision que si votre mesure est fiable (DEXA, Bod Pod, pinces à plis cutanés par un professionnel). Les impédancemètres grand public et estimations visuelles s’écartent souvent de ±5 % : dans ce cas, laissez cette case décochée."
       },
       "bodyFat": {
         "label": "Masse grasse",
-        "info": "Masse maigre = poids × (1 − masse grasse %). Katch-McArdle : BMR = 370 + 21,6 × masse maigre. Tinsley (2019) : BMR = 25,9 × masse maigre + 284. Au repos, le muscle dépense environ 13 kcal/kg par jour et la graisse environ 4,5, d’où la meilleure prédiction par la masse maigre. Source : Cunningham JJ. Am J Clin Nutr. 1991;54(6):963–969. Katch FI, McArdle WD. Nutrition, Weight Control and Exercise, 1977. Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+        "info": "Masse maigre = poids × (1 − masse grasse %). Katch-McArdle : BMR = 370 + 21,6 × masse maigre. Tinsley (2019) : BMR = 25,9 × masse maigre + 284. Au repos, le muscle brûle environ 13 kcal/kg par jour et la graisse environ 4,5 — c’est pourquoi la masse maigre prédit mieux le BMR. Source : Cunningham JJ. Am J Clin Nutr. 1991;54(6):963–969. Katch FI, McArdle WD. Nutrition, Weight Control and Exercise, 1977. Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
       },
       "notUsed": "Non utilisé par les équations basées sur la masse maigre.",
       "athlete": {
         "label": "Je fais de la musculation régulièrement",
-        "info": "Passe à l’équation de Tinsley (2019), établie chez des pratiquants de musculation, pour qui les anciennes équations ont tendance à sous-estimer le métabolisme de repos. À masse maigre égale, elle donne un BMR plus élevé que Katch-McArdle (environ +170 kcal/jour pour 60 kg de masse maigre, avant le multiplicateur d’activité). Source : Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
+        "info": "Bascule vers l’équation de Tinsley (2019), construite à partir de personnes entraînées en renforcement musculaire, chez qui les équations plus anciennes ont tendance à sous-estimer le métabolisme de repos. À masse maigre égale, elle donne un BMR plus élevé que Katch-McArdle (environ +170 kcal/jour pour 60 kg de masse maigre, avant le multiplicateur d’activité). Source : Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
       }
     },
     "equation": {
       "legend": "Équation",
       "locked": "Choisie automatiquement, elle ne peut pas être modifiée.",
-      "info": "Le métabolisme de base (BMR) est l’énergie que votre corps utilise au repos complet. Chaque option d’activité le multiplie ou s’y ajoute. Mifflin-St Jeor est utilisée par défaut ; Katch-McArdle la remplace si vous indiquez un taux de masse grasse, et Tinsley (2019) si vous faites aussi de la musculation régulièrement.",
+      "info": "Le BMR (métabolisme de base) est l’énergie que votre corps dépense au repos complet. Chaque option d’activité vient le multiplier ou s’y ajouter. Mifflin-St Jeor est utilisée par défaut ; Katch-McArdle la remplace si vous renseignez un taux de masse grasse, et Tinsley (2019) si vous faites aussi de la musculation régulièrement.",
       "mifflin": {
         "name": "Mifflin-St Jeor",
-        "formula": "BMR = 10 × poids (kg) + 6,25 × taille (cm) − 5 × âge + s, avec s = +5 pour les hommes et −161 pour les femmes",
-        "reason": "Utilisée car aucun taux de masse grasse n’est indiqué.",
+        "formula": "BMR = 10 × poids (kg) + 6,25 × taille (cm) − 5 × âge + s, où s = +5 pour les hommes et −161 pour les femmes",
+        "reason": "Utilisée car aucun taux de masse grasse n’est renseigné.",
         "withValues": "10 × {weight} + 6,25 × {height} − 5 × {age} {sign} {constant} = {bmr} kcal/jour",
         "source": "Source : Mifflin MD, St Jeor ST et al. Am J Clin Nutr. 1990;51(2):241–247."
       },
       "katch": {
         "name": "Katch-McArdle (Cunningham 1991)",
-        "formula": "BMR = 370 + 21,6 × masse maigre (kg), avec masse maigre = poids × (1 − masse grasse %)",
-        "reason": "Utilisée car vous avez indiqué un taux de masse grasse.",
+        "formula": "BMR = 370 + 21,6 × masse maigre (kg), où masse maigre = poids × (1 − masse grasse %)",
+        "reason": "Utilisée car vous avez renseigné un taux de masse grasse.",
         "withValues": "370 + 21,6 × {lean} = {bmr} kcal/jour (masse maigre {lean} kg)",
         "source": "Source : Cunningham JJ. Am J Clin Nutr. 1991;54(6):963–969. Katch FI, McArdle WD. Nutrition, Weight Control and Exercise, 1977."
       },
       "incomplete": "Renseignez vos informations pour voir le calcul.",
       "tinsley": {
         "name": "Tinsley et al. (2019)",
-        "formula": "BMR = 25,9 × masse maigre (kg) + 284, avec masse maigre = poids × (1 − masse grasse %)",
-        "reason": "Utilisée car vous avez indiqué un taux de masse grasse et faites de la musculation régulièrement.",
+        "formula": "BMR = 25,9 × masse maigre (kg) + 284, où masse maigre = poids × (1 − masse grasse %)",
+        "reason": "Utilisée car vous avez renseigné un taux de masse grasse et faites de la musculation régulièrement.",
         "withValues": "25,9 × {lean} + 284 = {bmr} kcal/jour (masse maigre {lean} kg)",
         "source": "Source : Tinsley GM, Graybeal AJ, Moore ML. Appl Physiol Nutr Metab. 2019;44(4):397–406."
       }
@@ -116,23 +222,23 @@
         "quick": {
           "tab": "Rapide",
           "summary": "Choisissez un niveau d’activité général. Donne un objectif quotidien moyen.",
-          "info": "TDEE = BMR × multiplicateur. Chaque multiplicateur couvre tout : mouvements quotidiens, séances et digestion. Simple mais approximatif."
+          "info": "TDEE = BMR × multiplicateur. Chaque multiplicateur couvre tout : mouvements quotidiens, séances et digestion. Simple, mais approximatif."
         },
         "refined": {
           "tab": "Affiné",
-          "summary": "Indiquez vos pas et vos séances hebdomadaires. Donne un objectif quotidien moyen.",
-          "info": "TDEE = BMR × 1,2 + calories des pas + (calories des séances de la semaine ÷ 7). Le 1,2 correspond au niveau « Sédentaire » : digestion (environ 10 % de ce que vous mangez) et vie quotidienne de base, dont environ 2 500 pas. Ce mode donne souvent 10 à 15 % de moins que le mode Rapide chez les personnes actives, car il ne compte que ce que vous mesurez."
+          "summary": "Entrez vos pas et vos séances hebdomadaires. Donne un objectif quotidien moyen.",
+          "info": "TDEE = BMR × 1,2 + calories des pas + (calories des séances de la semaine ÷ 7). Le 1,2 correspond au niveau « Sédentaire » : digestion (environ 10 % de ce que vous mangez) et vie quotidienne de base, dont environ 2 500 pas. Ce mode se situe souvent 10 à 15 % sous le mode Rapide chez les personnes actives, car il ne compte que ce que vous mesurez."
         },
         "deeper": {
           "tab": "Détaillé",
-          "summary": "Obtenez un objectif distinct pour les jours de repos, de musculation, de cardio et les jours avec les deux.",
-          "info": "Jour de repos = BMR × 1,2 + calories des pas. Chaque jour d’entraînement ajoute les calories de la séance à l’objectif du jour de repos. La moyenne hebdomadaire pondère chaque type de jour par son nombre dans la semaine."
+          "summary": "Obtenez un objectif distinct pour les jours de repos, de musculation, de cardio et les jours combinant les deux.",
+          "info": "Jour de repos = BMR × 1,2 + calories des pas. Chaque jour d’entraînement ajoute les calories de la séance à l’objectif du jour de repos. La moyenne hebdomadaire pondère chaque type de jour selon sa fréquence dans la semaine."
         }
       },
       "quick": {
         "legend": "Niveau d’activité",
         "multiplier": "× {value}",
-        "info": "Votre métabolisme de base est multiplié par le facteur affiché à côté de chaque niveau. Plus le niveau est élevé, plus l’objectif quotidien est haut.",
+        "info": "Votre BMR est multiplié par le facteur indiqué à côté de chaque niveau. Plus le niveau est élevé, plus l’objectif quotidien est haut.",
         "levels": {
           "sedentary": {
             "label": "Sédentaire",
@@ -160,25 +266,25 @@
           "level": "Par description",
           "steps": "Par pas quotidiens"
         },
-        "stepsInfo": "Votre niveau découle de votre moyenne de pas par jour, environ 5 000 pas par niveau. Si vos séances ne sont ni de la marche ni de la course, choisissez plutôt par description, ou utilisez le mode Affiné.",
-        "stepsLevels": "Niveau pour vos pas",
+        "stepsInfo": "Votre niveau vient de votre moyenne de pas quotidiens, environ 5 000 pas par niveau. Si vos séances ne consistent pas à marcher ou courir, choisissez plutôt par description ou passez en mode Affiné.",
+        "stepsLevels": "Niveau selon vos pas",
         "stepsRange": "{min, number}–{max, number} pas par jour",
         "stepsOpen": "{min, number} pas et plus par jour"
       },
       "steps": {
-        "label": "Pas moyens par jour",
-        "minLabel": "Pas minimum par jour",
-        "info": "Seuls les pas au-delà de 2 500 par jour comptent, car ceux-là sont déjà inclus dans la base (BMR × 1,2). Kcal nettes pour 1 000 pas = 0,5 × poids (kg) × longueur de pas (km), avec longueur de pas = 0,415 × taille. Pour vous : {perThousand} kcal pour 1 000 pas. Si votre montre compte les pas de vos courses et que vous ajoutez aussi des séances de cardio, ces calories sont comptées deux fois. Source : ACSM walking equation (ACSM's Guidelines for Exercise Testing and Prescription).",
-        "minInfo": "Les pas que vous faites chaque jour, jours de repos compris ; ils s’ajoutent à tous les types de jours. Seuls les pas au-delà de 2 500 comptent. Kcal nettes pour 1 000 pas = 0,5 × poids (kg) × longueur de pas (km), avec longueur de pas = 0,415 × taille. Pour vous : {perThousand} kcal pour 1 000 pas. Source : ACSM walking equation (ACSM's Guidelines for Exercise Testing and Prescription).",
+        "label": "Moyenne de pas par jour",
+        "minLabel": "Minimum de pas par jour",
+        "info": "Seuls les pas au-delà de 2 500 par jour comptent, car ils sont déjà inclus dans la base (BMR × 1,2). Kcal nettes pour 1 000 pas = 0,5 × poids (kg) × foulée (km), avec foulée = 0,415 × taille. Pour vous : {perThousand} kcal pour 1 000 pas. Si votre montre compte les pas de vos courses et que vous ajoutez aussi des séances de cardio, ces calories sont comptées deux fois. Source : ACSM walking equation (ACSM's Guidelines for Exercise Testing and Prescription).",
+        "minInfo": "Les pas que vous faites chaque jour, y compris les jours de repos ; ils s’ajoutent à chaque type de jour. Seuls les pas au-delà de 2 500 comptent. Kcal nettes pour 1 000 pas = 0,5 × poids (kg) × foulée (km), avec foulée = 0,415 × taille. Pour vous : {perThousand} kcal pour 1 000 pas. Source : ACSM walking equation (ACSM's Guidelines for Exercise Testing and Prescription).",
         "result": "{kcal} kcal/jour grâce aux pas"
       },
       "session": {
         "gym": "Séances de musculation",
         "cardio": "Séances de cardio",
         "perWeek": "Séances par semaine",
-        "perWeekInfo": "Les calories de toutes les séances de la semaine sont réparties de façon égale sur 7 jours.",
+        "perWeekInfo": "Les calories de toutes les séances de la semaine sont réparties équitablement sur 7 jours.",
         "intensity": "Intensité",
-        "intensityInfo": "L’intensité fixe le MET, le coût énergétique de l’activité par rapport au repos. Kcal nettes = (MET − 1) × poids (kg) × heures. Musculation : légère 3,5, modérée 5, intense 6. Cardio : léger 5, modéré 7, intense 10. Source : Ainsworth BE et al. 2011 Compendium of Physical Activities. Med Sci Sports Exerc. 2011;43(8):1575–1581.",
+        "intensityInfo": "L’intensité fixe le MET, c’est-à-dire le coût énergétique de l’activité par rapport au repos. Kcal nettes = (MET − 1) × poids (kg) × heures. Musculation : légère 3,5, modérée 5, intense 6. Cardio : léger 5, modéré 7, intense 10. Source : Ainsworth BE et al. 2011 Compendium of Physical Activities. Med Sci Sports Exerc. 2011;43(8):1575–1581.",
         "intensities": {
           "light": "Légère",
           "moderate": "Modérée",
@@ -188,37 +294,37 @@
         "durationInfo": "Les calories augmentent proportionnellement à la durée de la séance.",
         "useOverride": "Je connais les calories d’une séance",
         "overrideLabel": "Calories par séance",
-        "overrideInfo": "Si une montre cardio ou une machine vous donne un chiffre fiable, saisissez-le ici : il remplace l’estimation. Les montres surestiment souvent, surtout en musculation ; une valeur plus basse est plus prudente.",
+        "overrideInfo": "Si une montre cardio ou une machine affiche un chiffre auquel vous faites confiance, entrez-le ici : il remplacera l’estimation. Les montres surestiment souvent, surtout en musculation — viser un peu plus bas est donc plus prudent.",
         "estimate": "Estimation : {kcal} kcal par séance",
         "weekly": "{kcal} kcal/jour en moyenne"
       },
       "deeper": {
         "gymKcal": "Calories par séance de musculation",
-        "gymKcalInfo": "Calories nettes moyennes dépensées pendant une séance de musculation, en plus de vos besoins d’un jour de repos. Kcal nettes = (MET − 1) × poids (kg) × heures. Pour vous, 60 min à intensité modérée (MET 5) représentent environ {estimate} kcal.",
+        "gymKcalInfo": "Calories nettes moyennes dépensées lors d’une séance de musculation, en plus de vos besoins d’un jour de repos. Kcal nettes = (MET − 1) × poids (kg) × heures. Pour vous, 60 min à intensité modérée (MET 5) font environ {estimate} kcal.",
         "cardioKcal": "Calories par séance de cardio",
-        "cardioKcalInfo": "Calories nettes moyennes dépensées pendant une séance de cardio, en plus de vos besoins d’un jour de repos. Kcal nettes = (MET − 1) × poids (kg) × heures. Pour vous, 45 min à intensité modérée (MET 7) représentent environ {estimate} kcal.",
+        "cardioKcalInfo": "Calories nettes moyennes dépensées lors d’une séance de cardio, en plus de vos besoins d’un jour de repos. Kcal nettes = (MET − 1) × poids (kg) × heures. Pour vous, 45 min à intensité modérée (MET 7) font environ {estimate} kcal.",
         "daysLegend": "Votre semaine type",
-        "daysInfo": "Sert uniquement à la moyenne hebdomadaire. Les jours non comptés ici sont des jours de repos.",
+        "daysInfo": "Utilisé uniquement pour la moyenne hebdomadaire. Les jours non comptés ici sont des jours de repos.",
         "gymDays": "Jours musculation seule",
         "cardioDays": "Jours cardio seul",
         "bothDays": "Jours musculation et cardio",
         "restDays": "{count, plural, =0 {Aucun jour de repos} one {# jour de repos} other {# jours de repos}} par semaine",
-        "overbooked": "Vos jours dépassent 7 au total. La moyenne hebdomadaire est calculée sur {count} jours."
+        "overbooked": "Vos jours dépassent 7 au total. La moyenne hebdomadaire s’appuie sur {count} jours."
       }
     },
     "goal": {
       "legend": "Objectif",
-      "info": "Variation quotidienne = rythme (% du poids par semaine) × poids (kg) × 7 700 kcal par kg ÷ 7, limitée à 25 % du maintien pour rester tenable. Rythmes courants : 0,5 à 1 % par semaine pour perdre du poids, 0,25 à 0,5 % par semaine pour en prendre. Source : Wishnofsky M. Am J Clin Nutr. 1958;6(5):542–546 (rule of thumb).",
+      "info": "Variation quotidienne = rythme (% du poids du corps par semaine) × poids (kg) × 7 700 kcal par kg ÷ 7, plafonnée à 25 % du maintien pour rester tenable. Rythmes fréquents : 0,5–1 % par semaine pour perdre du poids, 0,25–0,5 % par semaine pour en prendre. Source : Wishnofsky M. Am J Clin Nutr. 1958;6(5):542–546 (repère pratique).",
       "options": {
         "cut": "Perdre du poids",
         "bulk": "Prendre du poids"
       },
       "rate": "Rythme",
-      "rateInfo": "Votre propre rythme hebdomadaire, en % du poids. Plus le rythme est élevé, plus le déficit ou le surplus quotidien est important. Perdre plus de 1 % par semaine rend plus difficile la conservation du muscle.",
+      "rateInfo": "Votre propre rythme hebdomadaire, en % du poids du corps. Plus le rythme est élevé, plus le déficit ou le surplus quotidien est grand. Perdre plus de 1 % par semaine rend plus difficile la préservation des muscles.",
       "rateResult": "{change} par semaine, {delta} kcal/jour",
       "override": {
         "legend": "Ajustement personnalisé",
-        "info": "Ajouté à ou retiré de chaque objectif après application de votre objectif de poids. Utile pour affiner après quelques semaines de suivi de votre poids.",
+        "info": "Ajouté ou retiré à chaque objectif une fois votre objectif de poids appliqué. Pratique pour affiner après quelques semaines de suivi de votre poids.",
         "add": "Ajouter",
         "subtract": "Retirer",
         "amount": "Calories par jour",
@@ -226,7 +332,7 @@
       },
       "presetsLegend": "Rythme",
       "presets": {
-        "aggressiveCut": "Sèche agressive",
+        "aggressiveCut": "Sèche rapide",
         "cut": "Sèche",
         "leanCut": "Sèche douce",
         "maintain": "Maintien",
@@ -235,14 +341,14 @@
         "custom": "Personnalisé"
       },
       "presetRate": "{rate} %/semaine",
-      "presetMaintain": "Poids stable",
+      "presetMaintain": "Même poids",
       "presetCustom": "Votre propre rythme",
-      "direction": "Sens"
+      "direction": "Direction"
     },
     "results": {
       "heading": "Vos résultats",
       "incomplete": "Renseignez vos informations ci-dessus pour voir vos résultats.",
-      "bmr": "Métabolisme de base (au repos)",
+      "bmr": "BMR (au repos)",
       "maintenance": "Maintien",
       "target": "Objectif quotidien",
       "breakdown": "Détail",
@@ -252,13 +358,13 @@
       "override": "Ajustement personnalisé",
       "days": {
         "rest": "Jour de repos",
-        "gym": "Jour de musculation",
-        "cardio": "Jour de cardio",
+        "gym": "Jour musculation",
+        "cardio": "Jour cardio",
         "both": "Jour musculation + cardio",
         "average": "Moyenne hebdomadaire"
       },
       "maintenanceShort": "maintien {kcal}",
-      "belowBmr": "Votre objectif est inférieur à votre métabolisme de base ({bmr} kcal/jour). Manger aussi peu est difficile à tenir et peut coûter du muscle ; envisagez un rythme plus lent.",
+      "belowBmr": "Votre objectif est sous votre BMR ({bmr} kcal/jour). Manger aussi peu est difficile à tenir sur la durée et peut coûter du muscle — envisagez un rythme plus doux.",
       "summary": "Objectif quotidien : {kcal} kcal",
       "scenarios": "Tous les scénarios",
       "scenariosInfo": "Objectifs pour chaque but à partir de votre maintien, ajustement personnalisé inclus. Variation quotidienne = rythme × poids × 7 700 kcal ÷ 7.",
@@ -266,28 +372,28 @@
       "perWeek": "{rate} %/sem.",
       "belowBmrShort": "sous le BMR",
       "kcalPerDay": "kcal/jour",
-      "dayTargets": "Objectifs par type de jour",
+      "dayTargets": "Objectifs selon le type de jour",
       "bmrShort": "BMR",
-      "capped": "limité à 25 % du maintien",
-      "cappedNote": "Votre rythme demanderait {requested} kcal/jour ; il est limité à {applied} kcal/jour (25 % du maintien), soit environ {rate} par semaine.",
-      "stateChip": "Profil {id}"
+      "capped": "plafonné à 25 % du maintien",
+      "cappedNote": "Votre rythme demanderait {requested} kcal/jour ; il est plafonné à {applied} kcal/jour (25 % du maintien), soit environ {rate} par semaine.",
+      "stateChip": "État {id}"
     },
     "errors": {
-      "required": "Saisissez une valeur.",
-      "range": "Saisissez une valeur comprise entre {min} et {max}."
+      "required": "Entrez une valeur.",
+      "range": "Entrez une valeur entre {min} et {max}."
     },
     "eyebrow": "Outil nutrition",
     "compare": {
-      "toggle": "Comparer des profils",
-      "info": "Enregistre vos réglages actuels comme profil A. « Ajouter un profil » fige le profil en cours et continue sur une copie : changez quelques réglages et comparez. Sélectionnez un profil pour le modifier à nouveau ; jusqu'à {max} profils, enregistrés dans ce navigateur. Désactiver la comparaison conserve vos profils.",
-      "legend": "Profils enregistrés",
-      "state": "Profil {id}",
-      "editing": "Modification du profil {id}",
-      "editingShort": "en cours",
-      "editingBanner": "Mode comparaison · profil {id} en cours",
+      "toggle": "Comparer des états",
+      "info": "Enregistre vos réglages actuels comme état A. « Ajouter un état » fige l’état en cours d’édition et poursuit sur une copie, afin de modifier quelques réglages et comparer. Sélectionnez un état pour le modifier à nouveau ; jusqu’à {max} états, enregistrés dans ce navigateur. Désactiver cette option garde vos états de côté pour plus tard.",
+      "legend": "États enregistrés",
+      "state": "État {id}",
+      "editing": "Modification de l’état {id}",
+      "editingShort": "édition",
+      "editingBanner": "Mode comparaison · édition de l’état {id}",
       "vs": "{delta} vs {id}",
-      "delete": "Supprimer le profil {id}",
-      "add": "Ajouter un profil (copie de {id})",
+      "delete": "Supprimer l’état {id}",
+      "add": "Ajouter un état (copie de {id})",
       "count": "{count} / {max}",
       "same": "identique à {id}"
     },
@@ -300,24 +406,24 @@
       "signInToPin": "Connectez-vous pour épingler cet objectif",
       "pinnedStatus": "{kcal} kcal/jour épinglées comme objectif.",
       "errors": {
-        "unauthenticated": "Votre session a expiré. Reconnectez-vous pour épingler cet objectif.",
+        "unauthenticated": "Votre session a pris fin. Reconnectez-vous pour épingler cet objectif.",
         "incomplete": "Renseignez vos informations pour épingler un objectif.",
-        "limit": "Vous avez atteint le nombre maximal d’objectifs enregistrés. Supprimez-en depuis votre tableau de bord.",
-        "invalid": "Cet objectif n’a pas pu être épinglé. Rechargez la page et réessayez."
+        "limit": "Vous avez atteint le nombre maximal d’objectifs enregistrés. Supprimez-en d’anciens depuis votre tableau de bord.",
+        "invalid": "Impossible d’épingler cet objectif. Rechargez la page et réessayez."
       }
     }
   },
   "Auth": {
     "signIn": "Se connecter",
     "dialogTitle": "Se connecter à scale",
-    "dialogIntro": "Aucun mot de passe. Continuez avec un compte que vous avez déjà, ou recevez un code à usage unique par e-mail.",
+    "dialogIntro": "Aucun mot de passe nécessaire. Poursuivez avec un compte existant ou recevez un code à usage unique par e-mail.",
     "close": "Fermer",
     "continueWithGoogle": "Continuer avec Google",
     "continueWithApple": "Continuer avec Apple",
     "or": "ou",
     "emailLabel": "E-mail",
     "emailPlaceholder": "vous@exemple.fr",
-    "sendCode": "Recevoir un code",
+    "sendCode": "M’envoyer un code",
     "sending": "Envoi…",
     "codeLabel": "Code à 6 chiffres",
     "codeSentTo": "Nous avons envoyé un code à {email}. Il expire dans 10 minutes.",
@@ -325,22 +431,22 @@
     "verifying": "Vérification…",
     "resend": "Envoyer un nouveau code",
     "resent": "Un nouveau code est en route.",
-    "changeEmail": "Utiliser un autre e-mail",
+    "changeEmail": "Utiliser une autre adresse e-mail",
     "staySignedIn": "Vous restez connecté sur ce navigateur tant que vous revenez dans la semaine.",
     "errors": {
-      "invalid_email": "Saisissez une adresse e-mail valide.",
-      "invalid_code": "Ce code est incorrect. Vérifiez le dernier e-mail et réessayez.",
+      "invalid_email": "Entrez une adresse e-mail valide.",
+      "invalid_code": "Ce code n’est pas le bon. Vérifiez le dernier e-mail reçu et réessayez.",
       "expired": "Ce code a expiré. Demandez-en un nouveau.",
       "too_many_attempts": "Trop de codes incorrects. Demandez-en un nouveau.",
-      "cooldown": "Attendez {seconds} s avant de demander un nouveau code.",
+      "cooldown": "Patientez {seconds} s avant de demander un nouveau code.",
       "rate_limited": "Trop de codes demandés. Réessayez dans {minutes} min.",
-      "send_failed": "L’e-mail n’a pas pu être envoyé. Réessayez dans un instant.",
-      "cancelled": "La connexion a été annulée.",
+      "send_failed": "Nous n’avons pas pu envoyer l’e-mail. Réessayez dans un instant.",
+      "cancelled": "Connexion annulée.",
       "invalid_state": "La connexion a expiré ou a été interrompue. Veuillez réessayer.",
-      "email_unverified": "Ce compte n’a pas d’adresse e-mail vérifiée, il ne peut pas servir à se connecter.",
-      "provider_error": "La connexion a échoué chez le fournisseur. Veuillez réessayer.",
+      "email_unverified": "Ce compte n’a pas d’adresse e-mail vérifiée et ne peut donc pas servir à se connecter.",
+      "provider_error": "La connexion a échoué côté fournisseur. Veuillez réessayer.",
       "provider_disabled": "Ce mode de connexion n’est pas disponible.",
-      "unknown": "Une erreur est survenue. Veuillez réessayer."
+      "unknown": "Quelque chose s’est mal passé. Veuillez réessayer."
     },
     "account": "Compte",
     "signedInAs": "Connecté en tant que",
@@ -348,8 +454,8 @@
     "email": {
       "subject": "{code} est votre code de connexion scale",
       "intro": "Utilisez ce code pour vous connecter à scale :",
-      "expiry": "Il expire dans 10 minutes et ne peut servir qu’une fois.",
-      "ignore": "Si vous ne l’avez pas demandé, ignorez cet e-mail."
+      "expiry": "Il expire dans 10 minutes et ne peut être utilisé qu’une seule fois.",
+      "ignore": "Si vous ne l’avez pas demandé, vous pouvez simplement ignorer cet e-mail."
     },
     "dashboard": "Tableau de bord",
     "units": {
@@ -361,11 +467,11 @@
   "Dashboard": {
     "eyebrow": "Votre espace",
     "title": "Tableau de bord",
-    "intro": "Votre poids et votre masse grasse au jour le jour, leur tendance et vos objectifs caloriques dans le temps.",
+    "intro": "Notez votre poids et votre masse grasse, suivez leur tendance et retrouvez vos objectifs caloriques dans le temps.",
     "loading": "Chargement de votre tableau de bord…",
     "signInRequired": {
-      "title": "Connectez-vous pour voir votre tableau de bord",
-      "body": "Votre tableau de bord garde vos pesées et les objectifs caloriques que vous épinglez depuis le calculateur TDEE. Il est privé : vous seul pouvez le voir, une fois connecté.",
+      "title": "Connectez-vous pour accéder à votre tableau de bord",
+      "body": "Votre tableau de bord garde vos pesées et les objectifs caloriques épinglés depuis le calculateur de TDEE. C’est privé : vous seul pouvez y accéder une fois connecté.",
       "cta": "Se connecter",
       "calculator": "Ouvrir le calculateur de TDEE"
     },
@@ -373,8 +479,8 @@
       "heading": "Objectif calorique",
       "recalculate": "Recalculer",
       "empty": {
-        "title": "Aucun objectif épinglé",
-        "body": "Calculez votre objectif quotidien avec le calculateur de TDEE, puis épinglez-le depuis le panneau des résultats. Il apparaîtra ici.",
+        "title": "Aucun objectif épinglé pour l’instant",
+        "body": "Calculez votre objectif quotidien dans le calculateur de TDEE, puis épinglez-le depuis le panneau des résultats. Il apparaîtra ici.",
         "cta": "Ouvrir le calculateur de TDEE"
       },
       "current": "Objectif actuel",
@@ -385,23 +491,23 @@
       "target": "Objectif quotidien (kcal)",
       "goal": "Objectif",
       "maintenance": "Maintien",
-      "bmr": "Métabolisme de base",
+      "bmr": "BMR",
       "weight": "Poids",
       "activity": "Activité",
       "history": "Objectifs précédents",
       "historyCount": "{count, plural, one {# objectif} other {# objectifs}}",
-      "historyEmpty": "Quand vous épinglez un nouvel objectif, celui qu’il remplace est conservé ici pour que vous puissiez comparer.",
+      "historyEmpty": "Quand vous épinglez un nouvel objectif, celui qu’il remplace est gardé ici pour que vous puissiez comparer.",
       "period": "{from} → {to}",
       "periodLabel": "Du {from} au {to}",
       "vsCurrent": "{delta} kcal vs actuel",
       "sameAsCurrent": "Identique à l’actuel",
-      "higher": "supérieur à l’objectif actuel",
-      "lower": "inférieur à l’objectif actuel",
+      "higher": "plus haut que l’objectif actuel",
+      "lower": "plus bas que l’objectif actuel",
       "compare": "Comparer",
       "compareLabel": "Comparer l’objectif épinglé le {date} avec l’objectif actuel",
       "comparison": {
         "caption": "Objectif épinglé le {date} comparé à l’objectif actuel",
-        "metric": "Valeur",
+        "metric": "Repère",
         "thisGoal": "Cet objectif",
         "current": "Actuel",
         "difference": "Écart"
@@ -410,16 +516,16 @@
       "deleteLabel": "Supprimer l’objectif épinglé le {date}",
       "confirm": {
         "title": "Supprimer cet objectif ?",
-        "body": "L’objectif de {kcal} kcal/jour épinglé le {date} sera supprimé définitivement.",
+        "body": "L’objectif de {kcal} kcal/jour épinglé le {date} sera supprimé pour de bon.",
         "currentNote": "C’est votre objectif actuel : votre objectif précédent le plus récent redeviendra l’objectif actuel.",
-        "currentNoteLast": "C’est votre seul objectif : votre tableau de bord sera vide jusqu’à ce que vous en épingliez un nouveau.",
+        "currentNoteLast": "C’est votre seul objectif : votre tableau de bord restera vide jusqu’à ce que vous en épingliez un nouveau.",
         "cancel": "Annuler",
         "confirm": "Supprimer l’objectif",
         "deleting": "Suppression…"
       },
       "deleted": "Objectif épinglé le {date} supprimé.",
       "errors": {
-        "unauthenticated": "Votre session a expiré. Reconnectez-vous pour gérer vos objectifs.",
+        "unauthenticated": "Votre session a pris fin. Reconnectez-vous pour gérer vos objectifs.",
         "not_found": "Cet objectif n’existe plus. La page a été mise à jour."
       }
     },
@@ -430,72 +536,72 @@
         "titleOther": "Poids du {date}",
         "weight": "Poids",
         "date": "Date",
-        "submit": "Enregistrer",
+        "submit": "Enregistrer le poids",
         "update": "Mettre à jour",
         "saving": "Enregistrement…",
-        "existing": "Déjà saisi pour ce jour : {weight}. L’enregistrement le remplace.",
+        "existing": "Déjà enregistré pour ce jour : {weight}. Enregistrer le remplacera.",
         "saved": "{weight} enregistré pour le {date}.",
-        "updated": "Poids du {date} mis à jour : {weight}.",
-        "existingBodyFat": "Déjà saisi pour ce jour : {weight}, masse grasse {bodyFat}. L’enregistrement remplace les deux.",
+        "updated": "Poids du {date} mis à jour à {weight}.",
+        "existingBodyFat": "Déjà enregistré pour ce jour : {weight}, masse grasse {bodyFat}. Enregistrer remplacera les deux.",
         "savedBodyFat": "{weight} et {bodyFat} de masse grasse enregistrés pour le {date}.",
         "updatedBodyFat": "Pesée du {date} mise à jour : {weight}, {bodyFat} de masse grasse.",
         "bodyFat": {
           "legend": "Masse grasse (facultatif)",
-          "method": "Mesure",
+          "method": "Comment elle a été mesurée",
           "methods": {
-            "none": "Non saisie",
+            "none": "Non renseignée",
             "visual": "À l’œil",
             "scale": "Balance connectée"
           },
-          "value": "Valeur",
-          "scaleHint": "Telle qu’affichée par votre balance, par exemple 18,4. La mesure varie avec l’hydratation : pesez-vous à la même heure chaque jour.",
+          "value": "Mesure",
+          "scaleHint": "Tel qu’affiché par votre balance, par exemple 18,4. Les mesures varient selon l’hydratation : pesez-vous à la même heure chaque jour.",
           "sex": "Repères pour",
           "male": "Hommes",
           "female": "Femmes",
-          "visualHint": "Choisissez la tranche qui vous ressemble le plus dans le miroir, détendu, sous une bonne lumière. C’est une estimation (enregistrée au milieu de la tranche).",
+          "visualHint": "Choisissez la tranche qui vous ressemble le plus dans le miroir, détendu(e), avec un bon éclairage. C’est une estimation grossière (enregistrée au milieu de la tranche).",
           "band": "{min}–{max} %",
           "bandOpen": "{min} % et plus",
           "custom": "Autre valeur",
-          "customDescription": "Aucune tranche ne convient, par exemple un athlète très sec sous les tranches. Saisissez votre propre estimation.",
+          "customDescription": "Aucune de ces tranches ne correspond, par exemple un athlète très sec sous les tranches proposées. Entrez votre propre estimation.",
           "customValue": "Votre estimation",
-          "customHint": "Un nombre entier ou à une décimale, par exemple 5 ou 4,5. Affiché comme une estimation (≈).",
+          "customHint": "Un nombre entier ou avec une décimale, par exemple 5 ou 4,5. Affiché comme une estimation (≈).",
           "bands": {
             "male": {
-              "1": "Très sec : abdominaux et veines bien visibles, muscles nettement séparés.",
-              "2": "Sec : abdominaux visibles, muscles un peu séparés.",
-              "3": "Athlétique : abdominaux à peine dessinés, muscles définis mais plus lisses.",
-              "4": "Moyen : abdominaux invisibles, un peu de gras à la taille.",
-              "5": "Au-dessus de la moyenne : ventre mou, poignées d’amour naissantes.",
-              "6": "Élevé : ventre arrondi, gras sur la poitrine, le dos et les flancs.",
-              "7": "Très élevé : gras réparti partout, taille plus large que les hanches."
+              "1": "Très sec : abdos et veines bien visibles, muscles nettement séparés.",
+              "2": "Sec : abdos visibles, une certaine séparation entre les muscles.",
+              "3": "En forme : contour des abdos discret, muscles dessinés mais plus souples.",
+              "4": "Moyen : abdos non visibles, un peu de gras autour de la taille.",
+              "5": "Au-dessus de la moyenne : ventre souple, début de poignées d’amour.",
+              "6": "Élevé : ventre arrondi, gras sur la poitrine, le dos et les côtés.",
+              "7": "Très élevé : gras nettement réparti partout, tour de taille plus large que les hanches."
             },
             "female": {
-              "1": "Très sèche : abdominaux visibles, peu de gras sur les hanches et les cuisses.",
-              "2": "Sèche : ventre plat, abdominaux esquissés, tonus musculaire visible.",
-              "3": "Athlétique : tonique, un peu de gras sur les hanches et les cuisses, abdominaux invisibles.",
-              "4": "Moyenne : formes douces, un peu de gras sur le ventre, les hanches et les cuisses.",
+              "1": "Très sèche : abdos visibles, peu de gras sur les hanches et les cuisses.",
+              "2": "Sèche : ventre plat, esquisse des abdos, tonicité musculaire visible.",
+              "3": "En forme : tonique, un peu de gras sur les hanches et les cuisses, abdos non visibles.",
+              "4": "Moyenne : courbes douces, un peu de gras sur le ventre, les hanches et les cuisses.",
               "5": "Au-dessus de la moyenne : ventre plus rond, hanches et cuisses plus pleines.",
-              "6": "Élevée : gras marqué sur le ventre, les bras, les hanches et les cuisses.",
-              "7": "Très élevée : gras réparti partout, taille proche des hanches ou plus large."
+              "6": "Élevée : gras bien présent sur le ventre, les bras, les hanches et les cuisses.",
+              "7": "Très élevée : gras réparti partout, taille proche ou plus large que les hanches."
             }
           }
         }
       },
       "errors": {
-        "unauthenticated": "Votre session a expiré. Reconnectez-vous pour enregistrer votre poids.",
-        "limit": "Vous avez atteint le nombre maximal de pesées. Supprimez-en d’anciennes pour en ajouter.",
-        "date": "Choisissez un jour entre le 1er janvier 2000 et aujourd’hui.",
-        "weight": "Saisissez un poids entre {min} et {max} {unit}, par exemple 72,4.",
-        "bodyFat": "Saisissez une masse grasse entre {min} et {max} %, par exemple 18,4, ou choisissez une tranche."
+        "unauthenticated": "Votre session a pris fin. Reconnectez-vous pour enregistrer votre poids.",
+        "limit": "Vous avez atteint le nombre maximal de pesées. Supprimez-en d’anciennes pour en ajouter de nouvelles.",
+        "date": "Choisissez une date entre le 1er janvier 2000 et aujourd’hui.",
+        "weight": "Entrez un poids entre {min} et {max} {unit}, par exemple 72,4.",
+        "bodyFat": "Entrez un taux de masse grasse entre {min} et {max} %, par exemple 18,4, ou choisissez une tranche."
       },
       "empty": {
         "title": "Aucune pesée pour l’instant",
-        "body": "Pesez-vous le matin, idéalement tous les jours. Après quelques jours, la courbe de tendance lisse les variations quotidiennes (eau, repas) et montre où va vraiment votre poids, objectif par objectif."
+        "body": "Pesez-vous le matin, idéalement tous les jours. Au bout de quelques jours, la courbe de tendance lisse les variations du quotidien (eau, repas) et montre où votre poids se dirige vraiment, objectif par objectif."
       },
       "stats": {
-        "latest": "Dernière pesée",
+        "latest": "Dernière",
         "trend": "Tendance",
-        "trendNote": "Lissée : sans les variations du jour",
+        "trendNote": "Lissée : variations quotidiennes gommées",
         "rate": "4 dernières semaines",
         "perWeek": "{change}/sem.",
         "pace": "Objectif actuel : {change}/sem.",
@@ -523,7 +629,7 @@
         "keyboard": "Utilisez les flèches gauche et droite pour parcourir les pesées, Début et Fin pour la première et la dernière. Le tableau ci-dessous les liste toutes.",
         "point": "{date} : {weight}, tendance {trend}. {goal}",
         "goal": "Objectif : {goal}, {kcal} kcal/jour.",
-        "noGoal": "Aucun objectif à cette date",
+        "noGoal": "Aucun objectif à ce moment-là",
         "weight": "Pesée",
         "trend": "tendance",
         "perDay": "/jour",
@@ -541,7 +647,7 @@
         "trendShort": "tendance"
       },
       "table": {
-        "show": "Afficher {count, plural, one {la pesée} other {les # pesées}} de la période",
+        "show": "Afficher {count, plural, one {la pesée} other {les # pesées}} de cette période",
         "hide": "Masquer les pesées",
         "caption": "Pesées de la période affichée, de la plus récente à la plus ancienne",
         "date": "Date",
@@ -559,7 +665,7 @@
         "cancel": "Annuler",
         "deleted": "Pesée du {date} supprimée.",
         "errors": {
-          "unauthenticated": "Votre session a expiré. Reconnectez-vous pour gérer vos pesées.",
+          "unauthenticated": "Votre session a pris fin. Reconnectez-vous pour gérer vos pesées.",
           "not_found": "Cette pesée n’existe plus. La page a été mise à jour."
         },
         "bodyFat": "Masse grasse"

@@ -10,7 +10,8 @@ import type { SectionProps } from "./types";
 
 const round1 = (n: number) => String(Math.round(n * 10) / 10);
 
-function convertUnits(s: TdeeState, unit: UnitSystem): TdeeState {
+/** Switches the unit system, converting the weight and height already entered. */
+export function convertUnits(s: TdeeState, unit: UnitSystem): TdeeState {
   if (s.unit === unit) return s;
   const w = parseNumber(s.weight);
   const weight = w === null ? s.weight : round1(unit === "imperial" ? kgToLb(w) : lbToKg(w));

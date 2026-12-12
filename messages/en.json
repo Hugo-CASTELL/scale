@@ -5,7 +5,9 @@
     "tdeeTitle": "TDEE calculator",
     "tdeeDescription": "Estimate how many calories you burn per day (Total Daily Energy Expenditure) and get daily targets to maintain, lose or gain weight.",
     "dashboardTitle": "Dashboard",
-    "dashboardDescription": "Your pinned calorie goal and its history."
+    "dashboardDescription": "Your pinned calorie goal and its history.",
+    "startTitle": "Get started",
+    "startDescription": "Find your daily calorie target in a minute: why it works, a few questions, and your first goal."
   },
   "Common": {
     "skipToContent": "Skip to content",
@@ -19,6 +21,110 @@
     "title": "Scale",
     "intro": "Simple, transparent nutrition tools.",
     "tdeeLink": "Open the TDEE calculator"
+  },
+  "Start": {
+    "eyebrow": "Your first goal",
+    "progress": "Step {current} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "getStarted": "Get started",
+    "letsGo": "Answer 7 questions",
+    "seeTarget": "See my target",
+    "keep": "Keep this goal",
+    "loading": "Loading…",
+    "intro": {
+      "title": "Focus on your life, not the math",
+      "body": "Nutrition can feel overwhelming. We built these tools to take care of the math, so you can enjoy every bit of your life without sacrificing your goals.",
+      "points": [
+        "Ready in about a minute",
+        "One daily calorie target",
+        "Tailored to you, your body, and your activity",
+        "Guidance to follow your goal and adjust over time",
+        "Practical ways to stay on track as life happens"
+      ]
+    },
+    "why": {
+      "title": "Why it works",
+      "body": "Weight follows energy balance over weeks, not days—and no single target fits everyone. Using your body, activity, goal, and preferences, Scale builds a personalized plan to keep you on track.",
+      "points": [
+        "Proven formulas, every step shown",
+        "Transparent math, no hidden algorithms",
+        "Your own pace, your own rate, your own adjustments",
+        "Off track? Practical guidance to course-correct without guilt"
+      ]
+    },
+    "custom": {
+      "title": "Have it your way",
+      "body": "Start simple today, tweak it whenever you like. We built Scale to be your personal sidekick, not another rigid rulebook.",
+      "points": [
+        "Metric or imperial—whatever speaks your language",
+        "Track activity by lifestyle, daily steps, or every workout",
+        "Optional body fat stats for extra-sharp math",
+        "Six built-in paces, or dial in your own custom rate"
+      ]
+    },
+"units": {
+      "title": "Pick your measurement style",
+      "body": "Choose your favorite units. You can flip the switch anytime."
+    },
+    "sex": {
+      "title": "Tell us your sex",
+      "body": "Men and women burn energy a little differently at rest—this helps us get your baseline right."
+    },
+    "age": {
+      "title": "Count the candles on your cake",
+      "body": "Metabolism naturally slows down a bit over the years. Designed for adults 18 and up."
+    },
+    "height": {
+      "title": "Let’s see how tall you stand",
+      "body": "Your height helps us size up your resting burn and estimate your stride."
+    },
+    "weight": {
+      "title": "Share your current weight",
+      "body": "No pressure! Today's weight just helps us set your starting pace. And remember: a number will never define how great you look or feel."
+    },
+    "activity": {
+      "title": "Show us how you move",
+      "body": "Count your job, your daily walks, and your workouts. Not sure? Go with the lighter option and we can always adjust later.",
+      "steps": "Your vibe: {level}"
+    },
+    "goal": {
+      "title": "Set your target pace",
+      "body": "Pick a pace that fits your life. Slower, steadier paces are easier to stick with and keep your muscle happy.",
+      "descriptions": {
+        "aggressiveCut": "About 1% of body weight a week (fast track)",
+        "cut": "About 0.5% a week (steady progress)",
+        "leanCut": "About 0.25% a week (slow and smooth)",
+        "maintain": "Keep things right where they are",
+        "leanBulk": "About 0.25% a week, keeping gains lean",
+        "bulk": "About 0.5% a week (classic build)"
+      },
+      "perDay": "{kcal} kcal/day"
+    },
+    "result": {
+      "title": "Your daily sweet spot",
+      "unit": "kcal per day",
+      "maintenance": "Maintenance",
+      "bmr": "At rest (BMR)",
+      "adjustment": "Goal adjustment",
+      "weekly": "Expected shift",
+      "perWeek": "{value} {unit}/week",
+      "stable": "Steady",
+      "next": "Aim around this number each day, hop on the scale a few times a week, and tweak things after 2–3 weeks if your body does its own thing."
+    },
+    "account": {
+      "title": "Keep your game plan handy",
+      "body": "Create a free account to save your target, log your weight, and watch your trend unfold. Zero passwords to forget—just sign in with an email code.",
+      "points": [
+        "Your target synced across every device",
+        "Easy weight and body fat logging",
+        "A clear trend line so you know exactly when to pivot"
+      ],
+      "signIn": "Save my plan",
+      "continue": "Skip for now",
+      "continueHint": "Your numbers stay right here in this browser and open in the full calculator.",
+      "startOver": "Start fresh"
+    }
   },
   "Tdee": {
     "title": "TDEE calculator",
