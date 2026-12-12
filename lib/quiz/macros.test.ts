@@ -29,7 +29,7 @@ describe("canAdvance", () => {
 
   it("needs a complete split to show the result", () => {
     expect(can("result", manual)).toBe(true);
-    expect(can("result", { ...manual, fatPreset: "custom", fatPct: "abc" })).toBe(false);
+    expect(can("result", { ...manual, fatKgPreset: "custom", fatPerKg: "abc" })).toBe(false);
   });
 });
 

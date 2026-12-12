@@ -7,7 +7,7 @@ export const SLIDES = [
   { id: "plate", kind: "info", chapter: "why" },
   { id: "calories", kind: "question", chapter: "you" },
   { id: "training", kind: "question", chapter: "you" },
-  { id: "diet", kind: "question", chapter: "you" },
+  { id: "fat", kind: "question", chapter: "you" },
   { id: "result", kind: "result", chapter: "split" },
   { id: "next", kind: "next", chapter: "split" },
 ] as const;
@@ -24,7 +24,7 @@ export function canAdvance(id: SlideId, comp: MacroComputation): boolean {
   switch (id) {
     case "calories":
       return comp.kcal !== null && comp.kg !== null;
-    case "diet":
+    case "fat":
     case "result":
       return comp.split !== null;
     default:

@@ -5,7 +5,7 @@ import { useId } from "react";
 import { InfoTip } from "@/components/tdee/InfoTip";
 import { useNumberFormat } from "@/components/tdee/useNumberFormat";
 import type { MacroComputation } from "@/lib/macros/compute";
-import { MACROS, MIN_FAT_G_PER_KG, type Macro } from "@/lib/macros/constants";
+import { MACRO_PRIORITY, MACROS, MIN_FAT_G_PER_KG, type Macro } from "@/lib/macros/constants";
 import type { MacroState } from "@/lib/macros/state";
 
 /** One colour per macro, the same in the bar, the dots and the quiz illustration. */
@@ -38,9 +38,10 @@ export function MacroSplit({ comp }: { comp: MacroComputation }) {
               <span className="mt-1.5 block text-xs text-panel-ink-2 tabular-nums">
                 {t("detail", { kcal: n.kcal(split[m].kcal), pct: n.dec(split[m].pct, 0) })}
               </span>
-              {m === "protein" && comp.proteinPerKg !== null && (
-                <span className="block text-xs text-panel-ink-2 tabular-nums">{t("perKg", { value: n.dec(comp.proteinPerKg, 1) })}</span>
-              )}
+              {m !== "carbs" && <span className="block text-xs text-panel-ink-2 tabular-nums">{t("perKg", { value: n.dec(split[m].perKg, 1) })}</span>}
+              <span className="mt-2 block">
+                <PriorityTag macro={m} tone="panel" />
+              </span>
             </dd>
           </div>
         ))}
@@ -49,13 +50,32 @@ export function MacroSplit({ comp }: { comp: MacroComputation }) {
   );
 }
 
-/** Warnings about a split that leaves no carbs, or too little fat. */
+/** Rank in the priority order and whether the macro is essential: "1 · Essential". */
+export function PriorityTag({ macro, tone = "paper" }: { macro: Macro; tone?: "paper" | "panel" }) {
+  const t = useTranslations("Macros.priority");
+  const rank = MACRO_PRIORITY.indexOf(macro) + 1;
+  const essential = macro !== "carbs";
+  const border = tone === "panel" ? "border-panel-line" : "border-line";
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full border ${border} py-0.5 pr-2 pl-0.5 text-[0.6875rem] font-medium`}>
+      <span aria-hidden="true" className={`grid size-4 place-items-center rounded-full text-[0.625rem] font-semibold tabular-nums ${essential ? "bg-accent text-paper" : "bg-warm text-[#161514]"}`}>
+        {rank}
+      </span>
+      {essential ? t("essential") : t("flexible")}
+    </span>
+  );
+}
+
+/** Warnings about a goal too small for protein and fat, or too little fat. */
 export function MacroWarnings({ comp }: { comp: MacroComputation }) {
   const t = useTranslations("Macros.results");
   const n = useNumberFormat();
   return (
     <div role="status">
-      {comp.warnings.noCarbs && <p className="mt-5 rounded-[14px] border border-warm/50 bg-warm/10 p-3 text-sm text-panel-ink">{t("noCarbs")}</p>}
+      {comp.warnings.proteinCapped && <p className="mt-5 rounded-[14px] border border-warm/50 bg-warm/10 p-3 text-sm text-panel-ink">{t("proteinCapped")}</p>}
+      {comp.warnings.fatTrimmed && comp.fatTarget !== null && (
+        <p className="mt-5 rounded-[14px] border border-warm/50 bg-warm/10 p-3 text-sm text-panel-ink">{t("fatTrimmed", { target: n.kcal(comp.fatTarget) })}</p>
+      )}
       {comp.warnings.lowFat && comp.kg !== null && (
         <p className="mt-5 rounded-[14px] border border-warm/50 bg-warm/10 p-3 text-sm text-panel-ink">
           {t("lowFat", { grams: n.kcal(MIN_FAT_G_PER_KG * comp.kg) })}
@@ -68,7 +88,7 @@ export function MacroWarnings({ comp }: { comp: MacroComputation }) {
 /** The results panel of the macros page: the calorie goal and its split. */
 export function MacroResults({ state, comp }: { state: MacroState; comp: MacroComputation }) {
   const t = useTranslations("Macros.results");
-  const tf = useTranslations("Macros.fat.presets");
+  const tf = useTranslations("Macros.fat");
   const n = useNumberFormat();
   const headingId = useId();
   const { split } = comp;
@@ -79,7 +99,7 @@ export function MacroResults({ state, comp }: { state: MacroState; comp: MacroCo
         <h2 id={headingId} className="caps text-panel-ink-2">
           {t("heading")}
         </h2>
-        <span className="rounded-full border border-panel-line px-3 py-1 text-xs font-medium">{tf(`${state.fatPreset}.label`)}</span>
+        <span className="rounded-full border border-panel-line px-3 py-1 text-xs font-medium">{state.fatBy === "perKg" ? tf(`kgPresets.${state.fatKgPreset}.label`) : tf(`pctPresets.${state.fatPctPreset}.label`)}</span>
       </div>
 
       <p role="status" className="sr-only">

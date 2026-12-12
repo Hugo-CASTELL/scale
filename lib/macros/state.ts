@@ -1,5 +1,5 @@
 import type { UnitSystem } from "../tdee/units";
-import { FAT_PRESET_OPTIONS, PROTEIN_PRESET_OPTIONS, type FatPreset, type ProteinPreset } from "./constants";
+import { FAT_BY, FAT_KG_PRESET_OPTIONS, FAT_PCT_PRESET_OPTIONS, PROTEIN_PRESET_OPTIONS, type FatBy, type FatKgPreset, type FatPctPreset, type ProteinPreset } from "./constants";
 
 /** Where the calorie goal and body weight come from: the TDEE calculator's answers, or typed in here. */
 export type MacroSource = "calculator" | "manual";
@@ -17,7 +17,12 @@ export interface MacroState {
   proteinPreset: ProteinPreset;
   /** Grams per kg of body weight, used by the "custom" protein preset. */
   proteinPerKg: string;
-  fatPreset: FatPreset;
+  /** Fat per kg of body weight (the default), or as a share of calories. */
+  fatBy: FatBy;
+  fatKgPreset: FatKgPreset;
+  /** Grams per kg of body weight, used by the "custom" fat preset. */
+  fatPerKg: string;
+  fatPctPreset: FatPctPreset;
   /** Share of calories from fat (%), used by the "custom" diet style. */
   fatPct: string;
 }
@@ -30,7 +35,10 @@ export const DEFAULT_MACROS: MacroState = {
   weight: "",
   proteinPreset: "active",
   proteinPerKg: "1.6",
-  fatPreset: "balanced",
+  fatBy: "perKg",
+  fatKgPreset: "balanced",
+  fatPerKg: "1",
+  fatPctPreset: "balanced",
   fatPct: "30",
 };
 
@@ -50,7 +58,10 @@ export function hydrateMacros(raw: unknown): MacroState {
     weight: str("weight", d.weight),
     proteinPreset: oneOf(r.proteinPreset, PROTEIN_PRESET_OPTIONS, d.proteinPreset),
     proteinPerKg: str("proteinPerKg", d.proteinPerKg),
-    fatPreset: oneOf(r.fatPreset, FAT_PRESET_OPTIONS, d.fatPreset),
+    fatBy: oneOf(r.fatBy, FAT_BY, d.fatBy),
+    fatKgPreset: oneOf(r.fatKgPreset, FAT_KG_PRESET_OPTIONS, d.fatKgPreset),
+    fatPerKg: str("fatPerKg", d.fatPerKg),
+    fatPctPreset: oneOf(r.fatPctPreset, FAT_PCT_PRESET_OPTIONS, d.fatPctPreset),
     fatPct: str("fatPct", d.fatPct),
   };
 }

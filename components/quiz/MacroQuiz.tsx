@@ -7,7 +7,7 @@ import { useMacros } from "@/components/macros/useMacroState";
 import { RadioGroup } from "@/components/tdee/fields";
 import { useNumberFormat } from "@/components/tdee/useNumberFormat";
 import { Link } from "@/i18n/navigation";
-import { FAT_PRESETS, FAT_PRESET_IDS, PROTEIN_PRESETS, PROTEIN_PRESET_IDS } from "@/lib/macros/constants";
+import { FAT_KG_PRESETS, FAT_KG_PRESET_IDS, PROTEIN_PRESETS, PROTEIN_PRESET_IDS } from "@/lib/macros/constants";
 import { CHAPTERS, LAST_STEP, SLIDES, canAdvance, firstBlockedStep, type SlideId } from "@/lib/quiz/macros";
 import { BalanceArt, InfoSlide, PlateArt } from "./InfoSlide";
 import { DotList, QuizShell, SlideHeading, createStepStore } from "./QuizShell";
@@ -33,7 +33,7 @@ export function MacroQuiz() {
   const { state, update, comp } = useMacros();
 
   const primaryLabel = (id: SlideId) =>
-    id === "intro" ? t("getStarted") : id === "plate" ? t("letsGo") : id === "diet" ? t("seeSplit") : id === "result" ? t("keep") : tq("next");
+    id === "intro" ? t("getStarted") : id === "plate" ? t("letsGo") : id === "fat" ? t("seeSplit") : id === "result" ? t("keep") : tq("next");
 
   return (
     <QuizShell
@@ -112,24 +112,25 @@ export function MacroQuiz() {
               </>
             );
 
-          case "diet":
+          case "fat":
             return (
               <>
-                <SlideHeading headingRef={headingRef} title={t("diet.title")} body={t("diet.body")} />
+                <SlideHeading headingRef={headingRef} title={t("fat.title")} body={t("fat.body")} />
                 <div className="mt-8">
                   <RadioGroup
-                    legend={tm("fat.presetsLegend")}
+                    legend={tm("fat.legend")}
                     hideLegend
-                    name="fat-preset"
+                    name="fat-kg-preset"
                     variant="cards"
                     compact
-                    value={state.fatPreset}
-                    onChange={(fatPreset) => update((s) => ({ ...s, fatPreset }))}
-                    options={FAT_PRESET_IDS.map((id) => ({
+                    // A share of calories or a custom amount, set on the page, shows no preset as chosen.
+                    value={state.fatBy === "perKg" ? state.fatKgPreset : "custom"}
+                    onChange={(fatKgPreset) => update((s) => ({ ...s, fatBy: "perKg", fatKgPreset }))}
+                    options={FAT_KG_PRESET_IDS.map((id) => ({
                       value: id,
-                      label: tm(`fat.presets.${id}.label`),
-                      description: t(`diet.descriptions.${id}`),
-                      aside: tm("fat.pct", { value: FAT_PRESETS[id] }),
+                      label: tm(`fat.kgPresets.${id}.label`),
+                      description: t(`fat.descriptions.${id}`),
+                      aside: tm("fat.perKg", { value: n.dec(FAT_KG_PRESETS[id], 1) }),
                     }))}
                   />
                 </div>

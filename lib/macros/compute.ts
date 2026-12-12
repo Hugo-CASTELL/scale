@@ -1,7 +1,7 @@
 import { parseNumber, weightRange, type Computation, type FieldError } from "../tdee/compute";
 import type { TdeeState } from "../tdee/state";
 import { lbToKg, type UnitSystem } from "../tdee/units";
-import { FAT_PRESETS, KCAL_PER_G, MACRO_LIMITS, MIN_FAT_G_PER_KG, PROTEIN_PRESETS, type Macro } from "./constants";
+import { FAT_KG_PRESETS, FAT_PCT_PRESETS, KCAL_PER_G, MACRO_LIMITS, MIN_FAT_G_PER_KG, PROTEIN_PRESETS, type FatBy, type Macro } from "./constants";
 import type { MacroSource, MacroState } from "./state";
 
 /** The calculator's daily target and body weight, when its answers are complete. */
@@ -16,13 +16,15 @@ export function calculatorGoal(state: TdeeState, comp: Computation): CalculatorG
   return { kcal: comp.maintenance + comp.adjustment, kg: comp.body.kg, unit: state.unit };
 }
 
-export type MacroField = "kcal" | "weight" | "proteinPerKg" | "fatPct";
+export type MacroField = "kcal" | "weight" | "proteinPerKg" | "fatPerKg" | "fatPct";
 
 export interface MacroLine {
   grams: number;
   kcal: number;
   /** Share of the calorie goal, %. */
   pct: number;
+  /** Grams per kg of body weight. */
+  perKg: number;
 }
 
 export interface MacroComputation {
@@ -34,13 +36,23 @@ export interface MacroComputation {
   unit: UnitSystem;
   kcal: number | null;
   kg: number | null;
+  /** Protein setting, g/kg (null while a custom value is invalid). */
   proteinPerKg: number | null;
-  fatPct: number | null;
-  /** Protein, fat and carbs; null until the goal, the weight and the settings are valid. */
+  /** Fat setting: g/kg or % of calories depending on `fatBy` (null while a custom value is invalid). */
+  fatBy: FatBy;
+  fatSetting: number | null;
+  /** Grams of fat the setting asks for, before it is fitted into the goal. */
+  fatTarget: number | null;
+  /**
+   * Protein, fat and carbs, given out in that order: protein takes what it needs, fat what it
+   * needs of the rest, carbs what is left. Null until the goal, the weight and the settings are valid.
+   */
   split: Record<Macro, MacroLine> | null;
   warnings: {
-    /** Protein and fat already use up the whole goal: no room left for carbs. */
-    noCarbs: boolean;
+    /** Protein alone asks for more than the whole goal: it was cut to fit, nothing left for fat and carbs. */
+    proteinCapped: boolean;
+    /** Protein and fat ask for more than the goal: fat was cut to fit, nothing left for carbs. */
+    fatTrimmed: boolean;
     /** Fat under MIN_FAT_G_PER_KG. */
     lowFat: boolean;
   };
@@ -81,24 +93,41 @@ export function computeMacros(s: MacroState, calculator: CalculatorGoal | null):
 
   const proteinPerKg =
     s.proteinPreset === "custom" ? take("proteinPerKg", check(s.proteinPerKg, MACRO_LIMITS.proteinPerKg)) : PROTEIN_PRESETS[s.proteinPreset];
-  const fatPct = s.fatPreset === "custom" ? take("fatPct", check(s.fatPct, MACRO_LIMITS.fatPct)) : FAT_PRESETS[s.fatPreset];
+  const fatSetting =
+    s.fatBy === "perKg"
+      ? s.fatKgPreset === "custom"
+        ? take("fatPerKg", check(s.fatPerKg, MACRO_LIMITS.fatPerKg))
+        : FAT_KG_PRESETS[s.fatKgPreset]
+      : s.fatPctPreset === "custom"
+        ? take("fatPct", check(s.fatPct, MACRO_LIMITS.fatPct))
+        : FAT_PCT_PRESETS[s.fatPctPreset];
 
+  let fatTarget: number | null = null;
   let split: MacroComputation["split"] = null;
-  const warnings = { noCarbs: false, lowFat: false };
-  if (kcal !== null && kg !== null && proteinPerKg !== null && fatPct !== null) {
-    const proteinKcal = proteinPerKg * kg * KCAL_PER_G.protein;
-    const fatKcal = (kcal * fatPct) / 100;
-    const rest = kcal - proteinKcal - fatKcal;
-    const carbsKcal = Math.max(0, rest);
-    const line = (energy: number, perGram: number): MacroLine => ({ grams: energy / perGram, kcal: energy, pct: (energy / kcal) * 100 });
+  const warnings = { proteinCapped: false, fatTrimmed: false, lowFat: false };
+  if (kcal !== null && kg !== null && proteinPerKg !== null && fatSetting !== null) {
+    fatTarget = s.fatBy === "perKg" ? fatSetting * kg : (kcal * fatSetting) / 100 / KCAL_PER_G.fat;
+    // Priority order: each macro takes what it asks for from what the ones before it left.
+    const proteinWanted = proteinPerKg * kg * KCAL_PER_G.protein;
+    const proteinKcal = Math.min(proteinWanted, kcal);
+    const fatWanted = fatTarget * KCAL_PER_G.fat;
+    const fatKcal = Math.min(fatWanted, kcal - proteinKcal);
+    const carbsKcal = kcal - proteinKcal - fatKcal;
+    const line = (energy: number, perGram: number): MacroLine => ({
+      grams: energy / perGram,
+      kcal: energy,
+      pct: (energy / kcal) * 100,
+      perKg: energy / perGram / kg,
+    });
     split = {
       protein: line(proteinKcal, KCAL_PER_G.protein),
       fat: line(fatKcal, KCAL_PER_G.fat),
       carbs: line(carbsKcal, KCAL_PER_G.carbs),
     };
-    warnings.noCarbs = rest < 0;
+    warnings.proteinCapped = proteinKcal < proteinWanted;
+    warnings.fatTrimmed = !warnings.proteinCapped && fatKcal < fatWanted;
     warnings.lowFat = split.fat.grams < MIN_FAT_G_PER_KG * kg;
   }
 
-  return { errors, from, calculator, unit, kcal, kg, proteinPerKg, fatPct, split, warnings };
+  return { errors, from, calculator, unit, kcal, kg, proteinPerKg, fatBy: s.fatBy, fatSetting, fatTarget, split, warnings };
 }

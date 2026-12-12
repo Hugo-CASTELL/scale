@@ -167,18 +167,18 @@
       "body": "Cel kaloryczny decyduje, dokąd zmierza waga. To, z czego składają się te kalorie, decyduje, jak się czujesz po drodze: syty, silny i pełen energii.",
       "points": [
         "Gotowe w mniej niż minutę",
-        "Białko, tłuszcze i węglowodany w gramach",
+        "Najpierw białko i tłuszcze, węglowodany wypełniają resztę",
         "Oparte na Twoim własnym celu kalorycznym",
         "Łatwe do dopasowania później"
       ]
     },
     "plate": {
-      "title": "Najpierw białko, potem reszta",
-      "body": "Białko ustalamy na podstawie masy ciała, tłuszczom dajemy zdrową część, a węglowodany wypełniają resztę. Żaden produkt nie jest zakazany.",
+      "title": "Najpierw białko, potem tłuszcze, na końcu węglowodany",
+      "body": "Białko i tłuszcze są niezbędne: organizm nie wytworzy niektórych ich składników, więc idą pierwsze, dopasowane do Twojego ciała. Węglowodany to elastyczne paliwo, które wypełnia resztę.",
       "points": [
         "Białko chroni mięśnie i trzyma głód w ryzach",
-        "Tłuszcze wspierają hormony i dodają smaku",
-        "Węglowodany napędzają treningi i codzienną energię"
+        "Tłuszcze napędzają hormony i przenoszą witaminy A, D, E i K",
+        "Węglowodany napędzają treningi i dopasowują się do celu"
       ]
     },
     "calories": {
@@ -201,14 +201,13 @@
         "cutLifting": "Trening siłowy na redukcji, by zachować każdy gram mięśni"
       }
     },
-    "diet": {
-      "title": "Wybierz swój talerz",
-      "body": "Jedz tak, jak lubisz! Gdy białko się zgadza, proporcja tłuszczów i węglowodanów liczy się dużo mniej niż wytrwałość.",
+    "fat": {
+      "title": "Wybierz poziom tłuszczu",
+      "body": "Tłuszcze są niezbędne, więc dostają część dopasowaną do Twojego ciała, bez względu na kalorie. Około 1 g na kg pasuje większości osób.",
       "descriptions": {
-        "lowerFat": "Drużyna makaronu, ryżu i owoców",
-        "balanced": "Wszystkiego po trochu",
-        "lowerCarb": "Więcej jajek, orzechów i oliwy",
-        "keto": "Bardzo mało węglowodanów, głównie tłuszcze"
+        "lower": "Więcej miejsca na makaron, ryż i owoce",
+        "balanced": "Złoty środek dla większości osób",
+        "higher": "Więcej jajek, orzechów, sera i oliwy"
       }
     },
     "result": {
@@ -519,8 +518,18 @@
   "Macros": {
     "eyebrow": "Makro",
     "title": "Kalkulator makro",
-    "intro": "Podziel dzienny cel kaloryczny na białko, tłuszcze i węglowodany. Zacznij od gotowego ustawienia, a potem dopasuj wszystko.",
+    "intro": "Podziel dzienny cel kaloryczny na białko, tłuszcze i węglowodany, w tej kolejności: najpierw to, co niezbędne, a węglowodany wypełniają resztę. Zacznij od gotowego ustawienia, a potem dopasuj wszystko.",
     "disclaimer": "To punkty wyjścia dla zdrowych dorosłych, a nie porada medyczna. Jeśli chorujesz, jesteś w ciąży lub stosujesz dietę leczniczą, skonsultuj się ze specjalistą.",
+    "priority": {
+      "title": "Dlaczego ta kolejność",
+      "essential": "Niezbędne",
+      "flexible": "Elastyczne",
+      "items": {
+        "protein": "Organizm nie potrafi wytworzyć niektórych aminokwasów z białka. Białko chroni i buduje mięśnie, daje sytość i liczy się najbardziej, gdy jesz mniej.",
+        "fat": "Organizm nie wytworzy też niektórych kwasów tłuszczowych. Tłuszcze napędzają hormony i przenoszą witaminy A, D, E i K, więc dostają własną część zależną od masy ciała.",
+        "carbs": "Nie są niezbędne, ale to świetne paliwo do treningu i codziennej energii. Węglowodany biorą to, co zostaje, więc dopasowują się do celu."
+      }
+    },
     "goal": {
       "legend": "Cel kaloryczny",
       "info": "Makro dzieli cel kaloryczny: weź go z kalkulatora TDEE albo wpisz ten, którego już się trzymasz.",
@@ -538,7 +547,7 @@
     },
     "protein": {
       "legend": "Białko",
-      "info": "Białko jest pierwsze, na kg masy ciała: chroni i buduje mięśnie oraz daje sytość. Około 1,6 g/kg wystarcza większości aktywnych osób; do 2,2 g/kg pomaga zachować mięśnie na redukcji. Źródła: Morton RW i in. Br J Sports Med. 2018;52(6):376–384; Jäger R i in. J Int Soc Sports Nutr. 2017;14:20.",
+      "info": "Białko jest pierwsze, na kg masy ciała: jest niezbędne, chroni i buduje mięśnie oraz daje sytość. Około 1,6 g/kg wystarcza większości aktywnych osób; do 2,2 g/kg pomaga zachować mięśnie na redukcji. Źródła: Morton RW i in. Br J Sports Med. 2018;52(6):376–384; Jäger R i in. J Int Soc Sports Nutr. 2017;14:20.",
       "presetsLegend": "Poziom białka",
       "presets": {
         "baseline": {
@@ -567,10 +576,32 @@
       "perLb": "To {value} g na funt masy ciała."
     },
     "fat": {
-      "legend": "Tłuszcze i węglowodany",
-      "info": "Tłuszcze dostają część kalorii (20% lub więcej pasuje większości osób), a węglowodany wypełniają resztę. Wybierz styl, który lubisz: przy odpowiedniej ilości białka wyniki zależą od kalorii dużo bardziej niż od tego podziału. Źródło: Hall KD, Guo J. Gastroenterology. 2017;152(7):1718–1727.",
-      "presetsLegend": "Styl jedzenia",
-      "presets": {
+      "legend": "Tłuszcze",
+      "info": "Tłuszcze są drugie: są niezbędne dla hormonów, zdrowia komórek i witamin A, D, E i K. Ustalanie ich według masy ciała (około 1 g/kg) utrzymuje je na stałym poziomie bez względu na kalorie, więc na redukcji ich nie zabraknie. Poniżej 0,5 g/kg to za mało dla większości osób. Wolisz udział w kaloriach? Zmień metodę. Źródła: Helms ER i in. J Int Soc Sports Nutr. 2014;11:20; Whittaker J, Wu K. J Steroid Biochem Mol Biol. 2021;210:105878.",
+      "byLegend": "Ustal tłuszcze według",
+      "by": {
+        "perKg": "Masy ciała",
+        "percent": "Udziału w kaloriach"
+      },
+      "kgPresets": {
+        "lower": {
+          "label": "Mniej",
+          "description": "Więcej miejsca na węglowodany"
+        },
+        "balanced": {
+          "label": "Zrównoważony",
+          "description": "Około 1 g/kg, dobre dla większości"
+        },
+        "higher": {
+          "label": "Więcej",
+          "description": "Dla lubiących tłustsze jedzenie"
+        },
+        "custom": {
+          "label": "Własny",
+          "description": "Twoja własna ilość"
+        }
+      },
+      "pctPresets": {
         "lowerFat": {
           "label": "Mniej tłuszczu",
           "description": "Więcej miejsca na pieczywo, ryż i owoce"
@@ -592,9 +623,18 @@
           "description": "Twoja własna część tłuszczu"
         }
       },
+      "perKg": "{value} g/kg",
       "pct": "{value}% tłuszczu",
-      "custom": "Udział tłuszczu",
-      "carbsHint": "Węglowodany biorą resztę: {pct}% kalorii."
+      "customKg": "Tłuszcze na kg",
+      "customPct": "Udział tłuszczu",
+      "pctResult": "To {value} g/kg masy ciała."
+    },
+    "carbs": {
+      "legend": "Węglowodany",
+      "info": "Węglowodany są ostatnie: nie są niezbędne, ale napędzają treningi i codzienną energię. Dostają kalorie, które zostawiają białko i tłuszcze, więc zmiana celu przesuwa głównie węglowodany.",
+      "body": "Węglowodany wypełniają resztę celu: {grams} g dziennie, {pct}% kalorii.",
+      "incomplete": "Węglowodany wezmą to, co białko i tłuszcze zostawią z Twojego celu.",
+      "none": "Białko i tłuszcze zużywają cały cel, więc nie zostaje nic na węglowodany."
     },
     "results": {
       "heading": "Twoje makro",
@@ -611,13 +651,14 @@
       "detail": "{kcal} kcal · {pct}%",
       "perKg": "{value} g/kg",
       "split": "Podział kalorii",
-      "formula": "Białko: g/kg × masa ciała, 4 kcal na gram. Tłuszcze: udział × cel, 9 kcal na gram. Węglowodany: reszta, 4 kcal na gram.",
+      "formula": "Po kolei. Białko: g/kg × masa ciała, 4 kcal na gram. Tłuszcze: g/kg × masa ciała (lub udział × cel), 9 kcal na gram. Węglowodany: reszta, 4 kcal na gram.",
       "howLabel": "Jak to liczymy",
       "fromCalculator": "Z Twojego kalkulatora",
-      "noCarbs": "Białko i tłuszcze zużywają już cały cel, więc nie zostaje miejsca na węglowodany. Zmniejsz białko lub udział tłuszczu.",
-      "lowFat": "To mniej niż {grams} g tłuszczu dziennie (0,5 g/kg). Bardzo mało tłuszczu może zaburzyć gospodarkę hormonalną: większy udział jest bezpieczniejszy.",
+      "lowFat": "To mniej niż {grams} g tłuszczu dziennie (0,5 g/kg). Bardzo mało tłuszczu może zaburzyć gospodarkę hormonalną: celuj wyżej, jeśli możesz.",
       "mobile": "{protein} B · {fat} T · {carbs} W",
-      "mobileLabel": "Makro"
+      "mobileLabel": "Makro",
+      "proteinCapped": "Samo białko wymaga więcej niż cały cel, więc zostało przycięte i nie zostaje nic na tłuszcze ani węglowodany. Podnieś cel lub zmniejsz białko.",
+      "fatTrimmed": "Białko i tłuszcze wymagają więcej niż cel: tłuszcze przycięto z {target} g, a na węglowodany nic nie zostaje. Podnieś cel lub zmniejsz tłuszcze."
     }
   },
   "Auth": {

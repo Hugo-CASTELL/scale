@@ -167,18 +167,18 @@
       "body": "Votre objectif calorique décide où va la balance. Ce qui compose ces calories décide de comment vous vous sentez en chemin : rassasié, fort et plein d’énergie.",
       "points": [
         "Prêt en moins d’une minute",
-        "Protéines, lipides et glucides, en grammes",
+        "Protéines et lipides d’abord, les glucides complètent",
         "Construit sur votre propre objectif calorique",
         "Facile à ajuster ensuite"
       ]
     },
     "plate": {
-      "title": "Les protéines d’abord, puis le reste",
-      "body": "On fixe vos protéines selon votre poids, on donne aux lipides une part saine, et les glucides complètent. Aucun aliment n’est interdit.",
+      "title": "Les protéines, puis les lipides, puis les glucides",
+      "body": "Les protéines et les lipides sont essentiels : votre corps ne sait pas fabriquer certains de leurs composants, alors ils passent en premier, adaptés à votre corps. Les glucides sont votre carburant flexible et complètent le reste.",
       "points": [
         "Les protéines préservent vos muscles et calment la faim",
-        "Les lipides soutiennent vos hormones et donnent du goût",
-        "Les glucides alimentent vos entraînements et votre énergie au quotidien"
+        "Les lipides font tourner vos hormones et transportent les vitamines A, D, E et K",
+        "Les glucides alimentent vos entraînements et s’adaptent à votre objectif"
       ]
     },
     "calories": {
@@ -201,14 +201,13 @@
         "cutLifting": "Musculation pendant une perte de gras, pour garder chaque gramme de muscle"
       }
     },
-    "diet": {
-      "title": "Choisissez votre style d’assiette",
-      "body": "Mangez comme vous aimez ! Une fois les protéines couvertes, l’équilibre entre lipides et glucides compte bien moins que de tenir sur la durée.",
+    "fat": {
+      "title": "Choisissez votre niveau de lipides",
+      "body": "Les lipides sont essentiels : ils ont une part adaptée à votre corps, quelles que soient vos calories. Environ 1 g par kg convient à la plupart des gens.",
       "descriptions": {
-        "lowerFat": "Team pâtes, riz et fruits",
-        "balanced": "Un peu de tout",
-        "lowerCarb": "Plus d’œufs, de noix et d’huile d’olive",
-        "keto": "Très peu de glucides, surtout des lipides"
+        "lower": "Plus de place pour les pâtes, le riz et les fruits",
+        "balanced": "Le bon équilibre pour la plupart des gens",
+        "higher": "Plus d’œufs, de noix, de fromage et d’huile d’olive"
       }
     },
     "result": {
@@ -519,8 +518,18 @@
   "Macros": {
     "eyebrow": "Macros",
     "title": "Calculateur de macros",
-    "intro": "Répartissez un objectif calorique quotidien en protéines, lipides et glucides. Partez d’un préréglage, puis ajustez tout ce que vous voulez.",
+    "intro": "Répartissez un objectif calorique quotidien en protéines, lipides et glucides, dans cet ordre : l’essentiel d’abord, puis les glucides complètent. Partez d’un préréglage, puis ajustez tout ce que vous voulez.",
     "disclaimer": "Ce sont des points de départ pour des adultes en bonne santé, pas un avis médical. En cas de problème de santé, de grossesse ou de régime prescrit, demandez conseil à un professionnel.",
+    "priority": {
+      "title": "Pourquoi cet ordre",
+      "essential": "Essentiel",
+      "flexible": "Flexible",
+      "items": {
+        "protein": "Votre corps ne sait pas fabriquer certains acides aminés des protéines. Elles préservent et construisent le muscle, rassasient, et comptent encore plus quand vous mangez moins.",
+        "fat": "Votre corps ne sait pas non plus fabriquer certains acides gras. Les lipides font tourner vos hormones et transportent les vitamines A, D, E et K : ils ont donc leur propre part, selon votre poids.",
+        "carbs": "Pas essentiels, mais un excellent carburant pour l’entraînement et l’énergie du quotidien. Les glucides prennent ce qui reste et s’adaptent à votre objectif."
+      }
+    },
     "goal": {
       "legend": "Objectif calorique",
       "info": "Les macros répartissent un objectif calorique : prenez celui du calculateur de TDEE, ou saisissez celui que vous suivez déjà.",
@@ -538,7 +547,7 @@
     },
     "protein": {
       "legend": "Protéines",
-      "info": "Les protéines passent en premier, par kg de poids du corps : elles préservent et construisent le muscle et rassasient. Environ 1,6 g/kg couvre la plupart des personnes actives ; jusqu’à 2,2 g/kg aide à garder le muscle pendant une perte de gras. Sources : Morton RW et al. Br J Sports Med. 2018;52(6):376–384 ; Jäger R et al. J Int Soc Sports Nutr. 2017;14:20.",
+      "info": "Les protéines passent en premier, par kg de poids du corps : elles sont essentielles, préservent et construisent le muscle, et rassasient. Environ 1,6 g/kg couvre la plupart des personnes actives ; jusqu’à 2,2 g/kg aide à garder le muscle pendant une perte de gras. Sources : Morton RW et al. Br J Sports Med. 2018;52(6):376–384 ; Jäger R et al. J Int Soc Sports Nutr. 2017;14:20.",
       "presetsLegend": "Niveau de protéines",
       "presets": {
         "baseline": {
@@ -567,10 +576,32 @@
       "perLb": "Soit {value} g par livre de poids du corps."
     },
     "fat": {
-      "legend": "Lipides et glucides",
-      "info": "Les lipides prennent une part de vos calories (20 % ou plus convient à la plupart des gens) et les glucides complètent. Choisissez le style qui vous plaît : avec assez de protéines, les résultats dépendent bien plus des calories que de cette répartition. Source : Hall KD, Guo J. Gastroenterology. 2017;152(7):1718–1727.",
-      "presetsLegend": "Style d’alimentation",
-      "presets": {
+      "legend": "Lipides",
+      "info": "Les lipides passent en deuxième : ils sont essentiels aux hormones, à la santé des cellules et aux vitamines A, D, E et K. Les fixer selon le poids (environ 1 g/kg) les garde stables quelles que soient vos calories, pour ne pas en manquer pendant une sèche. Sous 0,5 g/kg, c’est trop bas pour la plupart des gens. Vous préférez une part des calories ? Changez de méthode. Sources : Helms ER et al. J Int Soc Sports Nutr. 2014;11:20 ; Whittaker J, Wu K. J Steroid Biochem Mol Biol. 2021;210:105878.",
+      "byLegend": "Fixer les lipides selon",
+      "by": {
+        "perKg": "Le poids du corps",
+        "percent": "Une part des calories"
+      },
+      "kgPresets": {
+        "lower": {
+          "label": "Modéré",
+          "description": "Plus de place pour les glucides"
+        },
+        "balanced": {
+          "label": "Équilibré",
+          "description": "Environ 1 g/kg, idéal pour la plupart"
+        },
+        "higher": {
+          "label": "Généreux",
+          "description": "Pour qui aime les aliments plus gras"
+        },
+        "custom": {
+          "label": "Personnalisé",
+          "description": "Votre propre quantité"
+        }
+      },
+      "pctPresets": {
         "lowerFat": {
           "label": "Moins de lipides",
           "description": "Plus de place pour le pain, le riz et les fruits"
@@ -592,9 +623,18 @@
           "description": "Votre propre part de lipides"
         }
       },
+      "perKg": "{value} g/kg",
       "pct": "{value} % lipides",
-      "custom": "Part de lipides",
-      "carbsHint": "Les glucides prennent le reste : {pct} % de vos calories."
+      "customKg": "Lipides par kg",
+      "customPct": "Part de lipides",
+      "pctResult": "Soit {value} g/kg de poids du corps."
+    },
+    "carbs": {
+      "legend": "Glucides",
+      "info": "Les glucides passent en dernier : ils ne sont pas essentiels, mais ils alimentent vos entraînements et votre énergie au quotidien. Ils reçoivent les calories que les protéines et les lipides laissent : changer d’objectif fait surtout varier vos glucides.",
+      "body": "Les glucides complètent votre objectif : {grams} g par jour, {pct} % de vos calories.",
+      "incomplete": "Les glucides prendront ce que les protéines et les lipides laissent de votre objectif.",
+      "none": "Les protéines et les lipides utilisent tout votre objectif : il ne reste pas de glucides."
     },
     "results": {
       "heading": "Vos macros",
@@ -611,13 +651,14 @@
       "detail": "{kcal} kcal · {pct} %",
       "perKg": "{value} g/kg",
       "split": "Répartition des calories",
-      "formula": "Protéines : g/kg × poids, 4 kcal par gramme. Lipides : part × objectif, 9 kcal par gramme. Glucides : le reste, 4 kcal par gramme.",
+      "formula": "Dans l’ordre. Protéines : g/kg × poids, 4 kcal par gramme. Lipides : g/kg × poids (ou part × objectif), 9 kcal par gramme. Glucides : le reste, 4 kcal par gramme.",
       "howLabel": "Méthode de calcul",
       "fromCalculator": "Depuis votre calculateur",
-      "noCarbs": "Les protéines et les lipides utilisent déjà tout votre objectif : il ne reste rien pour les glucides. Baissez les protéines ou la part de lipides.",
-      "lowFat": "Cela fait moins de {grams} g de lipides par jour (0,5 g/kg). Trop peu de lipides peut perturber l’équilibre hormonal : une part plus élevée est plus sûre.",
+      "lowFat": "Cela fait moins de {grams} g de lipides par jour (0,5 g/kg). Trop peu de lipides peut perturber l’équilibre hormonal : visez plus haut si vous le pouvez.",
       "mobile": "{protein} P · {fat} L · {carbs} G",
-      "mobileLabel": "Macros"
+      "mobileLabel": "Macros",
+      "proteinCapped": "Vos protéines demandent à elles seules plus que tout votre objectif : elles ont été réduites, sans rien laisser aux lipides ni aux glucides. Augmentez l’objectif ou baissez les protéines.",
+      "fatTrimmed": "Les protéines et les lipides demandent plus que votre objectif : les lipides ont été réduits par rapport à {target} g, et il ne reste rien pour les glucides. Augmentez l’objectif ou baissez les lipides."
     }
   },
   "Auth": {

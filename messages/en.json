@@ -167,18 +167,18 @@
       "body": "Your calorie goal decides where the scale goes whereas calories defines how you feel on the way: full, strong and fueled.",
       "points": [
         "Ready in under a minute",
+        "Protein and fat first, carbs fill the rest",
         "Built on your own calorie goal",
-        "Protein, fat and carbs, in grams",
         "Easy to tweak afterwards"
       ]
     },
     "plate": {
-      "title": "Protein first, fat second, carbs fill the gap",
-      "body": "We set your protein from your body weight, give fat a healthy share, and let carbs fill the gap. No food is off limits.",
+      "title": "Protein first, fat second, carbs last",
+      "body": "Protein and fat are essential: your body can’t make some of their building blocks, so they come first, sized to your body. Carbs are your flexible fuel and fill whatever is left.",
       "points": [
         "Protein keeps your muscle and your appetite in check",
-        "Fat supports your hormones and makes food taste great",
-        "Carbs fuel your workouts and your everyday energy"
+        "Fat runs your hormones and carries vitamins A, D, E and K",
+        "Carbs fuel your workouts and flex with your goal"
       ]
     },
     "calories": {
@@ -201,14 +201,13 @@
         "cutLifting": "Lifting while losing fat, to keep every bit of muscle"
       }
     },
-    "diet": {
-      "title": "Pick your kind of plate",
-      "body": "Eat the way you enjoy! Once protein is covered, the mix of fat and carbs matters far less than sticking with it.",
+    "fat": {
+      "title": "Choose your fat level",
+      "body": "Fat is essential, so it gets a share sized to your body, whatever your calories. About 1 g per kg suits most people.",
       "descriptions": {
-        "lowerFat": "Team pasta, rice and fruit",
-        "balanced": "A little bit of everything",
-        "lowerCarb": "More eggs, nuts and olive oil",
-        "keto": "Very low carb, mostly fat"
+        "lower": "More room for pasta, rice and fruit",
+        "balanced": "The sweet spot for most people",
+        "higher": "More eggs, nuts, cheese and olive oil"
       }
     },
     "result": {
@@ -519,8 +518,18 @@
   "Macros": {
     "eyebrow": "Macros",
     "title": "Macro calculator",
-    "intro": "Split a daily calorie goal into protein, fat and carbs. Start from a preset, then tweak anything.",
+    "intro": "Split a daily calorie goal into protein, fat and carbs, in that order: the essentials first, then carbs fill the rest. Start from a preset, then tweak anything.",
     "disclaimer": "These are starting points for healthy adults, not medical advice. If you have a medical condition, are pregnant or follow a clinical diet, ask a professional.",
+    "priority": {
+      "title": "Why this order",
+      "essential": "Essential",
+      "flexible": "Flexible",
+      "items": {
+        "protein": "Your body can’t make some of the amino acids in protein. It keeps and builds muscle, keeps you full, and matters most when you eat less.",
+        "fat": "Your body can’t make some fatty acids either. Fat runs your hormones and carries vitamins A, D, E and K, so it gets its own share from your body weight.",
+        "carbs": "Not essential, but great fuel for training and daily energy. Carbs take whatever is left, so they flex with your goal."
+      }
+    },
     "goal": {
       "legend": "Calorie goal",
       "info": "Macros share out a calorie goal: take it from the TDEE calculator, or type in the one you already follow.",
@@ -538,7 +547,7 @@
     },
     "protein": {
       "legend": "Protein",
-      "info": "Protein comes first, per kg of body weight: it keeps and builds muscle and keeps you full. About 1.6 g/kg covers most active people; up to 2.2 g/kg helps keep muscle while losing fat. Sources: Morton RW et al. Br J Sports Med. 2018;52(6):376–384; Jäger R et al. J Int Soc Sports Nutr. 2017;14:20.",
+      "info": "Protein comes first, per kg of body weight: it is essential, keeps and builds muscle, and keeps you full. About 1.6 g/kg covers most active people; up to 2.2 g/kg helps keep muscle while losing fat. Sources: Morton RW et al. Br J Sports Med. 2018;52(6):376–384; Jäger R et al. J Int Soc Sports Nutr. 2017;14:20.",
       "presetsLegend": "Protein level",
       "presets": {
         "baseline": {
@@ -567,10 +576,32 @@
       "perLb": "That is {value} g per lb of body weight."
     },
     "fat": {
-      "legend": "Fat and carbs",
-      "info": "Fat takes a share of your calories (20% or more suits most people) and carbs fill the rest. Pick the style you enjoy: with enough protein, results depend on calories far more than on this split. Source: Hall KD, Guo J. Gastroenterology. 2017;152(7):1718–1727.",
-      "presetsLegend": "Diet style",
-      "presets": {
+      "legend": "Fat",
+      "info": "Fat comes second: it is essential for hormones, cell health and the vitamins A, D, E and K. Setting it from body weight (about 1 g/kg) keeps it steady whatever your calories, so a cut doesn’t starve you of fat. Below 0.5 g/kg is too low for most people. Prefer a share of calories? Switch the method. Sources: Helms ER et al. J Int Soc Sports Nutr. 2014;11:20; Whittaker J, Wu K. J Steroid Biochem Mol Biol. 2021;210:105878.",
+      "byLegend": "Set fat by",
+      "by": {
+        "perKg": "Body weight",
+        "percent": "Share of calories"
+      },
+      "kgPresets": {
+        "lower": {
+          "label": "Lower",
+          "description": "More room left for carbs"
+        },
+        "balanced": {
+          "label": "Balanced",
+          "description": "About 1 g/kg, right for most people"
+        },
+        "higher": {
+          "label": "Higher",
+          "description": "For those who enjoy fattier foods"
+        },
+        "custom": {
+          "label": "Custom",
+          "description": "Your own amount"
+        }
+      },
+      "pctPresets": {
         "lowerFat": {
           "label": "Lower fat",
           "description": "More room for bread, rice and fruit"
@@ -592,9 +623,18 @@
           "description": "Your own fat share"
         }
       },
+      "perKg": "{value} g/kg",
       "pct": "{value} % fat",
-      "custom": "Fat share",
-      "carbsHint": "Carbs take what is left: {pct} % of your calories."
+      "customKg": "Fat per kg",
+      "customPct": "Fat share",
+      "pctResult": "That is {value} g/kg of body weight."
+    },
+    "carbs": {
+      "legend": "Carbs",
+      "info": "Carbs come last: they are not essential, but they fuel your training and everyday energy. They get the calories that protein and fat leave, so changing your goal mostly moves your carbs.",
+      "body": "Carbs fill the rest of your goal: {grams} g a day, {pct} % of your calories.",
+      "incomplete": "Carbs will take whatever protein and fat leave of your goal.",
+      "none": "Protein and fat use up your whole goal, so there are no carbs left."
     },
     "results": {
       "heading": "Your macros",
@@ -611,13 +651,14 @@
       "detail": "{kcal} kcal · {pct} %",
       "perKg": "{value} g/kg",
       "split": "Calorie split",
-      "formula": "Protein: g/kg × weight, 4 kcal per gram. Fat: share × goal, 9 kcal per gram. Carbs: what is left, 4 kcal per gram.",
+      "formula": "In order. Protein: g/kg × weight, 4 kcal per gram. Fat: g/kg × weight (or share × goal), 9 kcal per gram. Carbs: what is left, 4 kcal per gram.",
       "howLabel": "How it is calculated",
       "fromCalculator": "From your calculator",
-      "noCarbs": "Protein and fat already use up your whole goal, so there is no room left for carbs. Lower the protein or the fat share.",
-      "lowFat": "That is under {grams} g of fat a day (0.5 g/kg). Very low fat can upset hormone health: a higher share is safer.",
+      "lowFat": "That is under {grams} g of fat a day (0.5 g/kg). Very low fat can upset hormone health: aim higher if you can.",
       "mobile": "{protein} P · {fat} F · {carbs} C",
-      "mobileLabel": "Macros"
+      "mobileLabel": "Macros",
+      "proteinCapped": "Your protein alone asks for more than your whole goal, so it was cut to fit, with nothing left for fat and carbs. Raise the goal or lower the protein.",
+      "fatTrimmed": "Protein and fat ask for more than your goal: fat was cut from {target} g to fit, and there is nothing left for carbs. Raise the goal or lower the fat."
     }
   },
   "Auth": {

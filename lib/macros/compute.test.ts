@@ -16,17 +16,26 @@ describe("computeMacros", () => {
     expect(c.errors).toEqual({});
   });
 
-  it("splits a goal: protein per kg, fat as a share, carbs the rest", () => {
+  it("gives out protein, then fat per kg, then carbs with the rest", () => {
     const c = computeMacros(manual, null);
-    // active: 1.6 g/kg × 70 kg = 112 g; balanced: 30 % of 2000 = 600 kcal.
+    // active: 1.6 g/kg × 70 kg = 112 g; balanced fat: 1 g/kg × 70 kg = 70 g.
     expect(c.split!.protein.grams).toBeCloseTo(112);
     expect(c.split!.protein.kcal).toBeCloseTo(448);
-    expect(c.split!.fat.kcal).toBeCloseTo(600);
-    expect(c.split!.fat.grams).toBeCloseTo(600 / 9);
-    expect(c.split!.carbs.kcal).toBeCloseTo(2000 - 448 - 600);
-    expect(c.split!.carbs.grams).toBeCloseTo((2000 - 448 - 600) / 4);
+    expect(c.split!.fat.grams).toBeCloseTo(70);
+    expect(c.split!.fat.kcal).toBeCloseTo(630);
+    expect(c.split!.fat.perKg).toBeCloseTo(1);
+    expect(c.split!.carbs.kcal).toBeCloseTo(2000 - 448 - 630);
+    expect(c.split!.carbs.grams).toBeCloseTo((2000 - 448 - 630) / 4);
     const total = c.split!.protein.pct + c.split!.fat.pct + c.split!.carbs.pct;
     expect(total).toBeCloseTo(100);
+  });
+
+  it("can set fat as a share of calories instead", () => {
+    const c = computeMacros({ ...manual, fatBy: "percent" }, null);
+    // balanced diet style: 30 % of 2000 = 600 kcal.
+    expect(c.fatSetting).toBe(30);
+    expect(c.split!.fat.kcal).toBeCloseTo(600);
+    expect(c.split!.carbs.kcal).toBeCloseTo(2000 - 448 - 600);
   });
 
   it("uses the calculator when it is complete, and falls back to manual otherwise", () => {
@@ -51,22 +60,39 @@ describe("computeMacros", () => {
   });
 
   it("uses custom values only with the custom presets", () => {
-    const c = computeMacros({ ...manual, proteinPreset: "custom", proteinPerKg: "2", fatPreset: "custom", fatPct: "25" }, null);
+    const c = computeMacros({ ...manual, proteinPreset: "custom", proteinPerKg: "2", fatKgPreset: "custom", fatPerKg: "0.8" }, null);
     expect(c.proteinPerKg).toBe(2);
-    expect(c.fatPct).toBe(25);
+    expect(c.fatSetting).toBe(0.8);
+    const pct = computeMacros({ ...manual, fatBy: "percent", fatPctPreset: "custom", fatPct: "25" }, null);
+    expect(pct.fatSetting).toBe(25);
+    // A custom value of the other fat mode is not checked.
+    expect(computeMacros({ ...manual, fatPctPreset: "custom", fatPct: "abc" }, null).errors).toEqual({});
     const bad = computeMacros({ ...manual, proteinPreset: "custom", proteinPerKg: "9" }, null);
     expect(bad.errors.proteinPerKg).toBeDefined();
     expect(bad.split).toBeNull();
     expect(computeMacros({ ...manual, proteinPerKg: "9" }, null).errors).toEqual({});
   });
 
-  it("flags a split without room for carbs, and too little fat", () => {
-    const keto = computeMacros({ ...manual, kcal: "1200", proteinPreset: "cutLifting", fatPreset: "keto" }, null);
-    expect(keto.warnings.noCarbs).toBe(true);
-    expect(keto.split!.carbs.grams).toBe(0);
-    const lowFat = computeMacros({ ...manual, kcal: "1200", weight: "120", fatPreset: "lowerFat" }, null);
+  it("cuts fat, then protein, when the goal is too small for them", () => {
+    // 1200 kcal, 70 kg: protein 2.2 g/kg = 616 kcal, fat 1.3 g/kg = 819 kcal > 584 left.
+    const tight = computeMacros({ ...manual, kcal: "1200", proteinPreset: "cutLifting", fatKgPreset: "higher" }, null);
+    expect(tight.warnings).toMatchObject({ fatTrimmed: true, proteinCapped: false });
+    expect(tight.split!.protein.kcal).toBeCloseTo(616);
+    expect(tight.split!.fat.kcal).toBeCloseTo(1200 - 616);
+    expect(tight.split!.carbs.grams).toBeCloseTo(0);
+    expect(tight.fatTarget).toBeCloseTo(91);
+    // 300 kg at 3.3 g/kg asks for 3960 kcal of protein alone.
+    const over = computeMacros({ ...manual, kcal: "1500", weight: "300", proteinPreset: "custom", proteinPerKg: "3.3" }, null);
+    expect(over.warnings.proteinCapped).toBe(true);
+    expect(over.warnings.fatTrimmed).toBe(false);
+    expect(over.split!.protein.kcal).toBeCloseTo(1500);
+    expect(over.split!.fat.kcal).toBe(0);
+  });
+
+  it("flags too little fat", () => {
+    const lowFat = computeMacros({ ...manual, kcal: "1200", weight: "120", fatBy: "percent", fatPctPreset: "lowerFat" }, null);
     expect(lowFat.warnings.lowFat).toBe(true);
-    expect(computeMacros(manual, null).warnings).toEqual({ noCarbs: false, lowFat: false });
+    expect(computeMacros(manual, null).warnings).toEqual({ proteinCapped: false, fatTrimmed: false, lowFat: false });
   });
 
   it("rejects goals out of range", () => {
@@ -79,7 +105,7 @@ describe("hydrateMacros", () => {
   it("drops malformed values", () => {
     expect(hydrateMacros(null)).toEqual(DEFAULT_MACROS);
     expect(hydrateMacros({ v: 2 })).toEqual(DEFAULT_MACROS);
-    const h = hydrateMacros({ v: 1, source: "nope", proteinPreset: "strength", fatPreset: 3, kcal: "2100" });
-    expect(h).toEqual({ ...DEFAULT_MACROS, proteinPreset: "strength", kcal: "2100" });
+    const h = hydrateMacros({ v: 1, source: "nope", proteinPreset: "strength", fatBy: "grams", fatKgPreset: 3, fatPctPreset: "keto", kcal: "2100" });
+    expect(h).toEqual({ ...DEFAULT_MACROS, proteinPreset: "strength", fatPctPreset: "keto", kcal: "2100" });
   });
 });
