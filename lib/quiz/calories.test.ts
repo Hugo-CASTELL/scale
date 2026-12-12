@@ -10,7 +10,7 @@ const indexOf = (id: SlideId) => SLIDES.findIndex((s) => s.id === id);
 
 describe("canAdvance", () => {
   it("never blocks info and choice slides", () => {
-    for (const id of ["intro", "why", "custom", "units", "sex", "account"] as const) expect(can(id, DEFAULT_STATE)).toBe(true);
+    for (const id of ["intro", "math", "tips", "units", "sex", "account"] as const) expect(can(id, DEFAULT_STATE)).toBe(true);
   });
 
   it("requires each body field to be filled and valid", () => {

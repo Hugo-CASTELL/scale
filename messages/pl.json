@@ -7,7 +7,7 @@
     "dashboardTitle": "Panel",
     "dashboardDescription": "Twój przypięty cel kaloryczny i jego historia.",
     "calorieQuizTitle": "Quiz celu kalorycznego",
-    "calorieQuizDescription": "Poznaj swój dzienny cel kaloryczny w minutę: dlaczego to działa, kilka pytań i Twój pierwszy cel.",
+    "calorieQuizDescription": "Poznaj swój dzienny cel kaloryczny w minutę: jak go liczymy, siedem szybkich pytań i Twój cel.",
     "macroQuizTitle": "Quiz makro",
     "macroQuizDescription": "Podziel swój cel kaloryczny na białko, tłuszcze i węglowodany w mniej niż minutę: kilka pytań i Twoje dzienne makro.",
     "macrosTitle": "Kalkulator makro",
@@ -48,7 +48,7 @@
   "CalorieQuiz": {
     "eyebrow": "Quiz celu kalorycznego",
     "chapters": {
-      "why": "Dlaczego to działa",
+      "why": "Jak to działa",
       "you": "O Tobie",
       "target": "Twój cel"
     },
@@ -57,34 +57,33 @@
     "seeTarget": "Pokaż mój cel",
     "keep": "Zachowaj ten cel",
     "intro": {
-      "title": "Skup się na życiu, nie na liczeniu",
-      "body": "Odżywianie potrafi przytłoczyć. Stworzyliśmy te narzędzia, żeby liczyły za Ciebie, a Ty mógł(-a) cieszyć się życiem bez rezygnowania ze swoich celów.",
+      "title": "Jedna liczba, by osiągnąć cel",
+      "body": "Ten quiz wylicza, ile kalorii jeść każdego dnia, by schudnąć, utrzymać lub przybrać na wadze w wybranym tempie. Siedem szybkich pytań, około minuty.",
       "points": [
-        "Gotowe w około minutę",
-        "Jeden dzienny cel kaloryczny",
-        "Dopasowane do Ciebie, Twojego ciała i aktywności",
-        "Wskazówki, jak trzymać się celu i dostosowywać go z czasem",
-        "Praktyczne sposoby, by nie zboczyć z kursu, gdy życie się dzieje"
+        "Ile spalasz w spoczynku, na podstawie płci, wieku, wzrostu i masy ciała",
+        "Ile spalasz w ruchu, na podstawie aktywności lub dziennych kroków",
+        "Twoje tempo, odjęte lub dodane, by osiągnąć cel",
+        "Na końcu jeden dzienny cel, z pokazanym każdym krokiem"
       ]
     },
-    "why": {
-      "title": "Dlaczego to działa",
-      "body": "Waga zależy od bilansu energetycznego w skali tygodni, nie dni — i nie ma jednego celu dla wszystkich. Na podstawie Twojego ciała, aktywności, celu i preferencji Scale tworzy spersonalizowany plan, który pomoże Ci się go trzymać.",
+    "math": {
+      "title": "Jak to liczymy",
+      "body": "Twój cel to spalanie w spoczynku pomnożone przez poziom aktywności, plus lub minus Twoje tempo. Spoczynek szacujemy równaniem Mifflin-St Jeor, najdokładniejszym dla większości dorosłych.",
       "points": [
-        "Sprawdzone wzory, każdy krok widoczny",
-        "Przejrzyste obliczenia, żadnych ukrytych algorytmów",
-        "Twoje tempo, Twoje założenia, Twoje korekty",
-        "Zboczyłeś(-aś) z kursu? Praktyczne wskazówki, jak wrócić, bez poczucia winy"
+        "Spoczynek: około 60–70% tego, co spalasz w ciągu dnia",
+        "Aktywność: praca, spacery i treningi ponad to",
+        "Tempo: około 7700 kcal na kg, rozłożone na cały tydzień",
+        "Bezpiecznik ogranicza deficyt lub nadwyżkę do 25% zapotrzebowania"
       ]
     },
-    "custom": {
-      "title": "Po Twojemu",
-      "body": "Zacznij prosto już dziś i zmieniaj, kiedy chcesz. Scale ma być Twoim osobistym pomocnikiem, a nie kolejnym sztywnym regulaminem.",
+    "tips": {
+      "title": "Kilka wskazówek na start",
+      "body": "Dobre odpowiedzi to dobry szacunek. Oto, o czym warto pamiętać.",
       "points": [
-        "System metryczny lub imperialny — jak Ci wygodniej",
-        "Aktywność według stylu życia, liczby kroków lub każdego treningu",
-        "Opcjonalnie poziom tkanki tłuszczowej dla jeszcze dokładniejszych obliczeń",
-        "Sześć gotowych temp albo własne tempo zmian"
+        "Wystarczy dzisiejsza waga, najlepiej zmierzona rano",
+        "Wlicz w aktywność pracę, spacery i treningi; w razie wątpliwości wybierz niższy poziom",
+        "Znasz swoje kroki? Aplikacja zdrowia w telefonie pokazuje średnią tygodniową",
+        "To punkt wyjścia: śledź wagę przez 2–3 tygodnie, potem dostosuj"
       ]
     },
     "units": {

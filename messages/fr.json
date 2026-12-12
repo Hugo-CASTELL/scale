@@ -7,7 +7,7 @@
     "dashboardTitle": "Tableau de bord",
     "dashboardDescription": "Votre objectif calorique épinglé et son historique.",
     "calorieQuizTitle": "Quiz objectif calorique",
-    "calorieQuizDescription": "Trouvez votre objectif calorique quotidien en une minute : pourquoi ça marche, quelques questions et votre premier objectif.",
+    "calorieQuizDescription": "Trouvez votre objectif calorique quotidien en une minute : comment il se calcule, sept questions rapides et votre objectif.",
     "macroQuizTitle": "Quiz macros",
     "macroQuizDescription": "Répartissez votre objectif calorique en protéines, lipides et glucides en moins d’une minute : quelques questions, et vos macros du jour.",
     "macrosTitle": "Calculateur de macros",
@@ -48,7 +48,7 @@
   "CalorieQuiz": {
     "eyebrow": "Quiz objectif calorique",
     "chapters": {
-      "why": "Pourquoi ça marche",
+      "why": "Comment ça marche",
       "you": "À propos de vous",
       "target": "Votre objectif"
     },
@@ -57,34 +57,33 @@
     "seeTarget": "Voir mon objectif",
     "keep": "Garder cet objectif",
     "intro": {
-      "title": "Concentrez-vous sur votre vie, pas sur les calculs",
-      "body": "La nutrition peut vite paraître compliquée. On a conçu ces outils pour faire les calculs à votre place, afin que vous profitiez pleinement de votre vie sans sacrifier vos objectifs.",
+      "title": "Un seul chiffre pour atteindre votre objectif",
+      "body": "Ce quiz calcule combien de calories manger chaque jour pour perdre, garder ou prendre du poids au rythme que vous choisissez. Sept questions rapides, une minute environ.",
       "points": [
-        "Prêt en une minute environ",
-        "Un seul objectif calorique quotidien",
-        "Adapté à vous, à votre corps et à votre activité",
-        "Des repères pour suivre votre objectif et l’ajuster au fil du temps",
-        "Des conseils concrets pour garder le cap quoi qu’il arrive"
+        "Ce que vous brûlez au repos, d’après votre sexe, votre âge, votre taille et votre poids",
+        "Ce que vous brûlez en bougeant, d’après votre activité ou vos pas quotidiens",
+        "Votre rythme, retiré ou ajouté pour atteindre votre objectif",
+        "Un objectif quotidien à la fin, avec chaque étape affichée"
       ]
     },
-    "why": {
-      "title": "Pourquoi ça marche",
-      "body": "Le poids suit la balance énergétique sur plusieurs semaines, pas sur une journée — et aucun objectif unique ne convient à tout le monde. À partir de votre corps, de votre activité, de votre but et de vos préférences, Scale bâtit un plan sur mesure pour vous aider à tenir la distance.",
+    "math": {
+      "title": "Comment on le calcule",
+      "body": "Votre objectif, c’est ce que vous brûlez au repos, multiplié par votre niveau d’activité, plus ou moins votre rythme. Le repos est estimé avec l’équation de Mifflin-St Jeor, la plus fiable pour la plupart des adultes.",
       "points": [
-        "Des formules éprouvées, chaque étape affichée",
-        "Des calculs transparents, sans algorithme caché",
-        "Votre propre rythme, votre propre allure, vos propres ajustements",
-        "Un écart de route ? Des conseils concrets pour rectifier le tir sans culpabilité"
+        "Le repos : environ 60 à 70 % de ce que vous brûlez en une journée",
+        "L’activité : votre travail, vos marches et vos séances en plus",
+        "Le rythme : environ 7 700 kcal par kg, réparties sur la semaine",
+        "Un garde-fou limite tout déficit ou surplus à 25 % de la maintenance"
       ]
     },
-    "custom": {
-      "title": "À votre façon",
-      "body": "Commencez simplement aujourd’hui, ajustez quand vous le souhaitez. On a pensé Scale comme un compagnon de route, pas comme un énième règlement strict.",
+    "tips": {
+      "title": "Quelques conseils avant de commencer",
+      "body": "De bonnes réponses font une bonne estimation. Voici quoi garder en tête.",
       "points": [
-        "Métrique ou impérial — ce qui vous parle le plus",
-        "Suivez votre activité selon votre mode de vie, vos pas quotidiens ou chaque séance",
-        "Masse grasse facultative pour des calculs encore plus fins",
-        "Six rythmes intégrés, ou votre propre rythme sur mesure"
+        "Le poids du jour suffit, idéalement pesé le matin",
+        "Comptez votre travail, vos marches et vos séances dans votre activité ; dans le doute, choisissez le niveau inférieur",
+        "Vos pas ? L’app santé de votre téléphone donne une moyenne hebdomadaire",
+        "C’est un point de départ : suivez votre poids 2 à 3 semaines, puis ajustez"
       ]
     },
     "units": {

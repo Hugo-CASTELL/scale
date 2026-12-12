@@ -23,7 +23,8 @@ function toQuickMode(s: TdeeState): TdeeState {
   return { ...s, mode: "quick", useBodyFat: false, useOverride: false, goalPreset: s.goalPreset === "custom" ? "maintain" : s.goalPreset };
 }
 
-const ART = { intro: BalanceArt, why: TrendArt, custom: TuneArt };
+/** The target reached, the energy balance behind it, the settings to get right. */
+const ART = { intro: TrendArt, math: BalanceArt, tips: TuneArt };
 
 /**
  * The calorie goal quiz, for visitors. `status` is the unresolved session read, so this renders
@@ -48,7 +49,7 @@ function Slides({ providers }: { providers: CalorieQuizStatus["providers"] }) {
   const comp = useMemo(() => compute(state), [state]);
 
   const primaryLabel = (id: SlideId) =>
-    id === "intro" ? t("getStarted") : id === "custom" ? t("letsGo") : id === "goal" ? t("seeTarget") : id === "result" ? t("keep") : tq("next");
+    id === "intro" ? t("getStarted") : id === "tips" ? t("letsGo") : id === "goal" ? t("seeTarget") : id === "result" ? t("keep") : tq("next");
 
   return (
     <QuizShell

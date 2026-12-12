@@ -2,11 +2,11 @@ import type { Computation } from "../tdee/compute";
 import type { TdeeState } from "../tdee/state";
 import { firstBlockedStep as firstBlocked } from "./slides";
 
-/** Calorie goal quiz slides, in order: why, questions (quick mode only), payoff. Each belongs to a chapter of the side rail. */
+/** Calorie goal quiz slides, in order: how it works, questions (quick mode only), payoff. Each belongs to a chapter of the side rail. */
 export const SLIDES = [
   { id: "intro", kind: "info", chapter: "why" },
-  { id: "why", kind: "info", chapter: "why" },
-  { id: "custom", kind: "info", chapter: "why" },
+  { id: "math", kind: "info", chapter: "why" },
+  { id: "tips", kind: "info", chapter: "why" },
   { id: "units", kind: "question", chapter: "you" },
   { id: "sex", kind: "question", chapter: "you" },
   { id: "age", kind: "question", chapter: "you" },

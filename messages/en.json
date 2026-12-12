@@ -7,7 +7,7 @@
     "dashboardTitle": "Dashboard",
     "dashboardDescription": "Your pinned calorie goal and its history.",
     "calorieQuizTitle": "Calorie goal quiz",
-    "calorieQuizDescription": "Find your daily calorie target in a minute: why it works, a few questions, and your first goal.",
+    "calorieQuizDescription": "Find your daily calorie target in a minute: how it is worked out, seven quick questions, and your target.",
     "macroQuizTitle": "Macros quiz",
     "macroQuizDescription": "Split your calorie goal into protein, fat and carbs in under a minute: a few questions, and your daily macros.",
     "macrosTitle": "Macro calculator",
@@ -48,7 +48,7 @@
   "CalorieQuiz": {
     "eyebrow": "Calorie goal quiz",
     "chapters": {
-      "why": "Why it works",
+      "why": "How it works",
       "you": "About you",
       "target": "Your target"
     },
@@ -57,34 +57,33 @@
     "seeTarget": "See my target",
     "keep": "Keep this goal",
     "intro": {
-      "title": "Focus on your life, not the math",
-      "body": "Nutrition can feel overwhelming. We built these tools to take care of the math, so you can enjoy every bit of your life without sacrificing your goals.",
+      "title": "One number to reach your goal",
+      "body": "This quiz works out how many calories to eat each day to lose, keep or gain weight at the pace you pick. Seven quick questions, about a minute.",
       "points": [
-        "Ready in about a minute",
-        "One daily calorie target",
-        "Tailored to you, your body, and your activity",
-        "Guidance to follow your goal and adjust over time",
-        "Practical ways to stay on track as life happens"
+        "What you burn at rest, from your sex, age, height and weight",
+        "What you burn moving, from your activity or your daily steps",
+        "Your pace, taken off or added on to reach your goal",
+        "One daily target at the end, with every step shown"
       ]
     },
-    "why": {
-      "title": "Why it works",
-      "body": "Weight follows energy balance over weeks, not days—and no single target fits everyone. Using your body, activity, goal, and preferences, Scale builds a personalized plan to keep you on track.",
+    "math": {
+      "title": "How we work it out",
+      "body": "Your target is what you burn at rest, times how active you are, plus or minus your pace. Rest comes from the Mifflin-St Jeor equation, the most accurate for most adults.",
       "points": [
-        "Proven formulas, every step shown",
-        "Transparent math, no hidden algorithms",
-        "Your own pace, your own rate, your own adjustments",
-        "Off track? Practical guidance to course-correct without guilt"
+        "Rest: about 60–70% of what you burn in a day",
+        "Activity: your job, walks and workouts on top",
+        "Pace: about 7,700 kcal per kg, spread over the week",
+        "A safety cap keeps any deficit or surplus within 25% of maintenance"
       ]
     },
-    "custom": {
-      "title": "Have it your way",
-      "body": "Start simple today, tweak it whenever you like. We built Scale to be your personal sidekick, not another rigid rulebook.",
+    "tips": {
+      "title": "A few tips before we start",
+      "body": "Good answers make a good estimate. Here is what to keep in mind.",
       "points": [
-        "Metric or imperial—whatever speaks your language",
-        "Track activity by lifestyle, daily steps, or every workout",
-        "Optional body fat stats for extra-sharp math",
-        "Six built-in paces, or dial in your own custom rate"
+        "Today’s weight is fine, ideally taken in the morning",
+        "Count your job, walks and workouts as activity; if unsure, pick the lower level",
+        "Know your steps? Your phone’s health app shows a weekly average",
+        "It’s a starting point: follow your weight for 2–3 weeks, then adjust"
       ]
     },
     "units": {
