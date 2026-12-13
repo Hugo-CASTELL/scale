@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "homeTitle": "Scale",
-    "homeDescription": "Nutrition tools.",
+    "homeTitle": "Scale: calories and macros, minus the noise",
+    "homeDescription": "Understand your energy needs and macros with open formulas, no jargon and no food diary. Build your plan step by step, or jump straight into the TDEE calculator.",
     "tdeeTitle": "TDEE calculator",
     "tdeeDescription": "Estimate how many calories you burn per day (Total Daily Energy Expenditure) and get daily targets to maintain, lose or gain weight.",
     "dashboardTitle": "Dashboard",
@@ -63,10 +63,67 @@
     "settingsHint": "Saved on this device. Sign in to keep it on your account."
   },
   "Home": {
-    "title": "Scale",
-    "intro": "Simple, transparent nutrition tools.",
-    "tdeeLink": "Open the TDEE calculator",
-    "macrosLink": "Split your calories into macros"
+    "hero": {
+      "eyebrow": "All the benefits of nutrition, minus the noise",
+      "title": "Know your numbers. Keep your life",
+      "intro": "Find out how what you need, what you should aim for you to get there. We clear out the jargon so you can focus on what matters.",
+      "reassurance": "Free · No account needed · Sign in only to save your plan"
+    },
+    "cta": {
+      "plan": "Build my plan step by step",
+      "planHint": "Guided, about two minutes",
+      "tdee": "TDEE calculator",
+      "tdeeHint": "Test numbers, compare scenarios"
+    },
+    "preview": {
+      "badge": "Example",
+      "unit": "kcal per day",
+      "trend": "Weight trend, 3 weeks",
+      "summary": "Example plan: {kcal} kcal a day, {protein} g protein, {fat} g fat and {carbs} g carbs, with a weight trend easing toward its goal.",
+      "grams": "{value} g"
+    },
+    "approach": {
+      "eyebrow": "Our approach",
+      "title": "Nothing hidden, nothing to guess",
+      "intro": "We’d rather show our work than ask you to take our word for it.",
+      "items": {
+        "formulas": {
+          "title": "Open formulas",
+          "body": "Every number comes with its equation and its source. Tap the info buttons to see what moves what."
+        },
+        "estimate": {
+          "title": "A starting point, not a verdict",
+          "body": "Formulas usually land within ±10–15%. Follow your weight for 2–3 weeks and your trend fine-tunes the rest."
+        },
+        "medical": {
+          "title": "Not medical advice",
+          "body": "Built for healthy adults. A medical condition, a pregnancy or a clinical diet? A professional knows best."
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "Three steps, zero overthinking",
+      "items": {
+        "answer": {
+          "title": "Answer a few questions",
+          "body": "Your body, your activity, your pace. Each one explained, none of them judged."
+        },
+        "plan": {
+          "title": "Get your plan",
+          "body": "A daily calorie target with its protein, fat and carbs, and every step of the math shown."
+        },
+        "adjust": {
+          "title": "Follow, then adjust",
+          "body": "Weigh in a few times a week. After 2–3 weeks, your trend tells you whether to tweak."
+        }
+      }
+    },
+    "closing": {
+      "title": "Ready when you are",
+      "body": "A couple of minutes now, a clearer plate for weeks.",
+      "disclaimer": "Estimates for healthy adults 18 and up, not medical advice."
+    }
   },
   "Quiz": {
     "progress": "Step {current} of {total}",

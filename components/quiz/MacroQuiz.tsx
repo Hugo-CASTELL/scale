@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { BalanceArt, PlateArt } from "@/components/art/illustrations";
 import { GoalFields } from "@/components/macros/GoalFields";
 import { FatFields, ProteinFields } from "@/components/macros/MacroFields";
 import { MacroSplit, MacroWarnings } from "@/components/macros/MacroResults";
@@ -8,7 +9,7 @@ import { useMacros } from "@/components/macros/useMacroState";
 import { useNumberFormat } from "@/components/tdee/useNumberFormat";
 import { Link } from "@/i18n/navigation";
 import { CHAPTERS, LAST_STEP, SLIDES, canAdvance, firstBlockedStep, type SlideId } from "@/lib/quiz/macros";
-import { BalanceArt, InfoSlide, PlateArt } from "./InfoSlide";
+import { InfoSlide } from "./InfoSlide";
 import { DotList, QuizShell, SlideHeading, createStepStore } from "./QuizShell";
 
 const steps = createStepStore("scale.quiz.macros.step", LAST_STEP);

@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "homeTitle": "Scale",
-    "homeDescription": "Narzędzia żywieniowe.",
+    "homeTitle": "Scale: kalorie i makro bez szumu",
+    "homeDescription": "Poznaj swoje zapotrzebowanie energetyczne i makro dzięki otwartym wzorom, bez żargonu i bez dzienniczka jedzenia. Zbuduj plan krok po kroku albo przejdź od razu do kalkulatora TDEE.",
     "tdeeTitle": "Kalkulator TDEE",
     "tdeeDescription": "Oszacuj, ile kalorii spalasz dziennie (całkowita przemiana materii, TDEE), i poznaj dzienne cele, by utrzymać, zmniejszyć lub zwiększyć wagę.",
     "dashboardTitle": "Panel",
@@ -63,10 +63,89 @@
     "settingsHint": "Zapisane na tym urządzeniu. Zaloguj się, by zachować je na koncie."
   },
   "Home": {
-    "title": "Scale",
-    "intro": "Proste, przejrzyste narzędzia żywieniowe.",
-    "tdeeLink": "Otwórz kalkulator TDEE",
-    "macrosLink": "Podziel kalorie na makro"
+    "hero": {
+      "eyebrow": "Odżywianie bez szumu",
+      "title": "Poznaj swoje liczby. Zachowaj swoje życie",
+      "intro": "Sprawdź, ile energii spalasz i jak podzielić ją między białko, tłuszcze i węglowodany. Bez żargonu, bez poczucia winy, bez zapisywania każdego kęsa: tylko otwarta metoda i trend (Twoja waga, a jeśli chcesz, także tkanka tłuszczowa), który podpowie, kiedy coś zmienić.",
+      "reassurance": "Za darmo · Bez konta · Zaloguj się tylko, by zapisać plan"
+    },
+    "cta": {
+      "plan": "Zbuduj plan krok po kroku",
+      "planHint": "Z przewodnikiem, ok. dwóch minut",
+      "tdee": "Kalkulator TDEE",
+      "tdeeHint": "Testuj liczby, porównuj scenariusze"
+    },
+    "preview": {
+      "badge": "Przykład",
+      "unit": "kcal dziennie",
+      "trend": "Trend wagi, 3 tygodnie",
+      "summary": "Przykładowy plan: {kcal} kcal dziennie, {protein} g białka, {fat} g tłuszczów i {carbs} g węglowodanów, z trendem wagi łagodnie zmierzającym do celu.",
+      "grams": "{value} g"
+    },
+    "approach": {
+      "eyebrow": "Nasze podejście",
+      "title": "Nic ukrytego, nic do zgadywania",
+      "intro": "Wolimy pokazać nasze obliczenia, niż prosić Cię o wiarę na słowo.",
+      "items": {
+        "formulas": {
+          "title": "Otwarte wzory",
+          "body": "Każda liczba ma swoje równanie i źródło. Stuknij przyciski informacji, by zobaczyć, co na co wpływa."
+        },
+        "estimate": {
+          "title": "Punkt wyjścia, nie wyrok",
+          "body": "Wzory zwykle mylą się o ±10–15%. Śledź wagę przez 2–3 tygodnie, a trend dopracuje resztę."
+        },
+        "medical": {
+          "title": "To nie porada medyczna",
+          "body": "Dla zdrowych dorosłych. Choroba, ciąża albo dieta zalecona przez lekarza? Specjalista doradzi najlepiej."
+        }
+      }
+    },
+    "features": {
+      "eyebrow": "Co dostajesz",
+      "title": "Wszystko, czego potrzebujesz, nic ponadto",
+      "items": {
+        "energy": {
+          "title": "Twoje zapotrzebowanie",
+          "body": "To, co spalasz w spoczynku i w ruchu, zamienione w jeden dzienny cel pod Twój plan."
+        },
+        "macros": {
+          "title": "Twoje makro",
+          "body": "Białko i tłuszcze dopasowane do Twojego ciała, węglowodany wypełniają resztę. Łatwo je zmienić."
+        },
+        "trend": {
+          "title": "Twój trend",
+          "body": "Zapisz wagę w kilka stuknięć, a jeśli chcesz, także tkankę tłuszczową. Wygładzona linia pokazuje, dokąd naprawdę zmierzasz."
+        },
+        "noDiary": {
+          "title": "Bez dzienniczka jedzenia",
+          "body": "Bez skanowania i ważenia każdego kęsa. Celuj w okolice swoich liczb i pozwól, by liczyła się średnia z tygodnia."
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Jak to działa",
+      "title": "Trzy kroki, zero kombinowania",
+      "items": {
+        "answer": {
+          "title": "Odpowiedz na kilka pytań",
+          "body": "Twoje ciało, Twoja aktywność, Twoje tempo. Każde pytanie wyjaśnione, żadne nie ocenia."
+        },
+        "plan": {
+          "title": "Odbierz swój plan",
+          "body": "Dzienny cel kalorii z białkiem, tłuszczami i węglowodanami, a do tego każdy krok obliczeń."
+        },
+        "adjust": {
+          "title": "Obserwuj i koryguj",
+          "body": "Waż się kilka razy w tygodniu. Po 2–3 tygodniach trend podpowie, czy coś zmienić."
+        }
+      }
+    },
+    "closing": {
+      "title": "Kiedy tylko zechcesz",
+      "body": "Kilka minut teraz, jaśniejszy talerz na długie tygodnie.",
+      "disclaimer": "Szacunki dla zdrowych dorosłych od 18 lat, nie porada medyczna."
+    }
   },
   "Quiz": {
     "progress": "Krok {current} z {total}",

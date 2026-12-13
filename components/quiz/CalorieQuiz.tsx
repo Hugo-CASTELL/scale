@@ -2,13 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { use, useEffect, useMemo } from "react";
+import { BalanceArt, TrendArt, TuneArt } from "@/components/art/illustrations";
 import { useTdeeState } from "@/components/tdee/useTdeeState";
 import { useRouter } from "@/i18n/navigation";
 import { CHAPTERS, LAST_STEP, SLIDES, canAdvance, firstBlockedStep, type SlideId } from "@/lib/quiz/calories";
 import { compute } from "@/lib/tdee/compute";
 import type { TdeeState } from "@/lib/tdee/state";
 import { AccountSlide } from "./AccountSlide";
-import { BalanceArt, InfoSlide, TrendArt, TuneArt } from "./InfoSlide";
+import { InfoSlide } from "./InfoSlide";
 import { QuestionSlide } from "./QuestionSlide";
 import { QuizFallback, QuizShell, SlideHeading, createStepStore } from "./QuizShell";
 import { ResultSlide } from "./ResultSlide";
