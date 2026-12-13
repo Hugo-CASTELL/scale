@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  Shown by public/sw.js when a page cannot be reached. Self-contained (no external requests).
+  Served at the URL that failed, so its first path segment gives the language.
+  Bump VERSION in public/sw.js whenever this file changes.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f5ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)" />
+    <title>Scale · Offline</title>
+    <style>
+      :root {
+        --paper: #f8f5ee;
+        --ink: #161514;
+        --ink-2: #5f5b55;
+        --line: #ddd2bf;
+        --accent: #0f7a77;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0f0e0d;
+          --ink: #f3eee5;
+          --ink-2: #a9a39a;
+          --line: #34322f;
+          --accent: #45c4be;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        padding: env(safe-area-inset-top) 1.25rem env(safe-area-inset-bottom);
+      }
+      header { height: 3.5rem; display: flex; align-items: center; max-width: 80rem; width: 100%; margin: 0 auto; }
+      .wordmark { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.04em; }
+      .wordmark span { color: var(--accent); }
+      main { flex: 1; display: grid; place-content: center; max-width: 28rem; margin: 0 auto; padding-bottom: 4rem; }
+      h1 { font-size: clamp(2rem, 7vw, 2.75rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 1rem; }
+      p { color: var(--ink-2); line-height: 1.55; margin: 0 0 2rem; }
+      button {
+        justify-self: start;
+        font: inherit;
+        font-weight: 600;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.75rem 1.5rem;
+        background: var(--ink);
+        color: var(--paper);
+        cursor: pointer;
+      }
+      button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <header><div class="wordmark">scale<span>.</span></div></header>
+    <main>
+      <h1 id="title">You're offline</h1>
+      <p id="body">This page needs a connection. Check your network, then try again.</p>
+      <button id="retry" type="button">Try again</button>
+    </main>
+    <script>
+      (function () {
+        var strings = {
+          en: { title: "You're offline", body: "This page needs a connection. Check your network, then try again.", retry: "Try again" },
+          fr: { title: "Vous êtes hors ligne", body: "Cette page a besoin d'une connexion. Vérifiez votre réseau, puis réessayez.", retry: "Réessayer" },
+          pl: { title: "Brak połączenia", body: "Ta strona wymaga połączenia z internetem. Sprawdź sieć i spróbuj ponownie.", retry: "Spróbuj ponownie" },
+        };
+        var fromPath = location.pathname.split("/")[1];
+        var fromBrowser = (navigator.language || "").slice(0, 2).toLowerCase();
+        var lang = strings[fromPath] ? fromPath : strings[fromBrowser] ? fromBrowser : "en";
+        var s = strings[lang];
+        document.documentElement.lang = lang;
+        document.getElementById("title").textContent = s.title;
+        document.getElementById("body").textContent = s.body;
+        document.getElementById("retry").textContent = s.retry;
+        document.getElementById("retry").addEventListener("click", function () { location.reload(); });
+        // Back online: load the page that failed.
+        window.addEventListener("online", function () { location.reload(); });
+      })();
+    </script>
+  </body>
+</html>

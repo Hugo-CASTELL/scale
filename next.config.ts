@@ -9,6 +9,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: `/:locale(${LOCALES.join("|")})/plan`, destination: "/:locale/quiz/calories", permanent: false }];
   },
+  /* The service worker must never be served stale, or a fixed bug would linger on installed apps. */
+  async headers() {
+    return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+    ];
+  },
   experimental: {
     agentFeedback: true,
   },

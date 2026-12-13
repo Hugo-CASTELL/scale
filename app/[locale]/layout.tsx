@@ -1,4 +1,4 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist_Mono, Host_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -6,7 +6,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { HeaderAuth, HeaderAuthFallback } from "@/components/auth/HeaderAuth";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { ServiceWorkerRegistration } from "@/components/pwa/ServiceWorkerRegistration";
 import { routing } from "@/i18n/routing";
+import { APP_NAME, PAPER_DARK, PAPER_LIGHT } from "@/lib/pwa/brand";
 import "../globals.css";
 
 /* latin-ext: the accented letters of Polish, Czech, etc. Only downloaded when a page uses them. */
@@ -29,9 +31,18 @@ const geistMono = Geist_Mono({
 export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f5ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0e0d" },
+    { media: "(prefers-color-scheme: light)", color: PAPER_LIGHT },
+    { media: "(prefers-color-scheme: dark)", color: PAPER_DARK },
   ],
+};
+
+/**
+ * Installed app (see app/manifest.ts). The iOS status bar stays opaque ("default"): translucent
+ * would draw white status text over the light paper.
+ */
+export const metadata: Metadata = {
+  applicationName: APP_NAME,
+  appleWebApp: { title: APP_NAME, statusBarStyle: "default" },
 };
 
 export function generateStaticParams() {
@@ -47,6 +58,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} className={`${body.variable} ${heading.variable} ${geistMono.variable} h-full`}>
       <body className="flex min-h-full flex-col">
+        <ServiceWorkerRegistration />
         <NextIntlClientProvider>
           <a
             href="#main"
