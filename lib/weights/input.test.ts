@@ -6,7 +6,7 @@ const now = new Date("2026-12-10T12:00:00Z");
 const parse = (date: unknown, weight: unknown, unit: unknown = "metric") => parseWeightInput({ date, weight, unit }, now);
 
 describe("parseWeightInput", () => {
-  it("accepts a metric weight", () => expect(parse("2026-12-10", "72.4")).toEqual({ ok: true, date: "2026-12-10", weightKg: 72.4, unit: "metric", bodyFatPct: null, bodyFatMethod: null }));
+  it("accepts a metric weight", () => expect(parse("2026-12-10", "72.4")).toEqual({ ok: true, date: "2026-12-10", weightKg: 72.4, unit: "metric", bodyFatPct: null, bodyFatMethod: null, measuredAt: null }));
   it("accepts a decimal comma", () => expect(parse("2026-12-10", "72,4")).toMatchObject({ ok: true, weightKg: 72.4 }));
   it("converts pounds and keeps them exact", () => {
     const r = parse("2026-12-10", "160.2", "imperial");
@@ -44,4 +44,12 @@ describe("parseWeightInput body fat", () => {
     expect(withFat("visual", "4,5")).toMatchObject({ ok: true, bodyFatPct: 4.5, bodyFatMethod: "visual" });
     for (const v of ["", "2", "61", "4.55"]) expect(withFat("visual", v)).toEqual({ ok: false, error: "bodyFat" });
   });
+});
+
+describe("parseWeightInput time", () => {
+  const withTime = (measuredAt: unknown) => parseWeightInput({ date: "2026-12-10", weight: "70", unit: "metric", measuredAt }, now);
+  it("keeps a time on the same day", () => expect(withTime("2026-12-10T07:30:00.000+01:00")).toMatchObject({ ok: true, measuredAt: "2026-12-10T06:30:00.000Z" }));
+  it("accepts the day's morning far east of UTC", () => expect(withTime("2026-12-09T20:00:00.000Z").ok).toBe(true));
+  it("rejects a time on another day", () => expect(withTime("2026-12-12T08:00:00.000Z")).toEqual({ ok: false, error: "time" }));
+  it("rejects garbage", () => expect(withTime("soon")).toEqual({ ok: false, error: "time" }));
 });

@@ -1,0 +1,1661 @@
+{
+ "_id": "0073731001233",
+ "packaging_text_es": "",
+ "ingredients_text_es": "",
+ "pnns_groups_2_tags": [
+  "unknown",
+  "missing-association"
+ ],
+ "categories_properties_tags": [
+  "all-products",
+  "categories-known",
+  "agribalyse-food-code-unknown",
+  "agribalyse-proxy-food-code-unknown",
+  "ciqual-food-code-unknown",
+  "agribalyse-unknown"
+ ],
+ "schema_version": 1004,
+ "purchase_places_tags": [],
+ "nutrition_grades_tags": [
+  "b"
+ ],
+ "ingredients_tags": [
+  "en:water",
+  "en:modified-wheat-starch",
+  "en:modified-starch",
+  "en:wheat-starch",
+  "en:starch",
+  "en:wheat-flour",
+  "en:cereal-flour",
+  "en:wheat",
+  "en:flour",
+  "en:cereal",
+  "en:vital-wheat-gluten",
+  "en:wheat-gluten",
+  "en:gluten",
+  "en:wheat gluten isolate",
+  "en:vegetable-shortening",
+  "en:shortening",
+  "en:vegetable-fat",
+  "en:fat",
+  "en:vegetable-oil-and-fat",
+  "en:oil-and-fat",
+  "en:salt",
+  "en:e282",
+  "en:distilled monoglycerides",
+  "en:e450i",
+  "en:e450",
+  "en:e500ii",
+  "en:e500",
+  "en:e200",
+  "en:e297",
+  "en:e466",
+  "en:e960",
+  "en:interesterified",
+  "en:hydrogenated-soy-oil",
+  "en:hydrogenated-vegetable-oil",
+  "en:soya-oil",
+  "en:hydrogenated-oil",
+  "en:vegetable-oil",
+  "en:oil",
+  "en:preservative"
+ ],
+ "nova_groups_markers": {
+  "3": [
+   [
+    "additives",
+    "en:e500"
+   ],
+   [
+    "ingredients",
+    "en:preservative"
+   ],
+   [
+    "ingredients",
+    "en:salt"
+   ],
+   [
+    "ingredients",
+    "en:starch"
+   ],
+   [
+    "ingredients",
+    "en:vegetable-fat"
+   ],
+   [
+    "ingredients",
+    "en:vegetable-oil"
+   ]
+  ],
+  "4": [
+   [
+    "additives",
+    "en:e450"
+   ],
+   [
+    "additives",
+    "en:e466"
+   ],
+   [
+    "additives",
+    "en:e960"
+   ],
+   [
+    "ingredients",
+    "en:gluten"
+   ],
+   [
+    "ingredients",
+    "en:hydrogenated-oil"
+   ],
+   [
+    "ingredients",
+    "en:modified-starch"
+   ]
+  ]
+ },
+ "ingredients_n": 19.0,
+ "max_imgid": 247,
+ "pnns_groups_2": "unknown",
+ "languages_codes": {
+  "en": 5,
+  "zh": 1,
+  "da": 1,
+  "es": 3
+ },
+ "main_countries_tags": [],
+ "nutriscore_score_opposite": -1,
+ "ingredients_n_tags": [
+  "19",
+  "11-20"
+ ],
+ "packaging_shapes_tags": [],
+ "nucleotides_tags": [],
+ "product_name_en": "Carb Balance Burrito Tortillas",
+ "origin_da": "",
+ "languages_hierarchy": [
+  "en:chinese",
+  "en:danish",
+  "en:english",
+  "en:spanish"
+ ],
+ "food_groups_tags": [],
+ "data_sources_tags": [
+  "app-macrofactor",
+  "apps",
+  "app-caloriecounterapp",
+  "app-smoothie-openfoodfacts",
+  "app-qalzy"
+ ],
+ "last_image_t": 1796855543,
+ "complete": 0,
+ "origins_tags": [],
+ "removed_countries_tags": [],
+ "allergens_from_user": "(en) ",
+ "ingredients_from_palm_oil_tags": [],
+ "ingredients_with_unspecified_percent_sum": 100.02999999999999,
+ "categories_tags": [
+  "en:Flour tortillas"
+ ],
+ "generic_name": "",
+ "amino_acids_tags": [],
+ "origin_en": "",
+ "lang": "en",
+ "ingredients_text_en": "Water, modified wheat starch, wheat flour, vital wheat gluten, wheat gluten isolate, vegetable shortening (interesterified and hydrogenated soybean oils), salt, calcium propionate (to maintain freshness), distilled monoglycerides, sodium acid pyrophosphate, baking soda, sorbic acid (to maintain freshness), fumaric acid, cellulose gum, steviol glycosides",
+ "expiration_date": "",
+ "tags_sources": {
+  "categories": {
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": [
+     "en:Flour tortillas"
+    ]
+   }
+  },
+  "purchase_places": {
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": []
+   }
+  },
+  "origins": {
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": []
+   }
+  },
+  "traces": {
+   "ingredients": {
+    "last_updated_t": 1797141610,
+    "tags": []
+   },
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": []
+   }
+  },
+  "manufacturing_places": {
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": []
+   }
+  },
+  "stores": {
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": []
+   }
+  },
+  "emb_codes": {
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": []
+   }
+  },
+  "labels": {
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": [
+     "en:kosher",
+     "en:high-fibres",
+     "en:keto"
+    ]
+   }
+  },
+  "countries": {
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": [
+     "en:united-states"
+    ]
+   }
+  },
+  "brands": {
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": [
+     "xx:Mission"
+    ]
+   }
+  },
+  "allergens": {
+   "ingredients": {
+    "last_updated_t": 1797141610,
+    "tags": [
+     "en:soybeans",
+     "en:gluten"
+    ]
+   },
+   "packaging": {
+    "last_updated_t": 1795605968,
+    "tags": [
+     "en:gluten",
+     "en:soybeans"
+    ]
+   }
+  }
+ },
+ "ingredients_analysis_tags": [
+  "en:palm-oil-free",
+  "en:vegan-status-unknown",
+  "en:vegetarian-status-unknown"
+ ],
+ "ingredients_text_zh": "",
+ "nutrition_data_per": "serving",
+ "minerals_tags": [],
+ "compared_to_category": "en:flours",
+ "popularity_key": 25950000027,
+ "other_nutritional_substances_tags": [],
+ "additives_original_tags": [
+  "en:e282",
+  "en:e450i",
+  "en:e500ii",
+  "en:e200",
+  "en:e297",
+  "en:e466",
+  "en:e960"
+ ],
+ "created_t": 1698055368,
+ "nutriscore_2021_tags": [
+  "b"
+ ],
+ "emb_codes_tags": [],
+ "nutriscore_2023_tags": [
+  "b"
+ ],
+ "nutrient_levels": {
+  "saturated-fat": "moderate",
+  "salt": "moderate",
+  "sugars": "low",
+  "fat": "moderate"
+ },
+ "serving_quantity_unit": "g",
+ "last_image_dates_tags": [
+  "2026-12-09",
+  "2026-12",
+  "2026"
+ ],
+ "packaging_recycling_tags": [],
+ "origin_es": "",
+ "nutriments": {},
+ "additives_n": 7,
+ "additives_tags": [
+  "en:e200",
+  "en:e282",
+  "en:e297",
+  "en:e450",
+  "en:e450i",
+  "en:e466",
+  "en:e500",
+  "en:e500ii",
+  "en:e960"
+ ],
+ "packaging_text_da": "",
+ "update_key": "2026-scans",
+ "quantity": "15 oz",
+ "product_name_da": "Carb Balance Burrito Tortillas",
+ "ingredients_that_may_be_from_palm_oil_tags": [],
+ "generic_name_zh": "",
+ "link": "",
+ "nutrition_score_warning_fruits_vegetables_legumes_estimate_from_ingredients": 1,
+ "ingredients_without_ecobalyse_ids_n": 12,
+ "ingredients_that_may_be_from_palm_oil_n": 0,
+ "ingredients": [
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:water",
+   "ecobalyse_name": "Eau du robinet UE -2025-",
+   "quantity_estimate": 54.27,
+   "percent_estimate": 54.27,
+   "vegetarian": "yes",
+   "text": "Water",
+   "ciqual_food_code": "18066",
+   "vegan": "yes",
+   "ecobalyse_id": "36b3ffec-51e7-4e26-b1b5-7d52554e0aa6"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:modified-wheat-starch",
+   "quantity_estimate": 16.75,
+   "ecobalyse_proxy_name": "Fécule de pomme de terre par défaut -2025-",
+   "ecobalyse_proxy_id": "b042c68d-6c0d-448d-91e6-7a8a424abd4a",
+   "percent_estimate": 16.75,
+   "ciqual_proxy_food_code": "9510",
+   "vegetarian": "yes",
+   "text": "modified wheat starch",
+   "ciqual_food_code": "9510",
+   "vegan": "yes"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:wheat-flour",
+   "ecobalyse_name": "Farine UE agrégée -2025-",
+   "quantity_estimate": 8.44,
+   "percent_estimate": 8.44,
+   "ciqual_proxy_food_code": "9410",
+   "vegetarian": "yes",
+   "text": "wheat flour",
+   "ciqual_food_code": "9410",
+   "vegan": "yes",
+   "ecobalyse_id": "a2e25aca-1f42-4bc8-bc0e-4d7c751775aa"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:vital-wheat-gluten",
+   "quantity_estimate": 5.2,
+   "ecobalyse_proxy_name": "Blé tendre Origine Inconnue",
+   "ecobalyse_proxy_id": "eb95f8d6-e3c0-556b-acff-91c7773f5b33",
+   "percent_estimate": 5.2,
+   "vegetarian": "yes",
+   "text": "vital wheat gluten",
+   "vegan": "yes"
+  },
+  {
+   "percent_estimate": 3.57,
+   "is_in_taxonomy": 0,
+   "text": "wheat gluten isolate",
+   "id": "en:wheat gluten isolate",
+   "quantity_estimate": 3.57
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:vegetable-shortening",
+   "ingredients": [
+    {
+     "percent_estimate": 2.03,
+     "is_in_taxonomy": 0,
+     "text": "interesterified",
+     "id": "en:interesterified",
+     "quantity_estimate": 2.03
+    },
+    {
+     "is_in_taxonomy": 1,
+     "id": "en:hydrogenated-soy-oil",
+     "quantity_estimate": 0.67,
+     "ecobalyse_proxy_name": "Huile de soja -raffinée- FR -2025-",
+     "ecobalyse_proxy_id": "188a3d66-f214-4821-9bac-7e8fdc715721",
+     "percent_estimate": 0.67,
+     "vegetarian": "yes",
+     "text": "hydrogenated soybean oils",
+     "from_palm_oil": "no",
+     "ciqual_food_code": "17420",
+     "vegan": "yes"
+    }
+   ],
+   "quantity_estimate": 2.7,
+   "percent_estimate": 2.7,
+   "vegetarian": "maybe",
+   "text": "vegetable shortening",
+   "from_palm_oil": "maybe",
+   "vegan": "maybe"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:salt",
+   "quantity_estimate": 1.38,
+   "ecobalyse_proxy_name": "Sel de mer, sel de céleri ou fleur de sel Origine Inconnue",
+   "ecobalyse_proxy_id": "9e3c5bdd-474a-561a-8d5f-ea03b9c537a3",
+   "percent_estimate": 1.38,
+   "vegetarian": "yes",
+   "text": "salt",
+   "ciqual_food_code": "11058",
+   "vegan": "yes"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:e282",
+   "ingredients": [
+    {
+     "percent_estimate": 1.38,
+     "is_in_taxonomy": 1,
+     "text": "to maintain freshness",
+     "id": "en:preservative",
+     "quantity_estimate": 1.38
+    }
+   ],
+   "quantity_estimate": 1.38,
+   "percent_estimate": 1.38,
+   "vegetarian": "yes",
+   "text": "calcium propionate",
+   "vegan": "yes"
+  },
+  {
+   "percent_estimate": 1.35,
+   "is_in_taxonomy": 0,
+   "text": "distilled monoglycerides",
+   "id": "en:distilled monoglycerides",
+   "quantity_estimate": 1.35
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:e450i",
+   "quantity_estimate": 1.14,
+   "percent_estimate": 1.14,
+   "vegetarian": "yes",
+   "text": "sodium acid pyrophosphate",
+   "vegan": "yes"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:e500ii",
+   "quantity_estimate": 0.98,
+   "percent_estimate": 0.98,
+   "vegetarian": "yes",
+   "text": "baking soda",
+   "vegan": "yes"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:e200",
+   "ingredients": [
+    {
+     "percent_estimate": 0.85,
+     "is_in_taxonomy": 1,
+     "text": "to maintain freshness",
+     "id": "en:preservative",
+     "quantity_estimate": 0.85
+    }
+   ],
+   "quantity_estimate": 0.85,
+   "percent_estimate": 0.85,
+   "vegetarian": "yes",
+   "text": "sorbic acid",
+   "vegan": "yes"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:e297",
+   "quantity_estimate": 0.75,
+   "percent_estimate": 0.75,
+   "vegetarian": "yes",
+   "text": "fumaric acid",
+   "vegan": "yes"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:e466",
+   "quantity_estimate": 0.67,
+   "percent_estimate": 0.67,
+   "vegetarian": "yes",
+   "text": "cellulose gum",
+   "vegan": "yes"
+  },
+  {
+   "is_in_taxonomy": 1,
+   "id": "en:e960",
+   "quantity_estimate": 0.6,
+   "percent_estimate": 0.6,
+   "vegetarian": "yes",
+   "text": "steviol glycosides",
+   "vegan": "yes"
+  }
+ ],
+ "ingredients_without_ciqual_codes_n": 13,
+ "unknown_ingredients_n": 3.0,
+ "scans_n": 15,
+ "nutrition_grade_fr": "b",
+ "ingredients_with_specified_percent_sum": 0,
+ "ecoscore_tags": [
+  "unknown"
+ ],
+ "nutrition": {
+  "input_sets": [
+   {
+    "source": "packaging",
+    "per_unit": "g",
+    "preparation": "as_sold",
+    "per": "100g",
+    "nutrients": {
+     "trans-fat": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "energy-kcal": {
+      "value_string": "110",
+      "value_computed": 278,
+      "value": 110,
+      "unit": "kcal"
+     },
+     "fiber": {
+      "value_string": "28",
+      "value": 28,
+      "unit": "g"
+     },
+     "calcium": {
+      "value_string": "0.114",
+      "value": 0.114,
+      "unit": "g"
+     },
+     "sugars": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "sodium": {
+      "value_string": "0.55",
+      "value": 0.55,
+      "unit": "g"
+     },
+     "cholesterol": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "added-sugars": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "potassium": {
+      "value_string": "0.024",
+      "value": 0.024,
+      "unit": "g"
+     },
+     "saturated-fat": {
+      "value_string": "2",
+      "value": 2,
+      "unit": "g"
+     },
+     "fat": {
+      "value_string": "6",
+      "value": 6,
+      "unit": "g"
+     },
+     "proteins": {
+      "value_string": "10",
+      "value": 10,
+      "unit": "g"
+     },
+     "salt": {
+      "value_computed": 1.375,
+      "unit": "g"
+     },
+     "energy-kj": {
+      "value_computed": 1160,
+      "unit": "kJ"
+     },
+     "carbohydrates": {
+      "value_string": "32",
+      "value": 32,
+      "unit": "g"
+     }
+    },
+    "per_quantity": 100
+   },
+   {
+    "per": "serving",
+    "nutrients": {
+     "trans-fat": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "energy-kcal": {
+      "value_string": "110",
+      "value_computed": 278,
+      "value": 110,
+      "unit": "kcal"
+     },
+     "starch": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "fiber": {
+      "value_string": "28",
+      "value": 28,
+      "unit": "g"
+     },
+     "calcium": {
+      "value_string": "0.114",
+      "value": 0.114,
+      "unit": "g"
+     },
+     "sugars": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "sodium": {
+      "value_string": "0.55",
+      "value_computed": 0.55,
+      "value": 0.55,
+      "unit": "g"
+     },
+     "cholesterol": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "nova-group": {
+      "value_string": "4",
+      "value": 4,
+      "unit": ""
+     },
+     "added-sugars": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "saturated-fat": {
+      "value_string": "2",
+      "value": 2,
+      "unit": "g"
+     },
+     "potassium": {
+      "value_string": "0.024",
+      "value": 0.024,
+      "unit": "g"
+     },
+     "vitamin-d": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "fat": {
+      "value_string": "6",
+      "value": 6,
+      "unit": "g"
+     },
+     "proteins": {
+      "value_string": "10",
+      "value": 10,
+      "unit": "g"
+     },
+     "iron": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     },
+     "salt": {
+      "value_string": "1.375",
+      "value_computed": 1.375,
+      "value": 1.375,
+      "unit": "g"
+     },
+     "energy-kj": {
+      "value_computed": 1160,
+      "unit": "kJ"
+     },
+     "carbohydrates": {
+      "value_string": "32",
+      "value": 32,
+      "unit": "g"
+     },
+     "choline": {
+      "value_string": "0",
+      "value": 0,
+      "unit": "g"
+     }
+    },
+    "source": "packaging",
+    "per_unit": "g",
+    "preparation": "as_sold",
+    "per_quantity": 71.0,
+    "last_updated_t": 1771447428
+   },
+   {
+    "source_description": "Estimate from ingredients",
+    "per": "100g",
+    "nutrients": {
+     "fruits-vegetables-nuts": {
+      "modifier": "~",
+      "value": 0,
+      "value_string": "0",
+      "unit": "%"
+     },
+     "fruits-vegetables-legumes": {
+      "modifier": "~",
+      "value": 0,
+      "value_string": "0",
+      "unit": "%"
+     },
+     "added-sugars": {
+      "modifier": "~",
+      "value": 0,
+      "value_string": "0",
+      "unit": "g"
+     }
+    },
+    "source": "estimate",
+    "per_unit": "g",
+    "preparation": "as_sold",
+    "per_quantity": 100
+   }
+  ],
+  "aggregated_set": {
+   "nutrients": {
+    "trans-fat": {
+     "source": "packaging",
+     "value": 0,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "fiber": {
+     "source": "packaging",
+     "value": 28,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "calcium": {
+     "source": "packaging",
+     "value": 0.114,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "sodium": {
+     "source": "packaging",
+     "value": 0.55,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "cholesterol": {
+     "source": "packaging",
+     "value": 0,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "nova-group": {
+     "source": "packaging",
+     "value": 4,
+     "source_index": 1,
+     "source_per": "serving",
+     "unit": ""
+    },
+    "added-sugars": {
+     "source": "packaging",
+     "value": 0,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "vitamin-d": {
+     "source": "packaging",
+     "value": 0.0,
+     "source_index": 1,
+     "source_per": "serving",
+     "unit": "g"
+    },
+    "fat": {
+     "source": "packaging",
+     "value": 6,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "carbohydrates": {
+     "source": "packaging",
+     "value": 32,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "energy-kcal": {
+     "source": "packaging",
+     "value": 110,
+     "value_computed": 278,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "kcal"
+    },
+    "starch": {
+     "source": "packaging",
+     "value": 0.0,
+     "source_index": 1,
+     "source_per": "serving",
+     "unit": "g"
+    },
+    "fruits-vegetables-nuts": {
+     "source": "estimate",
+     "modifier": "~",
+     "value": 0,
+     "source_index": 2,
+     "source_per": "100g",
+     "unit": "%"
+    },
+    "energy": {
+     "source_index": 0,
+     "source_per": "100g",
+     "source": "packaging",
+     "modifier": "~",
+     "value": 1160,
+     "unit": "kJ"
+    },
+    "sugars": {
+     "source": "packaging",
+     "value": 0,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "fruits-vegetables-legumes": {
+     "source": "estimate",
+     "modifier": "~",
+     "value": 0,
+     "source_index": 2,
+     "source_per": "100g",
+     "unit": "%"
+    },
+    "saturated-fat": {
+     "source": "packaging",
+     "value": 2,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "potassium": {
+     "source": "packaging",
+     "value": 0.024,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "proteins": {
+     "source": "packaging",
+     "value": 10,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "salt": {
+     "source": "packaging",
+     "modifier": "~",
+     "value": 1.375,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "g"
+    },
+    "iron": {
+     "source": "packaging",
+     "value": 0.0,
+     "source_index": 1,
+     "source_per": "serving",
+     "unit": "g"
+    },
+    "energy-kj": {
+     "source": "packaging",
+     "modifier": "~",
+     "value": 1160,
+     "source_index": 0,
+     "source_per": "100g",
+     "unit": "kJ"
+    },
+    "choline": {
+     "source": "packaging",
+     "value": 0.0,
+     "source_index": 1,
+     "source_per": "serving",
+     "unit": "g"
+    }
+   },
+   "per": "100g",
+   "preparation": "as_sold"
+  }
+ },
+ "lc": "en",
+ "product_name_es": "Carb Balance Burrito Tortillas",
+ "packaging_text_zh": "",
+ "origin": "",
+ "known_ingredients_n": 16,
+ "unique_scans_n": 15,
+ "interface_version_modified": "20150316.jqm2",
+ "stores_tags": [],
+ "nutrition_score_warning_fruits_vegetables_nuts_estimate_from_ingredients": 1,
+ "countries_tags": [
+  "en:united-states"
+ ],
+ "last_modified_by": "macrofactor",
+ "serving_quantity": 71.0,
+ "added_countries_tags": [],
+ "product_name_zh": "碳水平衡墨西哥薄饼",
+ "nutriscore_tags": [
+  "b"
+ ],
+ "generic_name_da": "",
+ "ingredients_text_da": "",
+ "languages_tags": [
+  "en:chinese",
+  "en:danish",
+  "en:english",
+  "en:spanish",
+  "en:4",
+  "en:multilingual"
+ ],
+ "ingredients_text": "Water, modified wheat starch, wheat flour, vital wheat gluten, wheat gluten isolate, vegetable shortening (interesterified and hydrogenated soybean oils), salt, calcium propionate (to maintain freshness), distilled monoglycerides, sodium acid pyrophosphate, baking soda, sorbic acid (to maintain freshness), fumaric acid, cellulose gum, steviol glycosides",
+ "nutrition_score_warning_fruits_vegetables_nuts_estimate_from_ingredients_value": 0,
+ "brands": "Mission",
+ "serving_size": "1 tortilla (71 g)",
+ "ingredients_without_ciqual_codes": [
+  "en:distilled monoglycerides",
+  "en:e200",
+  "en:e282",
+  "en:e297",
+  "en:e450i",
+  "en:e466",
+  "en:e500ii",
+  "en:e960",
+  "en:interesterified",
+  "en:preservative",
+  "en:vegetable-shortening",
+  "en:vital-wheat-gluten",
+  "en:wheat gluten isolate"
+ ],
+ "nutrition_score_beverage": 0,
+ "last_modified_t": 1797141610,
+ "nutrition_score_warning_fruits_vegetables_legumes_estimate_from_ingredients_value": 0,
+ "brands_tags": [
+  "xx:Mission"
+ ],
+ "ingredients_without_ecobalyse_ids": [
+  "en:distilled monoglycerides",
+  "en:e200",
+  "en:e282",
+  "en:e297",
+  "en:e450i",
+  "en:e466",
+  "en:e500ii",
+  "en:e960",
+  "en:interesterified",
+  "en:preservative",
+  "en:vegetable-shortening",
+  "en:wheat gluten isolate"
+ ],
+ "ingredients_text_with_allergens": "Water, modified wheat starch, <span class=\"allergen\">wheat flour</span>, vital wheat gluten, wheat gluten isolate, vegetable shortening (interesterified and hydrogenated soybean oils), salt, calcium propionate (to maintain freshness), distilled monoglycerides, sodium acid pyrophosphate, baking soda, sorbic acid (to maintain freshness), fumaric acid, cellulose gum, steviol glycosides",
+ "ingredients_analysis": {
+  "en:vegan-status-unknown": [
+   "en:wheat gluten isolate",
+   "en:interesterified",
+   "en:distilled monoglycerides"
+  ],
+  "en:vegetarian-status-unknown": [
+   "en:wheat gluten isolate",
+   "en:interesterified",
+   "en:distilled monoglycerides"
+  ]
+ },
+ "recipe_estimator": {
+  "nutrients": {
+   "sucrose": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.56,
+    "ingredient_count": 4
+   },
+   "pantothenic-acid": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.00047999999999999996,
+    "ingredient_count": 4
+   },
+   "folates": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 2.67e-05,
+    "ingredient_count": 4
+   },
+   "alcohol": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.0,
+    "ingredient_count": 5
+   },
+   "lactose": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.2,
+    "ingredient_count": 4
+   },
+   "water": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 120.747,
+    "ingredient_count": 5
+   },
+   "glucose": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.2,
+    "ingredient_count": 4
+   },
+   "fiber": {
+    "weighting": 5.0,
+    "unweighted_total": 7.7,
+    "product_total": 28.0,
+    "ingredient_count": 5
+   },
+   "calcium": {
+    "weighting": 1.0,
+    "unweighted_total": 0.052,
+    "product_total": 0.114,
+    "ingredient_count": 5
+   },
+   "sodium": {
+    "weighting": 10.0,
+    "unweighted_total": 39.11751,
+    "product_total": 0.55,
+    "ingredient_count": 5
+   },
+   "cholesterol": {
+    "notes": "All zero values",
+    "weighting": 0,
+    "unweighted_total": 0.0,
+    "product_total": 0.0,
+    "ingredient_count": 5
+   },
+   "vitamin-d": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 2.5e-07,
+    "ingredient_count": 4
+   },
+   "magnesium": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.08166,
+    "ingredient_count": 5
+   },
+   "vitamin-b6": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.00011,
+    "ingredient_count": 4
+   },
+   "fat": {
+    "weighting": 5.0,
+    "unweighted_total": 101.55,
+    "product_total": 6.0,
+    "ingredient_count": 5
+   },
+   "vitamin-b12": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.0,
+    "ingredient_count": 4
+   },
+   "phosphorus": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.233,
+    "ingredient_count": 4
+   },
+   "vitamin-b1": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.00026000000000000003,
+    "ingredient_count": 4
+   },
+   "carbohydrates": {
+    "notes": "Might be total carbs",
+    "weighting": 0,
+    "unweighted_total": 159.0,
+    "product_total": 32.0,
+    "ingredient_count": 5
+   },
+   "copper": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.0003509,
+    "ingredient_count": 4
+   },
+   "monounsaturated-fat": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 23.096,
+    "ingredient_count": 5
+   },
+   "vitamin-b2": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 1e-05,
+    "ingredient_count": 4
+   },
+   "starch": {
+    "weighting": 1.0,
+    "unweighted_total": 146.3,
+    "product_total": 0.0,
+    "ingredient_count": 5
+   },
+   "fructose": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.2,
+    "ingredient_count": 4
+   },
+   "polyols": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.0,
+    "ingredient_count": 5
+   },
+   "manganese": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.00226682,
+    "ingredient_count": 4
+   },
+   "energy": {
+    "notes": "Energy is derived",
+    "weighting": 0,
+    "unweighted_total": 6700.0,
+    "product_total": 1160.0,
+    "ingredient_count": 5
+   },
+   "maltose": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 1.04,
+    "ingredient_count": 4
+   },
+   "zinc": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.002081,
+    "ingredient_count": 4
+   },
+   "sugars": {
+    "weighting": 20.0,
+    "unweighted_total": 1.6,
+    "product_total": 0.0,
+    "ingredient_count": 5
+   },
+   "saturated-fat": {
+    "weighting": 50.0,
+    "unweighted_total": 15.979,
+    "product_total": 2.0,
+    "ingredient_count": 5
+   },
+   "potassium": {
+    "notes": "",
+    "weighting": 0,
+    "unweighted_total": 0.3024800000000001,
+    "product_total": 0.024,
+    "ingredient_count": 5
+   },
+   "vitamin-e": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.013099999999999999,
+    "ingredient_count": 1
+   },
+   "vitamin-pp": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.0001,
+    "ingredient_count": 4
+   },
+   "proteins": {
+    "weighting": 7.0,
+    "unweighted_total": 9.87,
+    "product_total": 10.0,
+    "ingredient_count": 5
+   },
+   "iron": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.002741,
+    "ingredient_count": 4
+   },
+   "salt": {
+    "notes": "Sodium is used instead",
+    "weighting": 0,
+    "unweighted_total": 97.9634,
+    "product_total": 1.375,
+    "ingredient_count": 5
+   },
+   "vitamin-c": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 0.0005,
+    "ingredient_count": 4
+   },
+   "polyunsaturated-fat": {
+    "notes": "Not listed on product",
+    "weighting": 0,
+    "unweighted_total": 58.605000000000004,
+    "ingredient_count": 5
+   }
+  },
+  "might_be_us": true,
+  "penalties": {
+   "mass_less_than_100_penalty": 0,
+   "ingredient_more_than_previous_penalty": 6.8999999999999995,
+   "nutrient_penalty": 649833202.0269258,
+   "ingredient_not_half_previous_penalty": 164.70000000000002,
+   "mass_more_than_100_penalty": 47.99999999997908,
+   "total": 649833421.6269258
+  },
+  "time": 0.05,
+  "ingredient_count": 16,
+  "status": 0,
+  "status_message": "optimal",
+  "nutrient_variance": 4917.49417494177
+ },
+ "nova_group": 4,
+ "rev": 1063,
+ "interface_version_created": "20150316.jqm2",
+ "ingredients_from_or_that_may_be_from_palm_oil_n": 0,
+ "nova_groups": "4",
+ "ingredients_sweeteners_n": 1,
+ "nutriscore_version": "2023",
+ "nutriscore_score": 1,
+ "nutriscore_data": {
+  "count_proteins": 1,
+  "is_beverage": 0,
+  "is_red_meat_product": 0,
+  "score": 1,
+  "components": {
+   "negative": [
+    {
+     "points": 3,
+     "id": "energy",
+     "value": 1160,
+     "unit": "kJ",
+     "points_max": 10
+    },
+    {
+     "points": 0,
+     "id": "sugars",
+     "value": 0,
+     "unit": "g",
+     "points_max": 15
+    },
+    {
+     "points": 1,
+     "id": "saturated_fat",
+     "value": 2,
+     "unit": "g",
+     "points_max": 10
+    },
+    {
+     "points": 6,
+     "id": "salt",
+     "value": 1.38,
+     "unit": "g",
+     "points_max": 20
+    }
+   ],
+   "positive": [
+    {
+     "points": 4,
+     "id": "proteins",
+     "value": 10,
+     "unit": "g",
+     "points_max": 7
+    },
+    {
+     "points": 5,
+     "id": "fiber",
+     "value": 28,
+     "unit": "g",
+     "points_max": 5
+    },
+    {
+     "points": 0,
+     "id": "fruits_vegetables_legumes",
+     "value": 0,
+     "unit": "%",
+     "points_max": 5
+    }
+   ]
+  },
+  "is_fat_oil_nuts_seeds": 0,
+  "is_cheese": 0,
+  "negative_points_max": 55,
+  "positive_nutrients": [
+   "proteins",
+   "fiber",
+   "fruits_vegetables_legumes"
+  ],
+  "count_proteins_reason": "negative_points_less_than_11",
+  "grade": "b",
+  "is_water": 0,
+  "positive_points": 9,
+  "positive_points_max": 17,
+  "negative_points": 10
+ },
+ "categories_properties": {},
+ "ingredients_text_with_allergens_da": "",
+ "cities_tags": [],
+ "estimate_ingredients_percent_service": "recipe_estimator_cvxpy",
+ "code": "0073731001233",
+ "packaging_materials_tags": [],
+ "traces_tags": [],
+ "ingredients_from_palm_oil_n": 0,
+ "ingredients_text_with_allergens_es": "",
+ "ingredients_non_nutritive_sweeteners_n": 1,
+ "unknown_nutrients_tags": [],
+ "product_quantity_unit": "g",
+ "labels_tags": [
+  "en:kosher",
+  "en:source-of-fibre",
+  "en:high-fibres",
+  "en:keto"
+ ],
+ "generic_name_es": "",
+ "allergens_tags": [
+  "en:gluten",
+  "en:soybeans"
+ ],
+ "ingredients_lc": "en",
+ "id": "0073731001233",
+ "creator": "foodvisor",
+ "completeness": 0.6874999999999999,
+ "vitamins_tags": [],
+ "ingredients_original_tags": [
+  "en:water",
+  "en:modified-wheat-starch",
+  "en:wheat-flour",
+  "en:vital-wheat-gluten",
+  "en:wheat gluten isolate",
+  "en:vegetable-shortening",
+  "en:salt",
+  "en:e282",
+  "en:distilled monoglycerides",
+  "en:e450i",
+  "en:e500ii",
+  "en:e200",
+  "en:e297",
+  "en:e466",
+  "en:e960",
+  "en:interesterified",
+  "en:hydrogenated-soy-oil",
+  "en:preservative",
+  "en:preservative"
+ ],
+ "ingredients_text_with_allergens_zh": "",
+ "languages": {
+  "en:spanish": 3,
+  "en:danish": 1,
+  "en:chinese": 1,
+  "en:english": 5
+ },
+ "product_type": "food",
+ "traces_from_user": "(en) ",
+ "forest_footprint_2026": {
+  "total_footprint_per_kg": 0,
+  "summary": "without_primary_ingredients_or_other_risky_ingredients",
+  "grade": "a",
+  "primary_ingredients": {}
+ },
+ "nutrition_grades": "b",
+ "origin_zh": "",
+ "ingredients_text_with_allergens_en": "Water, modified wheat starch, <span class=\"allergen\">wheat flour</span>, vital wheat gluten, wheat gluten isolate, vegetable shortening (interesterified and hydrogenated soybean oils), salt, calcium propionate (to maintain freshness), distilled monoglycerides, sodium acid pyrophosphate, baking soda, sorbic acid (to maintain freshness), fumaric acid, cellulose gum, steviol glycosides",
+ "generic_name_en": "",
+ "debug_param_sorted_langs": [
+  "en",
+  "da",
+  "es",
+  "zh"
+ ],
+ "nutrient_levels_tags": [
+  "en:fat-in-moderate-quantity",
+  "en:saturated-fat-in-moderate-quantity",
+  "en:sugars-in-low-quantity",
+  "en:salt-in-moderate-quantity"
+ ],
+ "pnns_groups_1_tags": [
+  "unknown",
+  "missing-association"
+ ],
+ "pnns_groups_1": "unknown",
+ "nutriscore": {
+  "2021": {
+   "nutrients_available": 1,
+   "estimated": 0,
+   "score": 0,
+   "grade": "b",
+   "data": {
+    "fiber_points": 5,
+    "is_beverage": 0,
+    "fiber": 28,
+    "sodium": 550.0,
+    "sugars_points": 0,
+    "saturated_fat_value": 2,
+    "fruits_vegetables_nuts_colza_walnut_olive_oils": 0,
+    "energy_points": 3,
+    "positive_points": 10,
+    "positive_points_max": 0,
+    "sodium_value": 550,
+    "fruits_vegetables_nuts_colza_walnut_olive_oils_value": 0,
+    "saturated_fat": 2,
+    "proteins_points": 5,
+    "energy": 1160,
+    "sugars": 0,
+    "fiber_value": 28.0,
+    "is_fat": 0,
+    "is_cheese": 0,
+    "sodium_points": 6,
+    "negative_points_max": 0,
+    "proteins_value": 10.0,
+    "saturated_fat_points": 1,
+    "is_water": 0,
+    "proteins": 10,
+    "fruits_vegetables_nuts_colza_walnut_olive_oils_points": 0,
+    "energy_value": 1160,
+    "sugars_value": 0.0,
+    "negative_points": 10
+   },
+   "nutriscore_computed": 1,
+   "category_available": 1,
+   "preparation": "as_sold",
+   "nutriscore_applicable": 1
+  },
+  "2023": {
+   "nutrients_available": 1,
+   "estimated": 0,
+   "score": 1,
+   "grade": "b",
+   "data": {
+    "is_red_meat_product": 0,
+    "is_beverage": 0,
+    "is_fat_oil_nuts_seeds": 0,
+    "positive_points": 9,
+    "positive_points_max": 17,
+    "count_proteins": 1,
+    "components": {
+     "negative": [
+      {
+       "points": 3,
+       "value": 1160,
+       "id": "energy",
+       "unit": "kJ",
+       "points_max": 10
+      },
+      {
+       "points": 0,
+       "value": 0,
+       "id": "sugars",
+       "unit": "g",
+       "points_max": 15
+      },
+      {
+       "points": 1,
+       "value": 2,
+       "id": "saturated_fat",
+       "unit": "g",
+       "points_max": 10
+      },
+      {
+       "points": 6,
+       "value": 1.38,
+       "id": "salt",
+       "unit": "g",
+       "points_max": 20
+      }
+     ],
+     "positive": [
+      {
+       "points": 4,
+       "value": 10,
+       "id": "proteins",
+       "unit": "g",
+       "points_max": 7
+      },
+      {
+       "points": 5,
+       "value": 28,
+       "id": "fiber",
+       "unit": "g",
+       "points_max": 5
+      },
+      {
+       "points": 0,
+       "value": 0,
+       "id": "fruits_vegetables_legumes",
+       "unit": "%",
+       "points_max": 5
+      }
+     ]
+    },
+    "is_cheese": 0,
+    "positive_nutrients": [
+     "proteins",
+     "fiber",
+     "fruits_vegetables_legumes"
+    ],
+    "negative_points_max": 55,
+    "count_proteins_reason": "negative_points_less_than_11",
+    "is_water": 0,
+    "negative_points": 10
+   },
+   "nutriscore_computed": 1,
+   "category_available": 1,
+   "preparation": "as_sold",
+   "nutriscore_applicable": 1
+  }
+ },
+ "last_updated_t": 1797141610,
+ "nutriscore_grade": "b",
+ "product_name": "Carb Balance Burrito Tortillas",
+ "manufacturing_places_tags": [],
+ "product_quantity": 425.242846875,
+ "ingredients_with_unspecified_percent_n": 16,
+ "packaging_text_en": "",
+ "popularity_tags": [
+  "top-100000-scans-2024",
+  "at-least-5-scans-2024",
+  "top-75-percent-scans-2024",
+  "top-80-percent-scans-2024",
+  "top-85-percent-scans-2024",
+  "top-90-percent-scans-2024",
+  "top-5000-us-scans-2024",
+  "top-10000-us-scans-2024",
+  "top-50000-us-scans-2024",
+  "top-100000-us-scans-2024",
+  "top-country-us-scans-2024",
+  "at-least-5-us-scans-2024",
+  "top-100000-scans-2025",
+  "at-least-5-scans-2025",
+  "top-75-percent-scans-2025",
+  "top-80-percent-scans-2025",
+  "top-85-percent-scans-2025",
+  "top-90-percent-scans-2025",
+  "top-5000-us-scans-2025",
+  "top-10000-us-scans-2025",
+  "top-50000-us-scans-2025",
+  "top-100000-us-scans-2025",
+  "top-country-us-scans-2025",
+  "at-least-5-us-scans-2025",
+  "top-50000-scans-2026",
+  "top-100000-scans-2026",
+  "at-least-5-scans-2026",
+  "at-least-10-scans-2026",
+  "top-75-percent-scans-2026",
+  "top-80-percent-scans-2026",
+  "top-85-percent-scans-2026",
+  "top-90-percent-scans-2026",
+  "top-1000-us-scans-2026",
+  "top-5000-us-scans-2026",
+  "top-10000-us-scans-2026",
+  "top-50000-us-scans-2026",
+  "top-100000-us-scans-2026",
+  "top-country-us-scans-2026",
+  "at-least-5-us-scans-2026",
+  "at-least-10-us-scans-2026"
+ ],
+ "ingredients_with_specified_percent_n": 0,
+ "nova_groups_tags": [
+  "en:4-ultra-processed-food-and-drink-products"
+ ],
+ "data_sources": "App - macrofactor, Apps, App - caloriecounterapp, App - smoothie-openfoodfacts, App - qalzy",
+ "nova_group_debug": "",
+ "packaging_text": "",
+ "images": {
+  "selected": {
+   "front": {
+    "en": {
+     "sizes": {
+      "full": {
+       "h": 1522,
+       "w": 1395
+      },
+      "400": {
+       "h": 400,
+       "w": 367
+      },
+      "100": {
+       "h": 100,
+       "w": 92
+      },
+      "200": {
+       "h": 200,
+       "w": 183
+      }
+     },
+     "generation": {},
+     "rev": 1060,
+     "imgid": 246
+    },
+    "es": {
+     "sizes": {
+      "full": {
+       "h": 1919,
+       "w": 1080
+      },
+      "400": {
+       "h": 400,
+       "w": 225
+      },
+      "100": {
+       "h": 100,
+       "w": 56
+      },
+      "200": {
+       "h": 200,
+       "w": 113
+      }
+     },
+     "generation": {},
+     "rev": 1015,
+     "imgid": 237
+    }
+   }
+  }
+ }
+}

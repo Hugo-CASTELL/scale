@@ -52,7 +52,7 @@ export function SiteNav({ user, providers }: { user: MenuUser | null; providers:
     label: t(`nav.${group.id}`),
     items: group.items.map((item) => ({ href: item.href, title: t(`nav.${item.key}`), description: t(`nav.descriptions.${item.key}`) })),
   }));
-  const [quickLog, dashboard] = ACCOUNT_LINKS;
+  const [diary, dashboard] = ACCOUNT_LINKS;
 
   return (
     <div className="flex flex-1 items-center justify-end gap-2 lg:justify-between lg:gap-4">
@@ -79,11 +79,11 @@ export function SiteNav({ user, providers }: { user: MenuUser | null; providers:
 
         {user ? (
           <div className="hidden items-center gap-2 lg:flex">
-            <Link href={quickLog.href} aria-current={isActive(pathname, quickLog.href) ? "page" : undefined} className="focus-ring inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium text-paper">
+            <Link href={diary.href} aria-current={isActive(pathname, diary.href) ? "page" : undefined} className="focus-ring inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium text-paper">
               <span aria-hidden="true" className="text-base leading-none">
                 +
               </span>
-              {t(`nav.${quickLog.key}`)}
+              {t(`nav.${diary.key}`)}
             </Link>
             <Link
               href={dashboard.href}

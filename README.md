@@ -35,12 +35,40 @@ latest one with lean mass, and a body-fat chart whose trend follows scale readin
 and pace logic lives in `lib/weights/`. Each dashboard widget is a `DashboardSection` streamed behind
 its own `<Suspense>` in `components/dashboard/DashboardContent.tsx`.
 
+### Food diary and food catalogue
+
+`/diary` is a signed-in, hour-by-hour food diary (foods, quick calorie entries, weigh-ins);
+`/diary/add` searches foods, scans barcodes and logs a portion. Each entry keeps a snapshot of the
+food's values, so later catalogue changes never alter the past.
+
+Searches read only our own catalogue (`Food`, with one `FoodName` per language), filled from
+[Open Food Facts](https://world.openfoodfacts.org) in the background. They match any part of a
+word, ignore case and accents, and work in every language a product is named in; Open Food Facts'
+translated category names add matches across languages ("milk", "lait", "mleko", "Milch" and
+"leche" all reach the same milks). At most ten results come back, the reader's language first.
+Open Food Facts itself is only called for a barcode the catalogue doesn't have yet, or when the
+user asks to search it.
+
+```bash
+pnpm foods:import    # first time: the full export (~14 GB download, a few hours; resumable)
+pnpm foods:sync      # daily: category names (weekly) and the day's changes (deltas)
+pnpm foods:status    # catalogue size, last synchronization, recent runs and errors
+pnpm foods:search lait --locale fr   # a search as the app runs it, with timings
+pnpm foods:export    # our Open Food Facts data, to share under the ODbL
+```
+
+Schedule `pnpm foods:sync` once a day (cron: `30 7 * * * cd /app && pnpm foods:sync`), or set
+`CRON_SECRET` and have a scheduler call `GET /api/cron/foods` with
+`Authorization: Bearer <CRON_SECRET>`. Every run is recorded in `FoodSyncRun` and resumes where it
+stopped when run again. `docs/food-catalogue.md` explains the design, the storage it needs and the
+Open Food Facts licence obligations.
+
 ### Installable app (PWA)
 
 Scale can be installed to a phone's home screen or as a desktop app. The pieces:
 
 - `app/manifest.ts` (served at `/manifest.webmanifest`) defines the name, colors, icons and the
-  "Quick log" and "Dashboard" shortcuts. Its URLs carry no locale: the proxy picks the user's.
+  "Diary" and "Dashboard" shortcuts. Its URLs carry no locale: the proxy picks the user's.
 - `app/[locale]/layout.tsx` sets the iOS home-screen metadata (`appleWebApp`) and registers the
   service worker through `components/pwa/ServiceWorkerRegistration.tsx`. The worker is registered
   in production builds only. `next dev` unregisters any worker left by a local `next start`.

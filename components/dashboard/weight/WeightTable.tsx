@@ -167,7 +167,7 @@ export function WeightTable({
                       ) : (
                         <span className="inline-flex gap-1">
                           <Link
-                            href={{ pathname: "/log", query: { date: dayToDate(p.day) } }}
+                            href={{ pathname: "/diary", query: { weight: dayToDate(p.day) } }}
                             aria-label={t("editLabel", { date })}
                             className="focus-ring inline-flex min-h-9 items-center rounded-full px-3 text-ink-2 underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink"
                           >

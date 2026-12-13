@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "homeTitle": "Scale: kalorie i makro bez szumu",
-    "homeDescription": "Poznaj swoje zapotrzebowanie energetyczne i makro dzięki otwartym wzorom, bez żargonu i bez dzienniczka jedzenia. Zbuduj plan krok po kroku albo przejdź od razu do kalkulatora TDEE.",
+    "homeDescription": "Poznaj swoje zapotrzebowanie energetyczne i makro dzięki otwartym wzorom, bez żargonu. Zbuduj plan krok po kroku, przejdź od razu do kalkulatora TDEE i prowadź dziennik jedzenia, jeśli chcesz.",
     "tdeeTitle": "Kalkulator TDEE",
     "tdeeDescription": "Oszacuj, ile kalorii spalasz dziennie (całkowita przemiana materii, TDEE), i poznaj dzienne cele, by utrzymać, zmniejszyć lub zwiększyć wagę.",
     "dashboardTitle": "Panel",
@@ -12,8 +12,8 @@
     "macroQuizDescription": "Podziel swój cel kaloryczny na białko, tłuszcze i węglowodany w mniej niż minutę: kilka pytań i Twoje dzienne makro.",
     "macrosTitle": "Kalkulator makro",
     "macrosDescription": "Podziel dzienny cel kaloryczny na białko, tłuszcze i węglowodany, zaczynając od ustawień, które możesz dopasować.",
-    "quickLogTitle": "Szybki wpis",
-    "quickLogDescription": "Zapisz wagę i tkankę tłuszczową w kilka dotknięć."
+    "diaryTitle": "Dziennik jedzenia",
+    "diaryDescription": "Twój dzień godzina po godzinie: produkty, szybkie wpisy i waga."
   },
   "Common": {
     "skipToContent": "Przejdź do treści",
@@ -31,7 +31,7 @@
       "macroQuiz": "Quiz makro",
       "quizzes": "Quizy",
       "toolbox": "Narzędzia",
-      "quickLog": "Szybki wpis",
+      "diary": "Dziennik",
       "account": "Twoja przestrzeń",
       "settings": "Ustawienia",
       "descriptions": {
@@ -39,7 +39,7 @@
         "macroQuiz": "Podziel kalorie na białko, tłuszcz i węglowodany.",
         "calculator": "Twoje dzienne zapotrzebowanie i cele.",
         "macros": "Białko, tłuszcz i węglowodany z celu kalorycznego.",
-        "quickLog": "Zapisz dzisiejszy dzień w kilka dotknięć.",
+        "diary": "Twój dzień godzina po godzinie, produkty i waga.",
         "dashboard": "Twoje pomiary, trend i cele."
       }
     },
@@ -56,7 +56,7 @@
         "macroQuiz": "makro białko tłuszcz węglowodany pytania",
         "calculator": "tdee bmr kalorie zapotrzebowanie wydatek energetyczny",
         "macros": "makro białko tłuszcz węglowodany podział",
-        "quickLog": "wpis waga pomiar tkanka tłuszczowa szybki",
+        "diary": "dziennik jedzenie kalorie makro kod kreskowy skan waga pomiar posiłek godzina",
         "dashboard": "panel waga trend cele historia wykres"
       }
     },
@@ -98,28 +98,6 @@
         "medical": {
           "title": "To nie porada medyczna",
           "body": "Dla zdrowych dorosłych. Choroba, ciąża albo dieta zalecona przez lekarza? Specjalista doradzi najlepiej."
-        }
-      }
-    },
-    "features": {
-      "eyebrow": "Co dostajesz",
-      "title": "Wszystko, czego potrzebujesz, nic ponadto",
-      "items": {
-        "energy": {
-          "title": "Twoje zapotrzebowanie",
-          "body": "To, co spalasz w spoczynku i w ruchu, zamienione w jeden dzienny cel pod Twój plan."
-        },
-        "macros": {
-          "title": "Twoje makro",
-          "body": "Białko i tłuszcze dopasowane do Twojego ciała, węglowodany wypełniają resztę. Łatwo je zmienić."
-        },
-        "trend": {
-          "title": "Twój trend",
-          "body": "Zapisz wagę w kilka stuknięć, a jeśli chcesz, także tkankę tłuszczową. Wygładzona linia pokazuje, dokąd naprawdę zmierzasz."
-        },
-        "noDiary": {
-          "title": "Bez dzienniczka jedzenia",
-          "body": "Bez skanowania i ważenia każdego kęsa. Celuj w okolice swoich liczb i pozwól, by liczyła się średnia z tygodnia."
         }
       }
     },
@@ -897,6 +875,7 @@
         "titleOther": "Waga z dnia {date}",
         "weight": "Waga",
         "date": "Data",
+        "time": "Godzina",
         "submit": "Zapisz wagę",
         "update": "Zaktualizuj",
         "saving": "Zapisywanie…",
@@ -952,6 +931,7 @@
         "unauthenticated": "Twoja sesja wygasła. Zaloguj się ponownie, by zapisać wagę.",
         "limit": "Osiągnięto maksymalną liczbę pomiarów. Usuń stare, by zapisywać nowe.",
         "date": "Wybierz dzień między 1 stycznia 2000 a dzisiaj.",
+        "time": "Wpisz godzinę wybranego dnia, np. 07:30.",
         "weight": "Wpisz wagę od {min} do {max} {unit}, np. 72,4.",
         "bodyFat": "Wpisz tkankę tłuszczową od {min} do {max}%, np. 18,4, albo wybierz przedział."
       },
@@ -1034,16 +1014,222 @@
       }
     }
   },
-  "QuickLog": {
+  "Diary": {
     "eyebrow": "Twoja przestrzeń",
-    "title": "Szybki wpis",
-    "intro": "Dzisiejsze liczby w kilka dotknięć, z myślą o telefonie.",
-    "dashboard": "Zobacz swój trend w panelu",
-    "loading": "Ładowanie…",
+    "title": "Dziennik",
+    "loading": "Wczytywanie dnia…",
     "signInRequired": {
-      "title": "Zaloguj się, by zapisywać",
-      "body": "Twoje wpisy są prywatne: po zalogowaniu widzisz je tylko Ty.",
+      "title": "Zaloguj się, aby prowadzić dziennik",
+      "body": "Twój dziennik jest prywatny: po zalogowaniu widzisz go tylko ty.",
       "cta": "Zaloguj się"
+    },
+    "offline": "Jesteś offline. Wpisy zostaną wysłane, gdy tylko wróci połączenie.",
+    "day": {
+      "label": "Dzień",
+      "today": "Dzisiaj",
+      "yesterday": "Wczoraj",
+      "previous": "Poprzedni dzień",
+      "next": "Następny dzień",
+      "pick": "Wybierz dzień",
+      "backToToday": "Wróć do dzisiaj",
+      "swipeHint": "Przesuń w lewo lub w prawo, aby zmienić dzień."
+    },
+    "overview": {
+      "label": "Suma dnia",
+      "kcal": "kcal",
+      "goal": "z {goal} kcal",
+      "left": "Zostało {kcal} kcal",
+      "over": "{kcal} kcal ponad cel",
+      "protein": "Białko",
+      "carbs": "Węglowodany",
+      "fat": "Tłuszcz",
+      "grams": "{value} g",
+      "unknown": "—",
+      "partial": "Niektóre wpisy tego nie podają: liczone są tylko znane wartości.",
+      "summary": "{kcal} kcal, białko {protein}, węglowodany {carbs}, tłuszcz {fat}"
+    },
+    "actions": {
+      "label": "Zapisz",
+      "weight": "Waga",
+      "food": "Dodaj produkt",
+      "quick": "Szybki wpis"
+    },
+    "timeline": {
+      "label": "Oś czasu",
+      "empty": {
+        "title": "Nic nie zapisano tego dnia",
+        "body": "Dodaj produkt lub szybki wpis: trafi pod swoją godzinę."
+      },
+      "gap": "{count, plural, one {# godzina bez wpisów} few {# godziny bez wpisów} many {# godzin bez wpisów} other {# godziny bez wpisów}}",
+      "now": "Teraz",
+      "hourTotal": "{kcal} kcal",
+      "entryLabel": "{name}, {time}: {kcal} kcal. Otwórz, aby edytować",
+      "quickName": "Szybki wpis",
+      "saving": "Zapisywanie…"
+    },
+    "units": {
+      "g": "g",
+      "ml": "ml",
+      "serving": "{count, plural, one {porcja} few {porcje} many {porcji} other {porcji}}",
+      "kcal": "kcal",
+      "per100": "na 100 {unit}"
+    },
+    "short": {
+      "protein": "B",
+      "carbs": "W",
+      "fat": "T"
+    },
+    "editor": {
+      "close": "Zamknij",
+      "date": "Data",
+      "time": "Godzina",
+      "quantity": "Ilość",
+      "unit": "Jednostka",
+      "save": "Zapisz",
+      "saving": "Zapisywanie…",
+      "duplicate": "Powiel",
+      "duplicateHint": "Powiel dodaje kopię z datą i godziną podanymi wyżej.",
+      "delete": "Usuń",
+      "deleting": "Usuwanie…",
+      "confirmDelete": "Usunąć ten wpis na dobre?",
+      "confirm": "Usuń",
+      "cancel": "Anuluj",
+      "portion": "Ta porcja",
+      "nutrition": "Wartości odżywcze",
+      "notReported": "Brak danych",
+      "missingNote": "„Brak danych” oznacza, że źródło tego nie podaje: nie jest liczone jako zero.",
+      "serving": "1 porcja = {size} {unit}",
+      "source": "Źródło",
+      "openFoodFacts": "Open Food Facts",
+      "snapshotNote": "Wartości z chwili, gdy to zapisano."
+    },
+    "quick": {
+      "title": "Szybki wpis",
+      "editTitle": "Szybki wpis",
+      "intro": "Kalorie i makro bez wybierania produktu. Wypełnij tylko to, co wiesz.",
+      "kcal": "Kalorie",
+      "protein": "Białko",
+      "carbs": "Węglowodany",
+      "fat": "Tłuszcz",
+      "submit": "Dodaj do dziennika",
+      "adding": "Dodawanie…"
+    },
+    "weight": {
+      "title": "Waga",
+      "time": "Godzina",
+      "history": "Poprzednie pomiary",
+      "none": "Brak pomiarów.",
+      "edit": "Edytuj",
+      "editLabel": "Edytuj pomiar z {date}",
+      "dashboard": "Zobacz swój trend w panelu"
+    },
+    "logger": {
+      "title": "Dodaj produkt",
+      "back": "Dziennik",
+      "when": "Kiedy",
+      "search": "Szukaj produktów",
+      "placeholder": "Produkt lub marka, w dowolnym języku, albo kod kreskowy",
+      "clear": "Wyczyść wyszukiwanie",
+      "recent": "Ostatnie",
+      "recentEmpty": "Zapisywane produkty pojawią się tutaj na następny raz.",
+      "internal": "Wyniki",
+      "external": "Z Open Food Facts",
+      "searching": "Szukanie…",
+      "noResults": "Nic nie znaleziono dla „{query}”. Wpisz mniej słów albo nazwę w innym języku.",
+      "resultCount": "{count, plural, =0 {Brak wyników} one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}",
+      "externalEmpty": "W Open Food Facts też nic nie ma dla „{query}”.",
+      "backToResults": "Wróć do wyników",
+      "retry": "Spróbuj ponownie",
+      "searchExternal": "Nie ma na liście? Szukaj w Open Food Facts",
+      "minChars": "Wpisz co najmniej 3 litery, aby szukać w Open Food Facts.",
+      "externalBusy": "Open Food Facts jest przeciążone. Spróbuj za minutę.",
+      "externalDown": "Open Food Facts jest teraz niedostępne.",
+      "offline": "Wyszukiwanie wymaga połączenia.",
+      "searchError": "Wyszukiwanie się nie powiodło. Spróbuj ponownie.",
+      "scan": "Skanuj",
+      "scanLabel": "Skanuj kod kreskowy",
+      "barcodeHit": "Wyszukaj kod kreskowy {code}",
+      "barcodeHint": "Brak kamery? Wpisz cyfry kodu kreskowego w wyszukiwarkę.",
+      "lookingUp": "Wczytywanie…",
+      "notFound": "Brak produktu z tym kodem kreskowym albo nie ma on wartości odżywczych.",
+      "invalidBarcode": "Kod kreskowy ma 8, 12, 13 lub 14 cyfr.",
+      "lookupError": "Nie udało się wczytać produktu. Spróbuj ponownie.",
+      "change": "Zmień produkt",
+      "add": "Dodaj do dziennika",
+      "adding": "Dodawanie…",
+      "per100": "Na 100 {unit}",
+      "attribution": "Dane o żywności z <off>Open Food Facts</off>, dostępne na licencji <odbl>Open Database License (ODbL)</odbl>."
+    },
+    "scanner": {
+      "title": "Skanuj kod kreskowy",
+      "hint": "Umieść kod kreskowy w ramce.",
+      "starting": "Uruchamianie kamery…",
+      "denied": "Kamera jest zablokowana. Zezwól na nią w ustawieniach przeglądarki albo wpisz kod kreskowy w wyszukiwarkę.",
+      "unavailable": "Nie udało się uruchomić kamery. Wpisz kod kreskowy w wyszukiwarkę.",
+      "close": "Zamknij"
+    },
+    "errors": {
+      "unauthenticated": "Sesja wygasła. Zaloguj się ponownie, aby dalej zapisywać.",
+      "limit": "Dziennik jest pełny. Usuń stare wpisy, aby dodać nowe.",
+      "not_found": "Ten wpis lub produkt już nie istnieje. Strona została odświeżona.",
+      "quantity": "Wpisz ilość większą od 0, np. 150.",
+      "date": "Wybierz dzień między 1 stycznia 2000 a dzisiaj.",
+      "time": "Wpisz godzinę, np. 08:30.",
+      "empty": "Wpisz co najmniej jedną wartość.",
+      "kcal": "Wpisz kalorie do 20 000, np. 350.",
+      "protein": "Wpisz białko w gramach do 2000, np. 25.",
+      "carbs": "Wpisz węglowodany w gramach do 2000, np. 40.",
+      "fat": "Wpisz tłuszcz w gramach do 2000, np. 12.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "nutrients": {
+      "kcal": "Energia",
+      "protein": "Białko",
+      "carbs": "Węglowodany",
+      "fat": "Tłuszcz",
+      "fiber": "Błonnik",
+      "sugars": "Cukry",
+      "saturatedFat": "Kwasy tłuszczowe nasycone",
+      "sodium": "Sód",
+      "salt": "Sól",
+      "transFat": "Tłuszcze trans",
+      "monounsaturatedFat": "Kwasy tłuszczowe jednonienasycone",
+      "polyunsaturatedFat": "Kwasy tłuszczowe wielonienasycone",
+      "cholesterol": "Cholesterol",
+      "vitaminA": "Witamina A",
+      "vitaminD": "Witamina D",
+      "vitaminE": "Witamina E",
+      "vitaminK": "Witamina K",
+      "vitaminC": "Witamina C",
+      "vitaminB1": "Witamina B1 (tiamina)",
+      "vitaminB2": "Witamina B2 (ryboflawina)",
+      "vitaminB3": "Witamina B3 (niacyna)",
+      "vitaminB5": "Witamina B5 (kwas pantotenowy)",
+      "vitaminB6": "Witamina B6",
+      "vitaminB9": "Witamina B9 (foliany)",
+      "vitaminB12": "Witamina B12",
+      "biotin": "Biotyna",
+      "calcium": "Wapń",
+      "iron": "Żelazo",
+      "magnesium": "Magnez",
+      "phosphorus": "Fosfor",
+      "potassium": "Potas",
+      "zinc": "Cynk",
+      "copper": "Miedź",
+      "manganese": "Mangan",
+      "selenium": "Selen",
+      "iodine": "Jod",
+      "chloride": "Chlorek",
+      "fluoride": "Fluorek",
+      "chromium": "Chrom",
+      "molybdenum": "Molibden",
+      "caffeine": "Kofeina",
+      "groups": {
+        "main": "Podstawowe",
+        "details": "Tłuszcze i inne",
+        "vitamins": "Witaminy",
+        "minerals": "Składniki mineralne"
+      }
     }
   }
 }

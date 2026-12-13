@@ -22,6 +22,8 @@ model User {
   accounts     Account[]
   calorieGoals CalorieGoal[]
   weights      WeightEntry[]
+  foodEntries  FoodEntry[]
+  foodsCreated Food[]
 }
 
 enum Provider {
@@ -89,9 +91,9 @@ model CalorieGoal {
 /// One weigh-in per calendar day (the user's own day, sent by the browser). Logging the same day
 /// again replaces the entry.
 model WeightEntry {
-  id            String   @id @default(uuid(7)) @db.Uuid
-  userId        String   @db.Uuid
-  date          DateTime @db.Date
+  id            String    @id @default(uuid(7)) @db.Uuid
+  userId        String    @db.Uuid
+  date          DateTime  @db.Date
   weightKg      Float
   /// Unit system the weight was entered in (metric | imperial), to show it back the same way.
   unit          String
@@ -99,9 +101,190 @@ model WeightEntry {
   bodyFatPct    Float?
   /// How the body fat was measured: visual (a band's midpoint) | scale (a smart-scale reading).
   bodyFatMethod String?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// When the weigh-in was taken, if the user gave a time (the day stays the key).
+  measuredAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, date])
+}
+
+/// The shared food catalogue (not owned by anyone): foods imported from Open Food Facts the first
+/// time someone picks them, keyed by barcode so they are never imported twice. Nutrients are per
+/// 100 g or 100 ml (`basis`); null means the value is unknown, never zero.
+model Food {
+  id              String      @id @default(uuid(7)) @db.Uuid
+  /// The name in the product's own language (`lang`); translations are in `names`.
+  name            String
+  /// The product's main language on the source (Open Food Facts `lc`), e.g. "fr".
+  lang            String?
+  brand           String?
+  barcode         String?     @unique
+  imageUrl        String?
+  /// Unit the nutrients are given per 100 of: g | ml.
+  basis           String
+  /// One serving, in the basis unit (e.g. 30 for "30 g"); null when the source gives none.
+  servingSize     Float?
+  /// The source's own wording for a serving (e.g. "1 biscuit (12 g)").
+  servingLabel    String?
+  /// The package's quantity as printed (e.g. "400 g").
+  packageLabel    String?
+  kcal            Float?
+  protein         Float?
+  carbs           Float?
+  fat             Float?
+  fiber           Float?
+  sugars          Float?
+  saturatedFat    Float?
+  /// Grams.
+  sodium          Float?
+  /// Grams.
+  salt            Float?
+  /// Vitamins and minerals present in the source: { [key]: grams } per 100.
+  micros          Json?
+  /// How many of the nine main values (energy, macros, fiber, sugars, saturated fat, sodium, salt) the source gives.
+  nutrientCount   Int         @default(0)
+  /// Ingredients as printed, by language: { [lang]: text } (the product's own language and the app's).
+  ingredients     Json?
+  /// Open Food Facts category tags, with their ancestors (e.g. "en:milks").
+  categories      String[]    @default([])
+  /// Allergen tags (e.g. "en:gluten").
+  allergens       String[]    @default([])
+  /// Nutri-Score grade (a to e), when computed.
+  nutriscore      String?
+  /// NOVA processing group (1 to 4), when computed.
+  novaGroup       Int?
+  /// How many people scanned it on the source: used to rank search results.
+  popularity      Int         @default(0)
+  /// The source's own completeness score (0 to 1).
+  completeness    Float?
+  /// Where the data comes from: off (Open Food Facts) | user.
+  source          String
+  /// The source's own id (the Open Food Facts code).
+  sourceId        String?
+  sourceUrl       String?
+  /// When the source last changed the product.
+  sourceUpdatedAt DateTime?
+  /// The source's revision number of the product.
+  sourceRevision  Int?
+  importedAt      DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  /// The last synchronization that saw the product in the source.
+  syncRunId       String?     @db.Uuid
+  syncedAt        DateTime?
+  /// Set while the synchronization that added it hasn't finished: such foods aren't searchable yet.
+  pendingRunId    String?     @db.Uuid
+  /// Set when the source removed the product or marked it obsolete: kept for history, not searchable.
+  retiredAt       DateTime?
+  createdById     String?     @db.Uuid
+  createdBy       User?       @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  entries         FoodEntry[]
+  names           FoodName[]
+
+  @@unique([source, sourceId])
+  @@index([categories], type: Gin)
+  /// The most popular products of a category first, without sorting the whole category.
+  @@index([popularity])
+  @@index([pendingRunId])
+  @@index([syncRunId])
+}
+
+/// A food's name in one language, as the source gives it (never machine translated), with its
+/// normalized forms for search.
+model FoodName {
+  foodId String @db.Uuid
+  food   Food   @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  /// ISO 639-1 code, e.g. "pl".
+  lang   String
+  name   String
+  /// The name lowercased, without accents or punctuation (`normalizeSearch`).
+  norm   String
+  /// `norm` followed by the normalized brand: what search matches words against.
+  search String
+
+  @@id([foodId, lang])
+  @@index([search(ops: raw("gin_trgm_ops"))], type: Gin)
+  /// Whole-name matches.
+  @@index([norm])
+}
+
+/// The names of Open Food Facts categories in every language they're translated to (their
+/// taxonomy): a search for "milk", "lait" or "mleko" finds the products of en:milks.
+model FoodCategoryName {
+  tag  String
+  lang String
+  name String
+  norm String
+
+  @@id([tag, lang])
+  @@index([norm])
+}
+
+/// One import of Open Food Facts data (the full export, a daily delta, or the category taxonomy),
+/// committed in batches: `checkpoint` says how far it got, so an interrupted run resumes there.
+model FoodSyncRun {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  /// full | delta | taxonomy
+  kind        String
+  /// The file imported (a URL or a local path).
+  source      String
+  /// When the source file was produced (a delta's end, the export's date).
+  sourceTime  DateTime?
+  /// running | paused (out of time; resumes) | failed (resumes) | succeeded
+  status      String
+  /// Lines of the file read and committed so far.
+  checkpoint  Int       @default(0)
+  added       Int       @default(0)
+  updated     Int       @default(0)
+  unchanged   Int       @default(0)
+  skipped     Int       @default(0)
+  retired     Int       @default(0)
+  error       String?
+  startedAt   DateTime  @default(now())
+  heartbeatAt DateTime  @default(now())
+  finishedAt  DateTime?
+
+  @@index([kind, status, startedAt])
+}
+
+/// One line of a user's food diary, placed at a local day and minute (the user's own clock, as
+/// entered). A food entry keeps a snapshot of the food's nutrients so later catalogue changes never
+/// rewrite the past; a quick entry has only the totals typed in. `clientId` is generated once per
+/// form, so a repeated submission never logs twice.
+model FoodEntry {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  userId      String   @db.Uuid
+  clientId    String   @db.Uuid
+  day         DateTime @db.Date
+  /// Minute of the day, 0-1439.
+  minute      Int
+  /// food | quick
+  kind        String
+  foodId      String?  @db.Uuid
+  name        String?
+  brand       String?
+  imageUrl    String?
+  /// g | ml, for food entries.
+  basis       String?
+  /// The food's nutrients per 100 at log time (NutrientProfile).
+  per100      Json?
+  /// Quantity as entered, in `unit` (g | ml | serving).
+  quantity    Float?
+  unit        String?
+  /// The quantity resolved to the basis unit.
+  amount      Float?
+  servingSize Float?
+  kcal        Float?
+  protein     Float?
+  carbs       Float?
+  fat         Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  food        Food?    @relation(fields: [foodId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, clientId])
+  @@index([userId, day])
+  @@index([userId, createdAt])
 }

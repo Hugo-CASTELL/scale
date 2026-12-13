@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "homeTitle": "Scale: calories and macros, minus the noise",
-    "homeDescription": "Understand your energy needs and macros with open formulas, no jargon and no food diary. Build your plan step by step, or jump straight into the TDEE calculator.",
+    "homeDescription": "Understand your energy needs and macros with open formulas and no jargon. Build your plan step by step, jump straight into the TDEE calculator, and keep a food diary if you want one.",
     "tdeeTitle": "TDEE calculator",
     "tdeeDescription": "Estimate how many calories you burn per day (Total Daily Energy Expenditure) and get daily targets to maintain, lose or gain weight.",
     "dashboardTitle": "Dashboard",
@@ -12,8 +12,8 @@
     "macroQuizDescription": "Split your calorie goal into protein, fat and carbs in under a minute: a few questions, and your daily macros.",
     "macrosTitle": "Macro calculator",
     "macrosDescription": "Split a daily calorie goal into protein, fat and carbs, from presets you can tweak.",
-    "quickLogTitle": "Quick log",
-    "quickLogDescription": "Log your weight and body fat in a few taps."
+    "diaryTitle": "Food diary",
+    "diaryDescription": "Your day hour by hour: foods, quick entries and weight."
   },
   "Common": {
     "skipToContent": "Skip to content",
@@ -31,7 +31,7 @@
       "macroQuiz": "Macros quiz",
       "quizzes": "Quizzes",
       "toolbox": "Toolbox",
-      "quickLog": "Quick log",
+      "diary": "Diary",
       "account": "Your space",
       "settings": "Settings",
       "descriptions": {
@@ -39,7 +39,7 @@
         "macroQuiz": "Split your calories into protein, fat and carbs.",
         "calculator": "Your daily energy expenditure and targets.",
         "macros": "Protein, fat and carbs from a calorie goal.",
-        "quickLog": "Log today in a few taps.",
+        "diary": "Your day hour by hour, foods and weight.",
         "dashboard": "Your weigh-ins, trend and goals."
       }
     },
@@ -56,7 +56,7 @@
         "macroQuiz": "macros protein fat carbs questions",
         "calculator": "tdee bmr calories maintenance energy expenditure burn",
         "macros": "macros protein fat carbs split",
-        "quickLog": "log weight weigh-in body fat entry fast",
+        "diary": "diary food log calories macros barcode scan weight weigh-in meal hour",
         "dashboard": "dashboard weight trend goals history chart"
       }
     },
@@ -875,6 +875,7 @@
         "titleOther": "Weight on {date}",
         "weight": "Weight",
         "date": "Date",
+        "time": "Time",
         "submit": "Log weight",
         "update": "Update",
         "saving": "Saving…",
@@ -930,6 +931,7 @@
         "unauthenticated": "Your session has ended. Sign in again to log your weight.",
         "limit": "You have reached the maximum number of weigh-ins. Delete old ones to log new ones.",
         "date": "Pick a day between 1 January 2000 and today.",
+        "time": "Enter a time on the chosen day, e.g. 07:30.",
         "weight": "Enter a weight between {min} and {max} {unit}, e.g. 72.4.",
         "bodyFat": "Enter a body fat between {min} and {max}%, e.g. 18.4, or pick a band."
       },
@@ -1012,16 +1014,222 @@
       }
     }
   },
-  "QuickLog": {
+  "Diary": {
     "eyebrow": "Your space",
-    "title": "Quick log",
-    "intro": "Today’s numbers in a few taps, made for your phone.",
-    "dashboard": "See your trend on the dashboard",
-    "loading": "Loading…",
+    "title": "Diary",
+    "loading": "Loading your day…",
     "signInRequired": {
-      "title": "Sign in to log",
-      "body": "Your logs are private: only you can see them, once signed in.",
+      "title": "Sign in to keep your diary",
+      "body": "Your diary is private: only you can see it, once signed in.",
       "cta": "Sign in"
+    },
+    "offline": "You’re offline. What you log is sent as soon as you’re back online.",
+    "day": {
+      "label": "Day",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "previous": "Previous day",
+      "next": "Next day",
+      "pick": "Pick a day",
+      "backToToday": "Back to today",
+      "swipeHint": "Swipe left or right to change day."
+    },
+    "overview": {
+      "label": "Day total",
+      "kcal": "kcal",
+      "goal": "of {goal} kcal",
+      "left": "{kcal} kcal left",
+      "over": "{kcal} kcal over",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "grams": "{value} g",
+      "unknown": "—",
+      "partial": "Some entries don’t say: only the known values are counted.",
+      "summary": "{kcal} kcal, {protein} protein, {carbs} carbs, {fat} fat"
+    },
+    "actions": {
+      "label": "Log",
+      "weight": "Weight",
+      "food": "Log food",
+      "quick": "Quick log"
+    },
+    "timeline": {
+      "label": "Timeline",
+      "empty": {
+        "title": "Nothing logged on this day",
+        "body": "Log a food or a quick entry: it lands at its hour."
+      },
+      "gap": "{count, plural, one {# hour without entries} other {# hours without entries}}",
+      "now": "Now",
+      "hourTotal": "{kcal} kcal",
+      "entryLabel": "{name}, {time}: {kcal} kcal. Open to edit",
+      "quickName": "Quick entry",
+      "saving": "Saving…"
+    },
+    "units": {
+      "g": "g",
+      "ml": "ml",
+      "serving": "{count, plural, one {serving} other {servings}}",
+      "kcal": "kcal",
+      "per100": "per 100 {unit}"
+    },
+    "short": {
+      "protein": "P",
+      "carbs": "C",
+      "fat": "F"
+    },
+    "editor": {
+      "close": "Close",
+      "date": "Date",
+      "time": "Time",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "save": "Save",
+      "saving": "Saving…",
+      "duplicate": "Duplicate",
+      "duplicateHint": "Duplicate adds a copy at the date and time above.",
+      "delete": "Delete",
+      "deleting": "Deleting…",
+      "confirmDelete": "Delete this entry for good?",
+      "confirm": "Delete",
+      "cancel": "Cancel",
+      "portion": "This portion",
+      "nutrition": "Nutrition facts",
+      "notReported": "Not given",
+      "missingNote": "“Not given” means the source doesn’t say: it isn’t counted as zero.",
+      "serving": "1 serving = {size} {unit}",
+      "source": "Source",
+      "openFoodFacts": "Open Food Facts",
+      "snapshotNote": "Values as they were when you logged it."
+    },
+    "quick": {
+      "title": "Quick log",
+      "editTitle": "Quick entry",
+      "intro": "Calories and macros without picking a food. Fill in only what you know.",
+      "kcal": "Calories",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "submit": "Add to diary",
+      "adding": "Adding…"
+    },
+    "weight": {
+      "title": "Weight",
+      "time": "Time",
+      "history": "Previous weigh-ins",
+      "none": "No weigh-ins yet.",
+      "edit": "Edit",
+      "editLabel": "Edit the weigh-in of {date}",
+      "dashboard": "See your trend on the dashboard"
+    },
+    "logger": {
+      "title": "Log food",
+      "back": "Diary",
+      "when": "When",
+      "search": "Search foods",
+      "placeholder": "Food or brand, in any language, or a barcode",
+      "clear": "Clear the search",
+      "recent": "Recent",
+      "recentEmpty": "Foods you log show up here, for next time.",
+      "internal": "Results",
+      "external": "From Open Food Facts",
+      "searching": "Searching…",
+      "noResults": "Nothing found for “{query}”. Try fewer words, or the name in another language.",
+      "resultCount": "{count, plural, =0 {No results} one {# result} other {# results}}",
+      "externalEmpty": "Open Food Facts has nothing for “{query}” either.",
+      "backToResults": "Back to results",
+      "retry": "Try again",
+      "searchExternal": "Not in the list? Search Open Food Facts",
+      "minChars": "Type at least 3 letters to search Open Food Facts.",
+      "externalBusy": "Open Food Facts is busy. Try again in a minute.",
+      "externalDown": "Open Food Facts can’t be reached right now.",
+      "offline": "Searching needs a connection.",
+      "searchError": "The search failed. Try again.",
+      "scan": "Scan",
+      "scanLabel": "Scan a barcode",
+      "barcodeHit": "Look up barcode {code}",
+      "barcodeHint": "No camera here? Type a barcode’s digits in the search.",
+      "lookingUp": "Loading…",
+      "notFound": "No product with this barcode, or it has no nutrition facts.",
+      "invalidBarcode": "A barcode has 8, 12, 13 or 14 digits.",
+      "lookupError": "This food couldn’t be loaded. Try again.",
+      "change": "Change food",
+      "add": "Add to diary",
+      "adding": "Adding…",
+      "per100": "Per 100 {unit}",
+      "attribution": "Food data from <off>Open Food Facts</off>, available under the <odbl>Open Database License</odbl>."
+    },
+    "scanner": {
+      "title": "Scan a barcode",
+      "hint": "Hold the barcode inside the frame.",
+      "starting": "Starting the camera…",
+      "denied": "The camera is blocked. Allow it in your browser’s settings, or type the barcode in the search.",
+      "unavailable": "No camera could be started. Type the barcode in the search instead.",
+      "close": "Close"
+    },
+    "errors": {
+      "unauthenticated": "Your session has ended. Sign in again to keep logging.",
+      "limit": "Your diary is full. Delete old entries to add new ones.",
+      "not_found": "This entry or food doesn’t exist any more. The page has been updated.",
+      "quantity": "Enter a quantity above 0, e.g. 150.",
+      "date": "Pick a day between 1 January 2000 and today.",
+      "time": "Enter a time, e.g. 08:30.",
+      "empty": "Enter at least one value.",
+      "kcal": "Enter calories as a number up to 20,000, e.g. 350.",
+      "protein": "Enter protein in grams up to 2,000, e.g. 25.",
+      "carbs": "Enter carbs in grams up to 2,000, e.g. 40.",
+      "fat": "Enter fat in grams up to 2,000, e.g. 12.",
+      "generic": "Something went wrong. Try again."
+    },
+    "nutrients": {
+      "kcal": "Energy",
+      "protein": "Protein",
+      "carbs": "Carbohydrates",
+      "fat": "Fat",
+      "fiber": "Fiber",
+      "sugars": "Sugars",
+      "saturatedFat": "Saturated fat",
+      "sodium": "Sodium",
+      "salt": "Salt",
+      "transFat": "Trans fat",
+      "monounsaturatedFat": "Monounsaturated fat",
+      "polyunsaturatedFat": "Polyunsaturated fat",
+      "cholesterol": "Cholesterol",
+      "vitaminA": "Vitamin A",
+      "vitaminD": "Vitamin D",
+      "vitaminE": "Vitamin E",
+      "vitaminK": "Vitamin K",
+      "vitaminC": "Vitamin C",
+      "vitaminB1": "Vitamin B1 (thiamin)",
+      "vitaminB2": "Vitamin B2 (riboflavin)",
+      "vitaminB3": "Vitamin B3 (niacin)",
+      "vitaminB5": "Vitamin B5 (pantothenic acid)",
+      "vitaminB6": "Vitamin B6",
+      "vitaminB9": "Vitamin B9 (folate)",
+      "vitaminB12": "Vitamin B12",
+      "biotin": "Biotin",
+      "calcium": "Calcium",
+      "iron": "Iron",
+      "magnesium": "Magnesium",
+      "phosphorus": "Phosphorus",
+      "potassium": "Potassium",
+      "zinc": "Zinc",
+      "copper": "Copper",
+      "manganese": "Manganese",
+      "selenium": "Selenium",
+      "iodine": "Iodine",
+      "chloride": "Chloride",
+      "fluoride": "Fluoride",
+      "chromium": "Chromium",
+      "molybdenum": "Molybdenum",
+      "caffeine": "Caffeine",
+      "groups": {
+        "main": "Main",
+        "details": "Fats and more",
+        "vitamins": "Vitamins",
+        "minerals": "Minerals"
+      }
     }
   }
 }

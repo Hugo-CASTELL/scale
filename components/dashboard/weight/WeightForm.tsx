@@ -18,7 +18,15 @@ export interface EditRequest {
   weightKg: number;
   bodyFatPct: number | null;
   bodyFatMethod: BodyFatMethod | null;
+  /** When it was taken (ISO), if known: loaded into the time field. */
+  measuredAt?: string | null;
   at: number;
+}
+
+/** HH:MM of an instant, on the reader's clock. */
+function clockTime(iso: string): string {
+  const d = new Date(iso);
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
 /**
@@ -32,6 +40,8 @@ export function WeightForm({
   defaultSex,
   edit,
   onEdited,
+  stacked = false,
+  defaultTime,
 }: {
   weights: WeightDTO[];
   /** The reader's calendar day, YYYY-MM-DD. */
@@ -42,16 +52,23 @@ export function WeightForm({
   defaultSex: Sex;
   edit: EditRequest | null;
   onEdited: () => void;
+  /** One column whatever the screen (in a sheet), instead of two side by side on wide screens. */
+  stacked?: boolean;
+  /** Shows a time field, starting at this time (HH:MM); without it, no time is logged. */
+  defaultTime?: string;
 }) {
   const t = useTranslations("Dashboard.weight.form");
   const te = useTranslations("Dashboard.weight.errors");
   const f = useWeightFormat(unit);
-  const ids = { heading: useId(), date: useId(), weight: useId(), hint: useId(), error: useId() };
+  const ids = { heading: useId(), date: useId(), time: useId(), weight: useId(), hint: useId(), error: useId() };
+  /** Wide-screen layout classes, dropped when stacked. */
+  const wide = (classes: string) => (stacked ? "" : classes);
   const weightRef = useRef<HTMLInputElement>(null);
 
   /** null follows "today" (which changes from UTC to the local day after hydration). */
   const [date, setDate] = useState<string | null>(null);
   const [weight, setWeight] = useState("");
+  const [time, setTime] = useState(defaultTime ?? "");
   const [bodyFat, setBodyFat] = useState<BodyFatValue>({ method: "none", scale: "", band: null, custom: "", sex: defaultSex });
   // Starts from null so an edit passed on the first render (from /log?date=…) is loaded too.
   const [prevEdit, setPrevEdit] = useState<EditRequest | null>(null);
@@ -60,6 +77,7 @@ export function WeightForm({
     if (edit) {
       setDate(edit.date === today ? null : edit.date);
       setWeight(f.weightValue(edit.weightKg));
+      if (defaultTime !== undefined) setTime(edit.measuredAt ? clockTime(edit.measuredAt) : "");
       setBodyFat((b) => {
         const cleared = { ...b, scale: "", band: null, custom: "" };
         const pct = edit.bodyFatPct;
@@ -78,6 +96,9 @@ export function WeightForm({
   }, [edit]);
 
   const [result, action, pending] = useActionState<LogWeightState, FormData>(async (prev, formData) => {
+    // The time is the reader's own: the browser turns it into an instant, in its zone.
+    const measured = defaultTime !== undefined && time ? new Date(`${formData.get("date")}T${time}:00`) : null;
+    if (measured && !Number.isNaN(measured.getTime())) formData.set("measuredAt", measured.toISOString());
     const r = await logWeightAction(prev, formData);
     if (r.status === "saved") {
       setWeight("");
@@ -95,23 +116,23 @@ export function WeightForm({
   const selectedDay = dayNumber(selected);
   const range = weightRange(unit);
   const error = result.status === "error" && !pending ? result.error : null;
-  const fieldError = error === "date" || error === "weight" || error === "bodyFat" ? error : null;
+  const fieldError = error === "date" || error === "time" || error === "weight" || error === "bodyFat" ? error : null;
 
   return (
     <form
       action={action}
       aria-labelledby={ids.heading}
-      className="grid gap-x-8 gap-y-4 rounded-[24px] bg-field p-5 sm:p-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr]"
+      className={`grid gap-x-8 gap-y-4 ${stacked ? "" : "rounded-[24px] bg-field p-5 sm:p-6"} ${wide("lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr]")}`}
       noValidate
     >
       {/* Left on wide screens: what is logged every day, with the Log button right under it so the
           optional body-fat fields (right) never push it out of reach. */}
-      <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
-        <h3 id={ids.heading} className="font-display text-2xl font-semibold tracking-[-0.03em]">
+      <div className={`flex min-w-0 flex-col gap-4 ${wide("lg:col-start-1 lg:row-start-1")}`}>
+        <h3 id={ids.heading} className={stacked ? "caps text-ink-2" : "font-display text-2xl font-semibold tracking-[-0.03em]"}>
           {isToday || selectedDay === null ? t("titleToday") : t("titleOther", { date: f.day(selectedDay) })}
         </h3>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+        <div className={`grid gap-3 sm:grid-cols-2 ${wide("lg:grid-cols-1")}`}>
           <div className="min-w-0">
             <label htmlFor={ids.weight} className="caps text-ink-2">
               {t("weight")}
@@ -130,7 +151,7 @@ export function WeightForm({
                 aria-invalid={fieldError === "weight"}
                 aria-describedby={[existing ? ids.hint : "", fieldError === "weight" ? ids.error : ""].join(" ").trim() || undefined}
                 placeholder={existing ? f.weightValue(existing.weightKg) : ""}
-                className="input bg-paper pr-12"
+                className={`input pr-12 ${stacked ? "" : "bg-paper"}`}
               />
               <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-ink-2">
                 {f.unitLabel}
@@ -154,9 +175,26 @@ export function WeightForm({
               onChange={(e) => setDate(e.target.value && e.target.value !== today ? e.target.value : null)}
               aria-invalid={fieldError === "date"}
               aria-describedby={fieldError === "date" ? ids.error : undefined}
-              className="input mt-1.5 bg-paper"
+              className={`input mt-1.5 ${stacked ? "" : "bg-paper"}`}
             />
           </div>
+
+          {defaultTime !== undefined && (
+            <div className="min-w-0">
+              <label htmlFor={ids.time} className="caps text-ink-2">
+                {t("time")}
+              </label>
+              <input
+                id={ids.time}
+                type="time"
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
+                aria-invalid={fieldError === "time"}
+                aria-describedby={fieldError === "time" ? ids.error : undefined}
+                className="input mt-1.5"
+              />
+            </div>
+          )}
         </div>
 
         {existing && (
@@ -180,13 +218,15 @@ export function WeightForm({
         </div>
       </div>
 
-      <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:border-l lg:border-line lg:pl-8">
+      <div className={`min-w-0 ${wide("lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:border-l lg:border-line lg:pl-8")}`}>
         <BodyFatFields value={bodyFat} onChange={setBodyFat} invalid={fieldError === "bodyFat"} errorId={ids.error} />
       </div>
 
       {/* After the body-fat fields in reading order; on wide screens it sits under the weight. On a phone it
           sticks to the bottom of the screen, so it stays in reach while picking a body-fat band. */}
-      <div className="sticky bottom-3 z-10 -m-2 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-full bg-field/95 p-2 backdrop-blur lg:static lg:col-start-1 lg:row-start-2 lg:m-0 lg:self-start lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+      <div
+        className={`sticky bottom-3 z-10 -m-2 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-full p-2 backdrop-blur ${stacked ? "bg-paper/95" : "bg-field/95"} ${wide("lg:static lg:col-start-1 lg:row-start-2 lg:m-0 lg:self-start lg:bg-transparent lg:p-0 lg:backdrop-blur-none")}`}
+      >
         <button
           type="submit"
           disabled={pending}

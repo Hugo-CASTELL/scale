@@ -23,7 +23,7 @@ export const getMyWeights = cache(async (): Promise<WeightDTO[] | null> => {
   const rows = await prisma.weightEntry.findMany({
     where: { userId: user.id },
     orderBy: { date: "asc" },
-    select: { date: true, weightKg: true, unit: true, bodyFatPct: true, bodyFatMethod: true },
+    select: { date: true, weightKg: true, unit: true, bodyFatPct: true, bodyFatMethod: true, measuredAt: true },
   });
   return rows.map((r) => {
     const method = (BODY_FAT_METHODS as string[]).includes(r.bodyFatMethod ?? "") ? (r.bodyFatMethod as BodyFatMethod) : null;
@@ -33,6 +33,7 @@ export const getMyWeights = cache(async (): Promise<WeightDTO[] | null> => {
       unit: r.unit === "imperial" ? "imperial" : "metric",
       bodyFatPct: method && r.bodyFatPct !== null ? r.bodyFatPct : null,
       bodyFatMethod: r.bodyFatPct !== null ? method : null,
+      measuredAt: r.measuredAt?.toISOString() ?? null,
     };
   });
 });
@@ -45,7 +46,7 @@ export type LogWeightResult = { ok: true; replaced: boolean } | { ok: false; err
  */
 export async function logWeight(
   userId: string,
-  entry: { date: string; weightKg: number; unit: UnitSystem; bodyFatPct: number | null; bodyFatMethod: BodyFatMethod | null },
+  entry: { date: string; weightKg: number; unit: UnitSystem; bodyFatPct: number | null; bodyFatMethod: BodyFatMethod | null; measuredAt: string | null },
 ): Promise<LogWeightResult> {
   const date = toDbDate(entry.date);
   return prisma.$transaction(async (tx) => {
@@ -53,7 +54,13 @@ export async function logWeight(
     if (!existing && (await tx.weightEntry.count({ where: { userId } })) >= MAX_WEIGHTS_PER_USER) {
       return { ok: false, error: "limit" } as const;
     }
-    const values = { weightKg: entry.weightKg, unit: entry.unit, bodyFatPct: entry.bodyFatPct, bodyFatMethod: entry.bodyFatMethod };
+    const values = {
+      weightKg: entry.weightKg,
+      unit: entry.unit,
+      bodyFatPct: entry.bodyFatPct,
+      bodyFatMethod: entry.bodyFatMethod,
+      measuredAt: entry.measuredAt ? new Date(entry.measuredAt) : null,
+    };
     await tx.weightEntry.upsert({
       where: { userId_date: { userId, date } },
       create: { userId, date, ...values },

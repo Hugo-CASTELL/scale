@@ -17,6 +17,8 @@ export interface WeightDTO {
   /** Body fat % of the day, null when not logged. */
   bodyFatPct: number | null;
   bodyFatMethod: BodyFatMethod | null;
+  /** When it was taken (ISO), null when no time was given. */
+  measuredAt?: string | null;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;

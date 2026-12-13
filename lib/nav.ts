@@ -21,7 +21,7 @@ export const NAV_GROUPS = [
 
 /** Pages behind the session: shown (and searchable) only when signed in. */
 export const ACCOUNT_LINKS = [
-  { href: "/log", key: "quickLog" },
+  { href: "/diary", key: "diary" },
   { href: "/dashboard", key: "dashboard" },
 ] as const;
 

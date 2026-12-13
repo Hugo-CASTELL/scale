@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "homeTitle": "Scale : calories et macros, sans le bruit",
-    "homeDescription": "Comprenez vos besoins en énergie et vos macros avec des formules ouvertes, sans jargon ni journal alimentaire. Construisez votre plan pas à pas, ou passez directement au calculateur de TDEE.",
+    "homeDescription": "Comprenez vos besoins en énergie et vos macros avec des formules ouvertes et sans jargon. Construisez votre plan pas à pas, passez directement au calculateur de TDEE, et tenez un journal alimentaire si vous le souhaitez.",
     "tdeeTitle": "Calculateur de TDEE",
     "tdeeDescription": "Estimez vos dépenses caloriques quotidiennes (TDEE) et obtenez des objectifs clairs pour maintenir, perdre ou prendre du poids.",
     "dashboardTitle": "Tableau de bord",
@@ -12,8 +12,8 @@
     "macroQuizDescription": "Répartissez votre objectif calorique en protéines, lipides et glucides en moins d’une minute : quelques questions, et vos macros du jour.",
     "macrosTitle": "Calculateur de macros",
     "macrosDescription": "Répartissez un objectif calorique quotidien en protéines, lipides et glucides, à partir de préréglages ajustables.",
-    "quickLogTitle": "Saisie rapide",
-    "quickLogDescription": "Notez votre poids et votre masse grasse en quelques gestes."
+    "diaryTitle": "Journal alimentaire",
+    "diaryDescription": "Votre journée heure par heure : aliments, saisies rapides et poids."
   },
   "Common": {
     "skipToContent": "Aller au contenu",
@@ -31,7 +31,7 @@
       "macroQuiz": "Quiz macros",
       "quizzes": "Quiz",
       "toolbox": "Boîte à outils",
-      "quickLog": "Saisie rapide",
+      "diary": "Journal",
       "account": "Votre espace",
       "settings": "Réglages",
       "descriptions": {
@@ -39,7 +39,7 @@
         "macroQuiz": "Répartissez vos calories en protéines, lipides et glucides.",
         "calculator": "Votre dépense énergétique et vos objectifs.",
         "macros": "Protéines, lipides et glucides depuis un objectif calorique.",
-        "quickLog": "Notez votre journée en quelques gestes.",
+        "diary": "Votre journée heure par heure, aliments et poids.",
         "dashboard": "Vos pesées, votre tendance et vos objectifs."
       }
     },
@@ -56,7 +56,7 @@
         "macroQuiz": "macros protéines lipides glucides questions",
         "calculator": "tdee métabolisme calories maintien dépense énergétique",
         "macros": "macros protéines lipides glucides répartition",
-        "quickLog": "saisie poids pesée masse grasse rapide",
+        "diary": "journal aliment calories macros code-barres scanner poids pesée repas heure",
         "dashboard": "tableau de bord poids tendance objectifs historique graphique"
       }
     },
@@ -98,28 +98,6 @@
         "medical": {
           "title": "Pas un avis médical",
           "body": "Pensé pour les adultes en bonne santé. Une maladie, une grossesse ou un régime prescrit ? Un professionnel saura mieux vous guider."
-        }
-      }
-    },
-    "features": {
-      "eyebrow": "Ce que vous obtenez",
-      "title": "Tout l’essentiel, rien de superflu",
-      "items": {
-        "energy": {
-          "title": "Vos besoins en énergie",
-          "body": "Ce que vous brûlez au repos et en bougeant, transformé en un objectif quotidien adapté à votre but."
-        },
-        "macros": {
-          "title": "Vos macros",
-          "body": "Protéines et lipides dimensionnés pour votre corps, les glucides complètent le reste. Facile à ajuster."
-        },
-        "trend": {
-          "title": "Votre tendance",
-          "body": "Notez votre poids en quelques gestes, et votre masse grasse si vous le souhaitez. Une courbe lissée montre où vous allez vraiment."
-        },
-        "noDiary": {
-          "title": "Pas de journal alimentaire",
-          "body": "Rien à scanner, rien à peser à chaque bouchée. Visez autour de vos chiffres et laissez la moyenne de la semaine faire le travail."
         }
       }
     },
@@ -897,6 +875,7 @@
         "titleOther": "Poids du {date}",
         "weight": "Poids",
         "date": "Date",
+        "time": "Heure",
         "submit": "Enregistrer le poids",
         "update": "Mettre à jour",
         "saving": "Enregistrement…",
@@ -952,6 +931,7 @@
         "unauthenticated": "Votre session a pris fin. Reconnectez-vous pour enregistrer votre poids.",
         "limit": "Vous avez atteint le nombre maximal de pesées. Supprimez-en d’anciennes pour en ajouter de nouvelles.",
         "date": "Choisissez une date entre le 1er janvier 2000 et aujourd’hui.",
+        "time": "Saisissez une heure du jour choisi, par exemple 07:30.",
         "weight": "Entrez un poids entre {min} et {max} {unit}, par exemple 72,4.",
         "bodyFat": "Entrez un taux de masse grasse entre {min} et {max} %, par exemple 18,4, ou choisissez une tranche."
       },
@@ -1034,16 +1014,222 @@
       }
     }
   },
-  "QuickLog": {
+  "Diary": {
     "eyebrow": "Votre espace",
-    "title": "Saisie rapide",
-    "intro": "Les chiffres du jour en quelques gestes, pensé pour le téléphone.",
-    "dashboard": "Voir votre tendance sur le tableau de bord",
-    "loading": "Chargement…",
+    "title": "Journal",
+    "loading": "Chargement de votre journée…",
     "signInRequired": {
-      "title": "Connectez-vous pour saisir",
-      "body": "Vos saisies sont privées : vous seul pouvez y accéder une fois connecté.",
+      "title": "Connectez-vous pour tenir votre journal",
+      "body": "Votre journal est privé : vous seul pouvez le voir, une fois connecté.",
       "cta": "Se connecter"
+    },
+    "offline": "Vous êtes hors ligne. Ce que vous notez sera envoyé dès le retour de la connexion.",
+    "day": {
+      "label": "Jour",
+      "today": "Aujourd’hui",
+      "yesterday": "Hier",
+      "previous": "Jour précédent",
+      "next": "Jour suivant",
+      "pick": "Choisir un jour",
+      "backToToday": "Revenir à aujourd’hui",
+      "swipeHint": "Balayez vers la gauche ou la droite pour changer de jour."
+    },
+    "overview": {
+      "label": "Total du jour",
+      "kcal": "kcal",
+      "goal": "sur {goal} kcal",
+      "left": "Reste {kcal} kcal",
+      "over": "{kcal} kcal au-dessus",
+      "protein": "Protéines",
+      "carbs": "Glucides",
+      "fat": "Lipides",
+      "grams": "{value} g",
+      "unknown": "—",
+      "partial": "Certaines entrées ne l’indiquent pas : seules les valeurs connues sont comptées.",
+      "summary": "{kcal} kcal, {protein} de protéines, {carbs} de glucides, {fat} de lipides"
+    },
+    "actions": {
+      "label": "Noter",
+      "weight": "Poids",
+      "food": "Ajouter un aliment",
+      "quick": "Saisie rapide"
+    },
+    "timeline": {
+      "label": "Chronologie",
+      "empty": {
+        "title": "Rien de noté ce jour-là",
+        "body": "Ajoutez un aliment ou une saisie rapide : il se place à son heure."
+      },
+      "gap": "{count, plural, one {# heure sans entrée} other {# heures sans entrée}}",
+      "now": "Maintenant",
+      "hourTotal": "{kcal} kcal",
+      "entryLabel": "{name}, {time} : {kcal} kcal. Ouvrir pour modifier",
+      "quickName": "Saisie rapide",
+      "saving": "Enregistrement…"
+    },
+    "units": {
+      "g": "g",
+      "ml": "ml",
+      "serving": "{count, plural, one {portion} other {portions}}",
+      "kcal": "kcal",
+      "per100": "pour 100 {unit}"
+    },
+    "short": {
+      "protein": "P",
+      "carbs": "G",
+      "fat": "L"
+    },
+    "editor": {
+      "close": "Fermer",
+      "date": "Date",
+      "time": "Heure",
+      "quantity": "Quantité",
+      "unit": "Unité",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "duplicate": "Dupliquer",
+      "duplicateHint": "Dupliquer ajoute une copie à la date et à l’heure ci-dessus.",
+      "delete": "Supprimer",
+      "deleting": "Suppression…",
+      "confirmDelete": "Supprimer définitivement cette entrée ?",
+      "confirm": "Supprimer",
+      "cancel": "Annuler",
+      "portion": "Cette portion",
+      "nutrition": "Valeurs nutritionnelles",
+      "notReported": "Non indiqué",
+      "missingNote": "« Non indiqué » signifie que la source ne le précise pas : ce n’est pas compté comme zéro.",
+      "serving": "1 portion = {size} {unit}",
+      "source": "Source",
+      "openFoodFacts": "Open Food Facts",
+      "snapshotNote": "Valeurs telles qu’au moment où vous l’avez noté."
+    },
+    "quick": {
+      "title": "Saisie rapide",
+      "editTitle": "Saisie rapide",
+      "intro": "Des calories et des macros sans choisir d’aliment. Remplissez seulement ce que vous savez.",
+      "kcal": "Calories",
+      "protein": "Protéines",
+      "carbs": "Glucides",
+      "fat": "Lipides",
+      "submit": "Ajouter au journal",
+      "adding": "Ajout…"
+    },
+    "weight": {
+      "title": "Poids",
+      "time": "Heure",
+      "history": "Pesées précédentes",
+      "none": "Aucune pesée pour l’instant.",
+      "edit": "Modifier",
+      "editLabel": "Modifier la pesée du {date}",
+      "dashboard": "Voir votre tendance sur le tableau de bord"
+    },
+    "logger": {
+      "title": "Ajouter un aliment",
+      "back": "Journal",
+      "when": "Quand",
+      "search": "Rechercher un aliment",
+      "placeholder": "Aliment ou marque, dans toute langue, ou code-barres",
+      "clear": "Effacer la recherche",
+      "recent": "Récents",
+      "recentEmpty": "Les aliments que vous notez apparaîtront ici, pour la prochaine fois.",
+      "internal": "Résultats",
+      "external": "Depuis Open Food Facts",
+      "searching": "Recherche…",
+      "noResults": "Rien trouvé pour « {query} ». Essayez moins de mots, ou le nom dans une autre langue.",
+      "resultCount": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+      "externalEmpty": "Open Food Facts n’a rien non plus pour « {query} ».",
+      "backToResults": "Revenir aux résultats",
+      "retry": "Réessayer",
+      "searchExternal": "Pas dans la liste ? Chercher dans Open Food Facts",
+      "minChars": "Tapez au moins 3 lettres pour chercher dans Open Food Facts.",
+      "externalBusy": "Open Food Facts est surchargé. Réessayez dans une minute.",
+      "externalDown": "Open Food Facts est injoignable pour le moment.",
+      "offline": "La recherche a besoin d’une connexion.",
+      "searchError": "La recherche a échoué. Réessayez.",
+      "scan": "Scanner",
+      "scanLabel": "Scanner un code-barres",
+      "barcodeHit": "Rechercher le code-barres {code}",
+      "barcodeHint": "Pas de caméra ici ? Tapez les chiffres d’un code-barres dans la recherche.",
+      "lookingUp": "Chargement…",
+      "notFound": "Aucun produit avec ce code-barres, ou il n’a pas de valeurs nutritionnelles.",
+      "invalidBarcode": "Un code-barres compte 8, 12, 13 ou 14 chiffres.",
+      "lookupError": "Impossible de charger cet aliment. Réessayez.",
+      "change": "Changer d’aliment",
+      "add": "Ajouter au journal",
+      "adding": "Ajout…",
+      "per100": "Pour 100 {unit}",
+      "attribution": "Données alimentaires d’<off>Open Food Facts</off>, disponibles sous <odbl>licence Open Database (ODbL)</odbl>."
+    },
+    "scanner": {
+      "title": "Scanner un code-barres",
+      "hint": "Placez le code-barres dans le cadre.",
+      "starting": "Démarrage de la caméra…",
+      "denied": "La caméra est bloquée. Autorisez-la dans les réglages du navigateur, ou tapez le code-barres dans la recherche.",
+      "unavailable": "Aucune caméra n’a pu démarrer. Tapez plutôt le code-barres dans la recherche.",
+      "close": "Fermer"
+    },
+    "errors": {
+      "unauthenticated": "Votre session a expiré. Reconnectez-vous pour continuer.",
+      "limit": "Votre journal est plein. Supprimez d’anciennes entrées pour en ajouter.",
+      "not_found": "Cette entrée ou cet aliment n’existe plus. La page a été mise à jour.",
+      "quantity": "Saisissez une quantité supérieure à 0, par exemple 150.",
+      "date": "Choisissez une date entre le 1er janvier 2000 et aujourd’hui.",
+      "time": "Saisissez une heure, par exemple 08:30.",
+      "empty": "Saisissez au moins une valeur.",
+      "kcal": "Saisissez des calories jusqu’à 20 000, par exemple 350.",
+      "protein": "Saisissez des protéines en grammes jusqu’à 2 000, par exemple 25.",
+      "carbs": "Saisissez des glucides en grammes jusqu’à 2 000, par exemple 40.",
+      "fat": "Saisissez des lipides en grammes jusqu’à 2 000, par exemple 12.",
+      "generic": "Une erreur est survenue. Réessayez."
+    },
+    "nutrients": {
+      "kcal": "Énergie",
+      "protein": "Protéines",
+      "carbs": "Glucides",
+      "fat": "Lipides",
+      "fiber": "Fibres",
+      "sugars": "Sucres",
+      "saturatedFat": "Acides gras saturés",
+      "sodium": "Sodium",
+      "salt": "Sel",
+      "transFat": "Acides gras trans",
+      "monounsaturatedFat": "Acides gras monoinsaturés",
+      "polyunsaturatedFat": "Acides gras polyinsaturés",
+      "cholesterol": "Cholestérol",
+      "vitaminA": "Vitamine A",
+      "vitaminD": "Vitamine D",
+      "vitaminE": "Vitamine E",
+      "vitaminK": "Vitamine K",
+      "vitaminC": "Vitamine C",
+      "vitaminB1": "Vitamine B1 (thiamine)",
+      "vitaminB2": "Vitamine B2 (riboflavine)",
+      "vitaminB3": "Vitamine B3 (niacine)",
+      "vitaminB5": "Vitamine B5 (acide pantothénique)",
+      "vitaminB6": "Vitamine B6",
+      "vitaminB9": "Vitamine B9 (folates)",
+      "vitaminB12": "Vitamine B12",
+      "biotin": "Biotine",
+      "calcium": "Calcium",
+      "iron": "Fer",
+      "magnesium": "Magnésium",
+      "phosphorus": "Phosphore",
+      "potassium": "Potassium",
+      "zinc": "Zinc",
+      "copper": "Cuivre",
+      "manganese": "Manganèse",
+      "selenium": "Sélénium",
+      "iodine": "Iode",
+      "chloride": "Chlorure",
+      "fluoride": "Fluorure",
+      "chromium": "Chrome",
+      "molybdenum": "Molybdène",
+      "caffeine": "Caféine",
+      "groups": {
+        "main": "Essentiel",
+        "details": "Lipides et plus",
+        "vitamins": "Vitamines",
+        "minerals": "Minéraux"
+      }
     }
   }
 }

@@ -37,7 +37,7 @@ export async function WeightSection() {
       id={SECTION_ID}
       title={t("heading")}
       actions={
-        <Link href="/log" className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium hover:border-ink">
+        <Link href={{ pathname: "/diary", query: { weight: "new" } }} className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium hover:border-ink">
           <span aria-hidden="true">+</span>
           {t("logLink")}
         </Link>

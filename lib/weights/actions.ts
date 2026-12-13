@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth/dal";
 import type { BodyFatMethod } from "./bodyFat";
 import { deleteWeight, logWeight } from "./data";
@@ -26,6 +26,7 @@ export async function logWeightAction(_prev: LogWeightState, formData: FormData)
       unit: formData.get("unit"),
       bodyFat: formData.get("bodyFat"),
       bodyFatMethod: formData.get("bodyFatMethod"),
+      measuredAt: formData.get("measuredAt"),
     },
     new Date(),
   );
@@ -34,6 +35,7 @@ export async function logWeightAction(_prev: LogWeightState, formData: FormData)
   const result = await logWeight(user.id, parsed);
   if (!result.ok) return { status: "error", error: result.error };
   refresh();
+  revalidatePath("/[locale]/dashboard", "page");
   const { date, weightKg, bodyFatPct, bodyFatMethod } = parsed;
   return { status: "saved", date, weightKg, bodyFatPct, bodyFatMethod, replaced: result.replaced };
 }

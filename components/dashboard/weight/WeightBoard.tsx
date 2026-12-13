@@ -112,7 +112,7 @@ export function WeightBoard({
           <p className="mt-2 max-w-xl text-ink-2">{t("empty.body")}</p>
           <p className="mt-6">
             <Link
-              href="/log"
+              href={{ pathname: "/diary", query: { weight: "new" } }}
               className="focus-ring inline-flex min-h-10 items-center gap-3 rounded-full bg-ink px-5 font-medium text-paper transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
             >
               {t("empty.cta")}
